@@ -1,8 +1,84 @@
 
+import React from "react";
+import "../style/page/partners.css";
+
+const partners = [
+  { name: "ADA University", logo: "ada-university.png" },
+  { name: "ADRA", logo: "adra.png" },
+  { name: "Araz", logo: "araz.png" },
+  { name: "Bakcell", logo: "bakcell.png" },
+  { name: "Bravo", logo: "bravo.png" },
+  { name: "Carlsberg Azerbaijan", logo: "carlsberg-azerbaijan.png" },
+  { name: "Coca-Cola", logo: "coca-cola.png" },
+  { name: "Ekologiya Nazirliyi", logo: "ecology-ministry.png" },
+  { name: "GETF", logo: "getf.png" },
+  { name: "Global Water Challenge", logo: "global-water-challenge.png" },
+  { name: "JTI", logo: "jti.png" },
+  { name: "LU-MUN", logo: "lu-mun.png" },
+  { name: "McDonald's", logo: "mcdonalds.png" },
+  { name: "PACT", logo: "pact.png" },
+  { name: "PASHA Bank", logo: "pasha-bank.png" },
+  { name: "PASHA Holding", logo: "pasha-holding.png" },
+  { name: "P&G", logo: "pg.png" },
+  { name: "PwC", logo: "pwc.png" },
+  { name: "SOCAR", logo: "socar.png" },
+  { name: "Dövlət Su Agentliyi", logo: "state-water-agency.png" },
+  { name: "Təmiz Şəhər", logo: "temiz-seher.png" },
+  { name: "TotalEnergies", logo: "totalenergies.png" },
+];
+
 function Partners() {
   return (
-    <main>
-      <h1>Terefdaslar</h1>
+    <main className="partners-page">
+
+      <section className="partners-hero">
+        <div className="partners-hero-content">
+          <span>ECOHUB / TƏRƏFDAŞLAR</span>
+          <h1>
+            Güclü tərəfdaşlıq,
+            <br />
+            dayanıqlı gələcək.
+          </h1>
+          <p>
+            Ətraf mühitin qorunması və dayanıqlı inkişaf
+            naminə bizimlə birlikdə çalışan tərəfdaşlarımız.
+          </p>
+        </div>
+      </section>
+
+      <section className="partners-section">
+
+        <div className="partners-heading">
+          <span>BİRLİKDƏ DAHA GÜCLÜYÜK</span>
+          <h2>Tərəfdaşlarımız</h2>
+          <p>
+            Ortaq məqsədlərimiz və güclü əməkdaşlığımız
+            sayəsində daha yaşıl gələcək qururuq.
+          </p>
+        </div>
+
+        <div className="partners-grid">
+          {partners.map((partner) => (
+            <div className="partner-card" key={partner.logo}>
+              <img
+                src={`/partners/${partner.logo}`}
+                alt={partner.name}
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="partners-description">
+          <h3>Ortaq məqsəd, ortaq gələcək</h3>
+          <p>
+            EcoHub dövlət qurumları, özəl sektor, beynəlxalq
+            təşkilatlar və vətəndaş cəmiyyəti ilə əməkdaşlıq
+            edərək ekoloji təşəbbüslərin inkişafına töhfə verir.
+          </p>
+        </div>
+
+      </section>
     </main>
   );
 }
