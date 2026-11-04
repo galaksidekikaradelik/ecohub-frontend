@@ -1,0 +1,62 @@
+
+:root {
+  /* Primary Colors */
+  --color-primary: #02602D;
+  --color-secondary: #6BC14C;
+  --color-accent: #88C749;
+
+  /* Background Colors */
+  --color-background: #E9EFED;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F4F8F5;
+
+  /* Text Colors */
+  --color-text: #02602D;
+  --color-text-secondary: #52705D;
+  --color-text-light: #FFFFFF;
+
+  /* Border Colors */
+  --color-border: #D5E2D9;
+
+  /* Interactive States */
+  --color-hover: #014D24;
+  --color-focus: #88C749;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #02602D 0%,
+    #6BC14C 100%
+  );
+
+  --gradient-soft: linear-gradient(
+    135deg,
+    #E9EFED 0%,
+    #F4F8F5 100%
+  );
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(2, 96, 45, 0.08);
+  --shadow-md: 0 4px 16px rgba(2, 96, 45, 0.12);
+  --shadow-lg: 0 8px 30px rgba(2, 96, 45, 0.16);
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* Typography */
+--font-primary: "Manrope", sans-serif;
+
+--font-weight-regular: 400;
+--font-weight-medium: 500;
+--font-weight-semibold: 600;
+--font-weight-bold: 700;
+--font-weight-extrabold: 800;
+}
