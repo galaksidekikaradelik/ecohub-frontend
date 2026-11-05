@@ -1,5 +1,7 @@
 
-/* HOME NEWS SECTION */
+/* =================================
+   HOME NEWS SECTION
+================================= */
 
 .home-news {
   width: 100%;
@@ -13,7 +15,9 @@
   margin: 0 auto;
 }
 
-/* HEADER */
+/* =================================
+   HEADER
+================================= */
 
 .home-news-header {
   display: flex;
@@ -50,7 +54,9 @@
   line-height: 1.8;
 }
 
-/* NEWS GRID */
+/* =================================
+   NEWS GRID
+================================= */
 
 .home-news-grid {
   display: grid;
@@ -58,7 +64,9 @@
   gap: 32px;
 }
 
-/* MAIN NEWS CARD */
+/* =================================
+   MAIN NEWS CARD
+================================= */
 
 .news-main-card {
   position: relative;
@@ -90,6 +98,7 @@
   justify-content: space-between;
   padding: 32px;
   color: var(--color-text-light);
+
   background: linear-gradient(
     180deg,
     rgba(0, 30, 15, 0.15) 0%,
@@ -113,7 +122,9 @@
   margin-bottom: 25px;
 }
 
-/* META */
+/* =================================
+   META / DATE
+================================= */
 
 .news-meta {
   display: flex;
@@ -136,7 +147,9 @@
   border-radius: var(--radius-full);
 }
 
-/* SIDE NEWS */
+/* =================================
+   SIDE NEWS
+================================= */
 
 .news-side-list {
   display: flex;
@@ -151,16 +164,21 @@
   min-height: 285px;
   gap: 22px;
   padding: 14px;
+
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  transition: box-shadow 0.3s ease,
-              transform 0.3s ease;
+
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .news-side-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
+  border-color: var(--color-secondary);
 }
 
 .news-side-image {
@@ -170,6 +188,7 @@
 }
 
 .news-side-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -203,31 +222,65 @@
   margin-bottom: 18px;
 }
 
-/* LINKS */
+/* =================================
+   NEWS LINKS
+================================= */
 
 .news-link {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  color: var(--color-primary);
+  justify-content: center;
+  gap: 10px;
+
+  padding: 11px 20px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+
+  background: var(--color-primary);
+  color: #fff;
+
   font-size: 12px;
   font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .news-link span {
-  font-size: 19px;
-  transition: transform 0.3s ease;
+  display: none;
 }
 
-.news-link:hover span {
-  transform: translate(4px, -4px);
+.news-link:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
 }
+
+/* MAIN CARD BUTTON */
 
 .news-main-content .news-link {
-  color: var(--color-text-light);
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-primary);
 }
 
-/* FOOTER */
+.news-main-content .news-link:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-primary);
+}
+
+/* =================================
+   FOOTER
+================================= */
 
 .home-news-footer {
   display: flex;
@@ -235,7 +288,6 @@
   justify-content: space-between;
   margin-top: 40px;
   padding-top: 25px;
-  border-top: 1px solid var(--color-border);
 }
 
 .home-news-footer > span {
@@ -243,29 +295,61 @@
   font-size: 13px;
 }
 
+/* =================================
+   ALL NEWS BUTTON
+================================= */
+
 .all-news-button {
   display: inline-flex;
   align-items: center;
-  gap: 25px;
-  padding: 15px 24px;
+  justify-content: center;
+
+  padding: 15px 28px;
+
+  border: 2px solid var(--color-primary);
   border-radius: var(--radius-full);
+
   background: var(--color-primary);
-  color: var(--color-text-light);
-  font-size: 12px;
-  font-weight: 600;
-  transition: var(--transition-normal);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .all-news-button:hover {
-  background: var(--color-hover);
-  transform: translateY(-2px);
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .all-news-button span {
-  font-size: 18px;
+  display: none;
 }
 
-/* RESPONSIVE */
+/* =================================
+   FOCUS ACCESSIBILITY
+================================= */
+
+.news-link:focus-visible,
+.all-news-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* =================================
+   RESPONSIVE - TABLET
+================================= */
 
 @media (max-width: 1050px) {
   .home-news-grid {
@@ -280,6 +364,10 @@
     min-height: 260px;
   }
 }
+
+/* =================================
+   RESPONSIVE - MOBILE
+================================= */
 
 @media (max-width: 650px) {
   .home-news {
@@ -296,12 +384,20 @@
     font-size: 14px;
   }
 
+  .home-news-grid {
+    gap: 20px;
+  }
+
   .news-main-card {
     min-height: 480px;
   }
 
   .news-main-overlay {
     padding: 22px;
+  }
+
+  .news-main-content h3 {
+    font-size: 27px;
   }
 
   .news-side-card {
@@ -328,14 +424,32 @@
     flex-direction: column;
     gap: 20px;
   }
+
+  .news-link {
+    padding: 12px 20px;
+  }
+
+  .all-news-button {
+    padding: 14px 25px;
+  }
 }
+
+/* =================================
+   REDUCED MOTION
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .news-main-card > img,
   .news-side-image img,
   .news-side-card,
-  .news-link span,
+  .news-link,
   .all-news-button {
     transition: none;
+  }
+
+  .news-side-card:hover,
+  .news-link:hover,
+  .all-news-button:hover {
+    transform: none;
   }
 }

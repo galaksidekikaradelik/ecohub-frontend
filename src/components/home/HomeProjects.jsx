@@ -1,6 +1,5 @@
-
 import React, { useRef } from "react";
-import "../style/components/projects.css";
+import "../../style/components/projects.css";
 
 const projects = [
   {
@@ -57,26 +56,29 @@ const Projects = () => {
 
   return (
     <section className="projects" id="projects">
-
       <div className="projects-container">
 
         {/* Section Header */}
-        <div className="projects-header">
+        <div
+          className="projects-header"
+          data-aos="fade-up"
+        >
           <div>
-            <span className="projects-eyebrow">
-              ECOHUB / LAYİHƏLƏR
-            </span>
-
-            <h2>Layihələrimiz<span>.</span></h2>
+            <h2>
+              Layihələrimiz<span>.</span>
+            </h2>
           </div>
-
         </div>
 
         {/* Projects Slider */}
         <div className="projects-slider" ref={sliderRef}>
-          {projects.map((project) => (
-            <article className="project-card" key={project.id}>
-
+          {projects.map((project, index) => (
+            <article
+              className="project-card"
+              key={project.id}
+              data-aos="fade-up"
+              data-aos-delay={index * 150}
+            >
               <img
                 src={project.image}
                 alt={project.title}
@@ -84,11 +86,6 @@ const Projects = () => {
               />
 
               <div className="project-overlay">
-
-                <span className="project-category">
-                  {project.category}
-                </span>
-
                 <div className="project-info">
                   <h3>{project.title}</h3>
 
@@ -99,20 +96,17 @@ const Projects = () => {
                     <span>↗</span>
                   </a>
                 </div>
-
               </div>
-
-              <span className="project-index">
-                0{project.id}
-              </span>
-
             </article>
           ))}
         </div>
 
         {/* Slider Controls */}
-        <div className="projects-controls">
-
+        <div
+          className="projects-controls"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
           <div className="projects-arrows">
             <button
               type="button"
@@ -132,7 +126,6 @@ const Projects = () => {
               →
             </button>
           </div>
-
         </div>
 
       </div>

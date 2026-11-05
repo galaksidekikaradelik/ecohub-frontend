@@ -1,5 +1,6 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 import "../style/page/partners.css";
 
 const partners = [
@@ -31,14 +32,20 @@ function Partners() {
   return (
     <main className="partners-page">
 
+      {/* HERO SECTION */}
       <section className="partners-hero">
-        <div className="partners-hero-content">
+        <div
+          className="partners-hero-content"
+          data-aos="fade-up"
+        >
           <span>ECOHUB / TƏRƏFDAŞLAR</span>
+
           <h1>
             Güclü tərəfdaşlıq,
             <br />
             dayanıqlı gələcək.
           </h1>
+
           <p>
             Ətraf mühitin qorunması və dayanıqlı inkişaf
             naminə bizimlə birlikdə çalışan tərəfdaşlarımız.
@@ -46,20 +53,33 @@ function Partners() {
         </div>
       </section>
 
+      {/* PARTNERS SECTION */}
       <section className="partners-section">
 
-        <div className="partners-heading">
+        {/* HEADING */}
+        <div
+          className="partners-heading"
+          data-aos="fade-up"
+        >
           <span>BİRLİKDƏ DAHA GÜCLÜYÜK</span>
+
           <h2>Tərəfdaşlarımız</h2>
+
           <p>
             Ortaq məqsədlərimiz və güclü əməkdaşlığımız
             sayəsində daha yaşıl gələcək qururuq.
           </p>
         </div>
 
+        {/* PARTNERS GRID */}
         <div className="partners-grid">
-          {partners.map((partner) => (
-            <div className="partner-card" key={partner.logo}>
+          {partners.map((partner, index) => (
+            <div
+              className="partner-card"
+              key={partner.logo}
+              data-aos="zoom-in"
+              data-aos-delay={(index % 4) * 100}
+            >
               <img
                 src={`/partners/${partner.logo}`}
                 alt={partner.name}
@@ -69,16 +89,40 @@ function Partners() {
           ))}
         </div>
 
-        <div className="partners-description">
-          <h3>Ortaq məqsəd, ortaq gələcək</h3>
-          <p>
-            EcoHub dövlət qurumları, özəl sektor, beynəlxalq
-            təşkilatlar və vətəndaş cəmiyyəti ilə əməkdaşlıq
-            edərək ekoloji təşəbbüslərin inkişafına töhfə verir.
-          </p>
-        </div>
+        
 
       </section>
+
+      {/* BOTTOM CTA */}
+      <section
+        className="partners-cta"
+        data-aos="fade-up"
+      >
+        <div className="partners-cta-content">
+
+          <span>GƏLƏCƏYİ BİRLİKDƏ QURAQ</span>
+
+          <h2>
+            Siz də tərəfdaşımız olun!
+          </h2>
+
+          <p>
+            Ekoloji təşəbbüslərimizə qoşulun, ortaq
+            layihələr həyata keçirək və daha dayanıqlı
+            gələcəyin qurulmasına birlikdə töhfə verək.
+          </p>
+
+          <Link
+            to="/contact"
+            className="partners-cta-button"
+          >
+            Tərəfdaşlıq üçün müraciət et
+            <span>↗</span>
+          </Link>
+
+        </div>
+      </section>
+
     </main>
   );
 }

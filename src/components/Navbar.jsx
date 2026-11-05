@@ -5,10 +5,10 @@ import "../style/components/navbar.css";
 
 const navLinks = [
   { title: "ƏSAS SƏHİFƏ", href: "/" },
-  { title: "HAQQIMIZDA", href: "/about" },
   { title: "LAYİHƏLƏR", href: "/projects" },
   { title: "XƏBƏRLƏR", href: "/news" },
   { title: "TƏRƏFDAŞLAR", href: "/partners" },
+  { title: "HAQQIMIZDA", href: "/about" },
   { title: "ƏLAQƏ", href: "/contact" },
 ];
 

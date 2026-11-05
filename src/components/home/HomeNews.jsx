@@ -1,6 +1,6 @@
 
 import React from "react";
-import "../style/components/home-news.css";
+import "../../style/components/home-news.css";
 
 const news = [
   {
@@ -38,28 +38,24 @@ const HomeNews = () => {
       <div className="home-news-container">
 
         {/* Header */}
-        <div className="home-news-header">
+        <div
+          className="home-news-header"
+          data-aos="fade-up"
+        >
           <div>
-            <span className="home-news-eyebrow">
-              ECOHUB / MEDIA
-            </span>
-
             <h2>
               Xəbərlər<span>.</span>
             </h2>
           </div>
-
-          <p>
-            EcoHub-un fəaliyyəti, layihələri və
-            ekoloji təşəbbüsləri haqqında ən son yeniliklər.
-          </p>
         </div>
 
-        {/* News Grid */}
         <div className="home-news-grid">
 
-          {/* Main News */}
-          <article className="news-main-card">
+          {/* Main news */}
+          <article
+            className="news-main-card"
+            data-aos="fade-right"
+          >
             <img
               src={news[0].image}
               alt={news[0].title}
@@ -68,7 +64,6 @@ const HomeNews = () => {
 
             <div className="news-main-overlay">
               <div className="news-meta">
-                <span>{news[0].category}</span>
                 <span>{news[0].date}</span>
               </div>
 
@@ -84,10 +79,15 @@ const HomeNews = () => {
             </div>
           </article>
 
-          {/* Side News */}
+          {/* Side news */}
           <div className="news-side-list">
-            {news.slice(1).map((item) => (
-              <article className="news-side-card" key={item.id}>
+            {news.slice(1).map((item, index) => (
+              <article
+                className="news-side-card"
+                key={item.id}
+                data-aos="fade-left"
+                data-aos-delay={index * 150}
+              >
                 <div className="news-side-image">
                   <img
                     src={item.image}
@@ -98,7 +98,6 @@ const HomeNews = () => {
 
                 <div className="news-side-content">
                   <div className="news-meta">
-                    <span>{item.category}</span>
                     <span>{item.date}</span>
                   </div>
 
@@ -116,10 +115,12 @@ const HomeNews = () => {
 
         </div>
 
-        {/* Footer */}
-        <div className="home-news-footer">
-          <span>Yeniliklərdən xəbərdar olun.</span>
-
+        {/* All news button */}
+        <div
+          className="home-news-footer"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
           <a href="/news" className="all-news-button">
             Bütün xəbərlər
             <span>→</span>

@@ -1,14 +1,10 @@
 
 import React from "react";
-import Navbar from "./Navbar";
-import "../style/components/hero.css";
+import "../../style/components/hero.css";
 
 const Hero = () => {
   return (
     <section className="hero">
-
-      <Navbar />
-
       <div className="hero-overlay"></div>
 
       <div className="hero-content">

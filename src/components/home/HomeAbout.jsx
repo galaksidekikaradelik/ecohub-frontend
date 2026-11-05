@@ -1,43 +1,46 @@
-
 import React from "react";
-import "../style/components/home-about.css";
+import "../../style/components/home-about.css";
 
 const About = () => {
   return (
     <section className="about" id="about">
 
       {/* Image */}
-      <div className="about-image">
+      <div
+        className="about-image"
+        data-aos="fade-right"
+      >
         <img
           src="/images/about-eco.png"
           alt="EcoHub ekoloji fəaliyyətləri"
         />
-
-        <span className="about-image-label">
-          DAHA YAŞIL GƏLƏCƏK ÜÇÜN
-        </span>
       </div>
 
       {/* Content */}
-      <div className="about-content">
-
+      <div
+        className="about-content"
+        data-aos="fade-left"
+        data-aos-delay="150"
+      >
         <div className="about-text">
 
-          <span className="about-eyebrow">
-            ECOHUB HAQQINDA
-          </span>
+          <h2 data-aos="fade-up">
+            Haqqımızda
+          </h2>
 
-          <h2>Haqqımızda</h2>
+          <div
+            className="about-line"
+            data-aos="fade-right"
+            data-aos-delay="100"
+          ></div>
 
-          <div className="about-line"></div>
-
-          <p>
+          <p data-aos="fade-up" data-aos-delay="150">
             EcoHub dairəvi iqtisadiyyat və dayanıqlılıq
             təşəbbüslərinin inkişafına həsr olunmuş
             qeyri-kommersiya ekoloji platformadır.
           </p>
 
-          <p>
+          <p data-aos="fade-up" data-aos-delay="250">
             Təşkilatın fəaliyyəti icmalar üçün suya çıxış
             və su bərpası layihələri, qablaşdırma
             tullantılarının təkrar emalı, tullantıların
@@ -45,7 +48,7 @@ const About = () => {
             və sahilyanı təmizlik aksiyalarını əhatə edir.
           </p>
 
-          <p>
+          <p data-aos="fade-up" data-aos-delay="350">
             Dövlət qurumları, beynəlxalq şirkətlər,
             vətəndaş cəmiyyəti təşkilatları və yerli
             icmalarla əməkdaşlıq çərçivəsində EcoHub
@@ -56,7 +59,12 @@ const About = () => {
             proqramlar həyata keçirir.
           </p>
 
-          <a href="#activities" className="about-button">
+          <a
+            href="#activities"
+            className="about-button"
+            data-aos="fade-up"
+            data-aos-delay="450"
+          >
             Fəaliyyət istiqamətlərimiz
             <span>→</span>
           </a>

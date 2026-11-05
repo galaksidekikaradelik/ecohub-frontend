@@ -62,3 +62,35 @@ h6 {
 html:focus-within {
   scroll-behavior: smooth;
 }
+
+
+/* Custom Scrollbar */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E9EFED;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #6BC14C,
+    #02602D
+  );
+  border-radius: 20px;
+  border: 2px solid #E9EFED;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #014D24;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #6BC14C #E9EFED;
+}

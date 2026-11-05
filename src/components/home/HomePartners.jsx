@@ -1,16 +1,16 @@
 
 import React from "react";
-import "../style/components/home-partners.css";
+import "../../style/components/home-partners.css";
 
 const partners = [
-  { name: "PAŞA Bank", logo: "/public/partners/pasha-bank.png" },
-  { name: "JTI", logo: "/public/partners/jti.png" },
-  { name: "P&G", logo: "/public/partners/pg.png" },
-  { name: "SOCAR", logo: "/public/partners/socar.png" },
-  { name: "PAŞA Holding", logo: "/public/partners/pasha-holding.png" },
-  { name: "McDonald's", logo: "/public/partners/mcdonalds.png" },
-  { name: "PwC", logo: "/public/partners/pwc.png" },
-  { name: "TotalEnergies", logo: "/public/partners/totalenergies.png" },
+  { name: "PAŞA Bank", logo: "/partners/pasha-bank.png" },
+  { name: "JTI", logo: "/partners/jti.png" },
+  { name: "P&G", logo: "/partners/pg.png" },
+  { name: "SOCAR", logo: "/partners/socar.png" },
+  { name: "PAŞA Holding", logo: "/partners/pasha-holding.png" },
+  { name: "McDonald's", logo: "/partners/mcdonalds.png" },
+  { name: "PwC", logo: "/partners/pwc.png" },
+  { name: "TotalEnergies", logo: "/partners/totalenergies.png" },
 ];
 
 function HomePartners() {
@@ -18,14 +18,10 @@ function HomePartners() {
     <section className="home-partners">
       
       <div className="partners-heading">
-        <span>ECOHUB / ƏMƏKDAŞLIQ</span>
         <h2>
           Tərəfdaşlarımız<span>.</span>
         </h2>
-        <p>
-          Daha yaxşı ətraf mühit və dayanıqlı gələcək
-          naminə bizimlə birlikdə çalışan tərəfdaşlarımız.
-        </p>
+        
       </div>
 
       <div className="partners-marquee">

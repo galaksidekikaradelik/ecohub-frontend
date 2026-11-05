@@ -1,17 +1,15 @@
 
 import React from "react";
 
-import Navbar from "../components/Navbar";
-import Hero from "../components/HomeHero";
-import About from "../components/HomeAbout";
-import Projects from "../components/HomeProjects";
-import HomeNews from "../components/HomeNews";
-import HomePartners from "../components/HomePartners";
+import Hero from "../components/home/HomeHero";
+import About from "../components/home/HomeAbout";
+import Projects from "../components/home/HomeProjects";
+import HomeNews from "../components/home/HomeNews";
+import HomePartners from "../components/home/HomePartners";
 
 function Home() {
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
         <About />
