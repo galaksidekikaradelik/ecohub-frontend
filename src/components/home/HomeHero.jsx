@@ -23,7 +23,7 @@ const Hero = () => {
           Dayanıqlı inkişaf naminə bu gün birlikdə hərəkət edirik.
         </p>
 
-        <a href="#activities" className="hero-button">
+        <a href="/projects" className="hero-button">
           Fəaliyyətimizlə tanış olun
           <span>→</span>
         </a>

@@ -9,7 +9,7 @@ const projectDetails = {
     title: "Yaşıl gələcək naminə",
     subtitle:
       "Bu gün əkilən hər ağac gələcəyimiz üçün atılan bir addımdır.",
-    image: "/images/project-trees.jpg",
+    image: "/images/project-trees.webp",
     description:
       "EcoHub yaşıllıq sahələrinin artırılması, təbii ekosistemlərin qorunması və ekoloji məsuliyyətin təşviqi istiqamətində ağacəkmə təşəbbüsləri həyata keçirir.",
     mission:
@@ -27,7 +27,7 @@ const projectDetails = {
     title: "Tullantılara ikinci həyat",
     subtitle:
       "Tullantı deyil, yenidən istifadə oluna biləcək resurs.",
-    image: "/images/project-recycling.jpg",
+    image: "/images/project-recycling.webp",
     description:
       "EcoHub qablaşdırma tullantılarının toplanması, çeşidlənməsi və təkrar emala yönləndirilməsi istiqamətində təşəbbüslər həyata keçirir.",
     mission:
@@ -45,7 +45,7 @@ const projectDetails = {
     title: "Suya çıxış və su bərpası",
     subtitle:
       "Su həyatdır. Onun qorunması hamımızın məsuliyyətidir.",
-    image: "/images/project-water.jpg",
+    image: "/images/project-water.webp",
     description:
       "EcoHub yerli icmalar üçün suya çıxış imkanlarının yaxşılaşdırılması və su resurslarının dayanıqlı idarə olunmasını dəstəkləyən təşəbbüslərə diqqət yetirir.",
     mission:
@@ -63,7 +63,7 @@ const projectDetails = {
     title: "Təmiz sahillər",
     subtitle:
       "Təmiz ətraf mühit daha sağlam gələcəyin əsasını təşkil edir.",
-    image: "/images/project-cleanup.jpg",
+    image: "/images/project-cleanup.webp",
     description:
       "EcoHub sahilyanı ərazilərin tullantılardan təmizlənməsi və ekoloji məsuliyyətin artırılması məqsədilə təmizlik aksiyaları və maarifləndirmə təşəbbüsləri həyata keçirir.",
     mission:
@@ -79,8 +79,7 @@ const projectDetails = {
 
 function ProjectDetail() {
   const { id } = useParams();
-  const project = projectDetails[id];
-
+  const project = projectDetails[String(id).padStart(2, "0")];
   if (!project) {
     return <Navigate to="/projects" replace />;
   }

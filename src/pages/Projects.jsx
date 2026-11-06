@@ -10,7 +10,7 @@ const projects = [
     title: "Yaşıl gələcək naminə",
     description:
       "Ağacəkmə aksiyaları vasitəsilə yaşıllıq sahələrinin artırılması və ətraf mühitin qorunması.",
-    image: "/images/project-trees.jpg",
+    image: "/images/project-trees.webp",
   },
   {
     number: "02",
@@ -18,7 +18,7 @@ const projects = [
     title: "Tullantılara ikinci həyat",
     description:
       "Qablaşdırma tullantılarının toplanması, çeşidlənməsi və təkrar emala yönləndirilməsi.",
-    image: "/images/project-recycling.jpg",
+    image: "/images/project-recycling.webp",
   },
   {
     number: "03",
@@ -26,7 +26,7 @@ const projects = [
     title: "Suya çıxış və su bərpası",
     description:
       "Yerli icmaların suya çıxış imkanlarının yaxşılaşdırılması və su ehtiyatlarının bərpası.",
-    image: "/images/project-water.jpg",
+    image: "/images/project-water.webp",
   },
   {
     number: "04",
@@ -34,7 +34,7 @@ const projects = [
     title: "Təmiz sahillər",
     description:
       "Sahil ərazilərinin tullantılardan təmizlənməsi və ekoloji maarifləndirmənin artırılması.",
-    image: "/images/project-cleanup.jpg",
+    image: "/images/project-cleanup.webp",
   },
 ];
 
@@ -64,9 +64,7 @@ function Projects() {
         <div className="projects-hero-overlay"></div>
 
         <div className="projects-hero-content">
-          <span className="projects-eyebrow">
-            ECOHUB / LAYİHƏLƏR
-          </span>
+         
 
           <h1>
             Daha yaşıl gələcək
@@ -102,18 +100,9 @@ function Projects() {
           data-aos="fade-up"
         >
           <div>
-            <span className="projects-section-label">
-              FƏALİYYƏTİMİZ
-            </span>
-
             <h2>
               Layihələrimiz<span>.</span>
             </h2>
-
-            <p>
-              Daha dayanıqlı Azərbaycan naminə həyata
-              keçirdiyimiz ekoloji təşəbbüslər.
-            </p>
           </div>
         </div>
 
@@ -180,7 +169,7 @@ function Projects() {
                 <p>{project.description}</p>
 
                 <Link
-                  to={`/projects/${project.number}`}
+                  to={`/projects/${Number(project.number)}`}
                   className="project-link"
                 >
                   Ətraflı məlumat

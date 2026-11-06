@@ -22,7 +22,7 @@
       rgba(0, 45, 23, 0.55),
       rgba(0, 35, 19, 0.2)
     ),
-    url("/images/partners-hero.png");
+    url("/images/partners-hero.webp");
   background-size: cover;
   background-position: center;
 }
@@ -70,8 +70,7 @@
 
 .partners-heading {
   max-width: 700px;
-  margin: 0 auto 55px;
-  text-align: center;
+  margin: 0 0 50px;
 }
 
 .partners-heading > span {

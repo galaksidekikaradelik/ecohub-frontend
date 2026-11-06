@@ -1,4 +1,6 @@
+
 import React, { useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "../../style/components/projects.css";
 
 const projects = [
@@ -7,37 +9,38 @@ const projects = [
     category: "AĞACƏKMƏ",
     title: "Yaşıl gələcək naminə",
     description:
-      "Ağacəkmə kampaniyaları vasitəsilə yaşıllıqların artırılması və ətraf mühitin qorunması.",
-    image: "/images/project1.jpeg",
+      "Ağacəkmə aksiyaları vasitəsilə yaşıllıq sahələrinin artırılması və ətraf mühitin qorunması.",
+    image: "/images/project-trees.webp",
   },
   {
     id: 2,
     category: "TƏKRAR EMAL",
     title: "Tullantılara ikinci həyat",
     description:
-      "Qablaşdırma tullantılarının toplanması və təkrar emal mədəniyyətinin təşviqi.",
-    image: "/images/project2.jpeg",
+      "Qablaşdırma tullantılarının toplanması, çeşidlənməsi və təkrar emala yönləndirilməsi.",
+    image: "/images/project-recycling.webp",
   },
   {
     id: 3,
     category: "SU RESURSLARI",
     title: "Suya çıxış və su bərpası",
     description:
-      "Yerli icmalar üçün suya çıxış imkanlarının yaxşılaşdırılması və su resurslarının bərpası.",
-    image: "/images/project3.jpeg",
+      "Yerli icmaların suya çıxış imkanlarının yaxşılaşdırılması və su ehtiyatlarının bərpası.",
+    image: "/images/project-water.webp",
   },
   {
     id: 4,
     category: "ƏTRAF MÜHİT",
     title: "Təmiz sahillər",
     description:
-      "Sahilyanı ərazilərin təmizlənməsi və ekoloji məsuliyyətin artırılması.",
-    image: "/images/project4.jpeg",
+      "Sahil ərazilərinin tullantılardan təmizlənməsi və ekoloji maarifləndirmənin artırılması.",
+    image: "/images/project-cleanup.webp",
   },
 ];
 
 const Projects = () => {
   const sliderRef = useRef(null);
+  const navigate = useNavigate();
 
   const scrollSlider = (direction) => {
     if (!sliderRef.current) return;
@@ -59,10 +62,7 @@ const Projects = () => {
       <div className="projects-container">
 
         {/* Section Header */}
-        <div
-          className="projects-header"
-          data-aos="fade-up"
-        >
+        <div className="projects-header" data-aos="fade-up">
           <div>
             <h2>
               Layihələrimiz<span>.</span>
@@ -78,6 +78,16 @@ const Projects = () => {
               key={project.id}
               data-aos="fade-up"
               data-aos-delay={index * 150}
+              onClick={() => navigate(`/projects/${project.id}`)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  navigate(`/projects/${project.id}`);
+                }
+              }}
+              role="link"
+              tabIndex={0}
+              aria-label={`${project.title} layihəsinin ətraflı məlumatı`}
             >
               <img
                 src={project.image}
@@ -91,10 +101,14 @@ const Projects = () => {
 
                   <p>{project.description}</p>
 
-                  <a href="#contact" className="project-link">
+                  <Link
+                    to={`/projects/${project.id}`}
+                    className="project-link"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     Daha ətraflı
                     <span>↗</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>

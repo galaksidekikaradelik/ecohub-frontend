@@ -1,0 +1,639 @@
+
+/* ================================
+   VOLUNTEERS PAGE
+================================ */
+
+.volunteers-page {
+  width: 100%;
+  overflow: hidden;
+  background: #f4f8f5;
+  color: #02602d;
+}
+
+.volunteers-page * {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.vol-hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 130px 8% 90px;
+  background:
+    linear-gradient(90deg, rgba(1, 55, 27, 0.94), rgba(2, 96, 45, 0.72)),
+    url("/images/volunteers-hero.webp") center/cover no-repeat;
+}
+
+.vol-hero-content {
+  width: 100%;
+  max-width: 760px;
+  color: #fff;
+}
+
+.vol-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  color: #b9ed9b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.vol-hero h1 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.vol-hero h1 span {
+  color: #88c749;
+}
+
+.vol-hero p {
+  max-width: 580px;
+  margin: 25px 0 32px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.vol-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 25px;
+  border-radius: 50px;
+  background: #88c749;
+  color: #02602d;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.vol-hero-button:hover {
+  background: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* FORM SECTION */
+
+.vol-form-section {
+  padding: 100px 20px 120px;
+}
+
+.vol-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.vol-section-heading {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.vol-section-heading > span {
+  color: #6bc14c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vol-section-heading h2 {
+  margin: 13px 0;
+  color: #02602d;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+}
+
+.vol-section-heading p {
+  margin: 0;
+  color: #668071;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* FORM CARD */
+
+.vol-form-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e0eae2;
+  border-radius: 22px;
+  box-shadow: 0 12px 45px rgba(2, 96, 45, 0.07);
+}
+
+/* PROGRESS */
+
+.vol-progress {
+  padding: 30px 45px 25px;
+  background: #f8fbf8;
+  border-bottom: 1px solid #e5eee7;
+}
+
+.vol-progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.vol-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #9aada0;
+}
+
+.vol-step-number {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #d5e2d9;
+  border-radius: 50%;
+  color: #8b9e90;
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.3s ease;
+}
+
+.vol-progress-step.active {
+  color: #02602d;
+}
+
+.vol-progress-step.active .vol-step-number {
+  background: #02602d;
+  border-color: #02602d;
+  color: #fff;
+}
+
+.vol-progress-step strong,
+.vol-progress-step small {
+  display: block;
+}
+
+.vol-progress-step strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vol-progress-step small {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #8b9e90;
+}
+
+.vol-progress-track {
+  height: 5px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e4ece5;
+}
+
+.vol-progress-fill {
+  width: 50%;
+  height: 100%;
+  border-radius: 20px;
+  background: #6bc14c;
+  transition: width 0.35s ease;
+}
+
+.vol-progress-fill.complete {
+  width: 100%;
+}
+
+/* FORM CONTENT */
+
+.vol-form-content {
+  padding: 45px;
+  animation: volFadeIn 0.4s ease;
+}
+
+@keyframes volFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vol-form-title {
+  margin-bottom: 32px;
+}
+
+.vol-form-title > span {
+  color: #6bc14c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.vol-form-title h3 {
+  margin: 9px 0;
+  color: #02602d;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.vol-form-title p {
+  margin: 0;
+  color: #809487;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.vol-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 22px;
+}
+
+.vol-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vol-field-full {
+  grid-column: 1 / -1;
+}
+
+.vol-field > label {
+  color: #214c32;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.vol-field > label span {
+  color: #e45d5d;
+}
+
+.vol-field input:not([type="radio"]):not([type="checkbox"]),
+.vol-field select,
+.vol-field textarea {
+  width: 100%;
+  min-height: 51px;
+  padding: 13px 15px;
+  outline: none;
+  border: 1px solid #dce8de;
+  border-radius: 9px;
+  background: #fbfdfb;
+  color: #244c32;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.vol-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.vol-field input::placeholder,
+.vol-field textarea::placeholder {
+  color: #a3b1a7;
+}
+
+.vol-field input:focus,
+.vol-field select:focus,
+.vol-field textarea:focus {
+  border-color: #6bc14c;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(107, 193, 76, 0.12);
+}
+
+.vol-field select {
+  cursor: pointer;
+}
+
+.vol-field-hint {
+  margin: -2px 0 4px;
+  color: #809487;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.vol-field-hint + input {
+  margin-bottom: 3px;
+}
+
+/* RADIO AND CHECKBOX */
+
+.vol-radio-group,
+.vol-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vol-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 10px 15px;
+  border: 1px solid #dce8de;
+  border-radius: 9px;
+  background: #fbfdfb;
+  color: #52705d;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vol-choice:hover {
+  border-color: #88c749;
+  background: #f3f9ef;
+}
+
+.vol-choice:has(input:checked) {
+  border-color: #6bc14c;
+  background: #f0f8eb;
+  color: #02602d;
+}
+
+.vol-choice input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #02602d;
+  cursor: pointer;
+}
+
+.vol-other-input {
+  margin-top: 10px;
+}
+
+/* ERRORS */
+
+.vol-error {
+  color: #d84b4b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* FORM ACTIONS */
+
+.vol-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 45px;
+  border-top: 1px solid #e7eee8;
+  background: #fbfdfb;
+}
+
+.vol-next-button,
+.vol-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 50px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.vol-next-button {
+  margin-left: auto;
+  background: #02602d;
+  color: #fff;
+}
+
+.vol-next-button:hover {
+  background: #6bc14c;
+  color: #02602d;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(2, 96, 45, 0.15);
+}
+
+.vol-back-button {
+  border: 1px solid #d5e2d9;
+  background: #fff;
+  color: #52705d;
+}
+
+.vol-back-button:hover {
+  border-color: #02602d;
+  color: #02602d;
+}
+
+/* SUCCESS */
+
+.vol-success {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.vol-success-icon {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  background: #e9f5e3;
+  color: #02602d;
+}
+
+.vol-success h1 {
+  margin: 0 0 15px;
+  color: #02602d;
+  font-size: 36px;
+}
+
+.vol-success p {
+  max-width: 570px;
+  color: #668071;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.vol-success button {
+  margin-top: 20px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 50px;
+  background: #02602d;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.vol-success button:hover {
+  background: #6bc14c;
+  color: #02602d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .vol-hero {
+    min-height: 500px;
+    padding: 120px 6% 75px;
+  }
+
+  .vol-hero h1 {
+    font-size: clamp(43px, 9vw, 65px);
+  }
+
+  .vol-form-section {
+    padding: 75px 16px 90px;
+  }
+
+  .vol-progress {
+    padding: 25px 22px;
+  }
+
+  .vol-progress-step {
+    gap: 9px;
+  }
+
+  .vol-progress-step strong {
+    font-size: 11px;
+  }
+
+  .vol-progress-step small {
+    font-size: 10px;
+  }
+
+  .vol-step-number {
+    width: 37px;
+    height: 37px;
+  }
+
+  .vol-form-content {
+    padding: 32px 22px;
+  }
+
+  .vol-form-actions {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 550px) {
+  .vol-hero {
+    min-height: 470px;
+    padding: 110px 22px 65px;
+  }
+
+  .vol-hero h1 {
+    font-size: 46px;
+    letter-spacing: -1.5px;
+  }
+
+  .vol-hero p {
+    font-size: 14px;
+  }
+
+  .vol-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .vol-form-grid {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+
+  .vol-field-full {
+    grid-column: auto;
+  }
+
+  .vol-progress {
+    padding: 22px 15px;
+  }
+
+  .vol-progress-steps {
+    gap: 8px;
+  }
+
+  .vol-progress-step {
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .vol-progress-step strong {
+    max-width: 105px;
+    line-height: 1.4;
+  }
+
+  .vol-progress-step small {
+    display: none;
+  }
+
+  .vol-step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .vol-form-content {
+    padding: 28px 18px;
+  }
+
+  .vol-form-title h3 {
+    font-size: 23px;
+  }
+
+  .vol-form-actions {
+    padding: 18px;
+  }
+
+  .vol-next-button,
+  .vol-back-button {
+    min-height: 45px;
+    padding: 12px 17px;
+    font-size: 12px;
+  }
+
+  .vol-radio-group,
+  .vol-checkbox-group {
+    gap: 8px;
+  }
+
+  .vol-choice {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+
+  .vol-success h1 {
+    font-size: 29px;
+  }
+}

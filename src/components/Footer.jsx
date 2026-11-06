@@ -48,7 +48,7 @@ function Footer() {
 
         <div className="footer-logo">
           <a href="/">
-            <img src="/images/ecohub-logo-white.png" alt="EcoHub" />
+            <img src="/images/ecohub-logo-white.webp" alt="EcoHub" />
           </a>
         </div>
 
@@ -116,27 +116,51 @@ function Footer() {
 
         <div className="footer-bottom">
           <div className="footer-socials">
-            <a href="#" aria-label="Facebook">
+            <a 
+              href="https://www.facebook.com/EcoHub.az/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Facebook">
               <FaFacebookF />
             </a>
 
-            <a href="#" aria-label="Instagram">
+            <a 
+              href="https://www.instagram.com/ecohub.az/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Instagram">
               <FaInstagram />
             </a>
 
-            <a href="mailto:info@ecohub.az" aria-label="Email">
+            <a 
+              href="mailto:info@ecohub.az" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Email">
               <Mail />
             </a>
 
-            <a href="#" aria-label="YouTube">
+            <a 
+              href="https://www.youtube.com/channel/UCdKlBkodWtXjjmZCzpwDCIw" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="YouTube">
               <FaYoutube />
             </a>
 
-            <a href="#" aria-label="LinkedIn">
+            <a 
+              href="https://www.linkedin.com/company/ecohub-azerbaijan/" 
+              rel="noopener noreferrer"
+              target="_blank" 
+              aria-label="LinkedIn">
               <FaLinkedinIn />
             </a>
 
-            <a href="#" aria-label="TikTok">
+            <a 
+              href="https://www.tiktok.com/@ecohub.az" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="TikTok">
               <FaTiktok />
             </a>
           </div>

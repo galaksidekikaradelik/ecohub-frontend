@@ -11,7 +11,7 @@ const About = () => {
         data-aos="fade-right"
       >
         <img
-          src="/images/about-eco.png"
+          src="/images/about-eco.webp"
           alt="EcoHub ekoloji fəaliyyətləri"
         />
       </div>
@@ -60,7 +60,7 @@ const About = () => {
           </p>
 
           <a
-            href="#activities"
+            href="/about"
             className="about-button"
             data-aos="fade-up"
             data-aos-delay="450"

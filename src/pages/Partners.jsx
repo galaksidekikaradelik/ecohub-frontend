@@ -4,28 +4,28 @@ import { Link } from "react-router-dom";
 import "../style/page/partners.css";
 
 const partners = [
-  { name: "ADA University", logo: "ada-university.png" },
-  { name: "ADRA", logo: "adra.png" },
-  { name: "Araz", logo: "araz.png" },
-  { name: "Bakcell", logo: "bakcell.png" },
-  { name: "Bravo", logo: "bravo.png" },
-  { name: "Carlsberg Azerbaijan", logo: "carlsberg-azerbaijan.png" },
-  { name: "Coca-Cola", logo: "coca-cola.png" },
-  { name: "Ekologiya Nazirliyi", logo: "ecology-ministry.png" },
-  { name: "GETF", logo: "getf.png" },
-  { name: "Global Water Challenge", logo: "global-water-challenge.png" },
-  { name: "JTI", logo: "jti.png" },
-  { name: "LU-MUN", logo: "lu-mun.png" },
-  { name: "McDonald's", logo: "mcdonalds.png" },
-  { name: "PACT", logo: "pact.png" },
-  { name: "PASHA Bank", logo: "pasha-bank.png" },
-  { name: "PASHA Holding", logo: "pasha-holding.png" },
-  { name: "P&G", logo: "pg.png" },
-  { name: "PwC", logo: "pwc.png" },
-  { name: "SOCAR", logo: "socar.png" },
-  { name: "Dövlət Su Agentliyi", logo: "state-water-agency.png" },
-  { name: "Təmiz Şəhər", logo: "temiz-seher.png" },
-  { name: "TotalEnergies", logo: "totalenergies.png" },
+  { name: "ADA University", logo: "ada-university.webp" },
+  { name: "ADRA", logo: "adra.webp" },
+  { name: "Araz", logo: "araz.webp" },
+  { name: "Bakcell", logo: "bakcell.webp" },
+  { name: "Bravo", logo: "bravo.webp" },
+  { name: "Carlsberg Azerbaijan", logo: "carlsberg-azerbaijan.webp" },
+  { name: "Coca-Cola", logo: "coca-cola.webp" },
+  { name: "Ekologiya Nazirliyi", logo: "ecology-ministry.webp" },
+  { name: "GETF", logo: "getf.webp" },
+  { name: "Global Water Challenge", logo: "global-water-challenge.webp" },
+  { name: "JTI", logo: "jti.webp" },
+  { name: "LU-MUN", logo: "lu-mun.webp" },
+  { name: "McDonald's", logo: "mcdonalds.webp" },
+  { name: "PACT", logo: "pact.webp" },
+  { name: "PASHA Bank", logo: "pasha-bank.webp" },
+  { name: "PASHA Holding", logo: "pasha-holding.webp" },
+  { name: "P&G", logo: "pg.webp" },
+  { name: "PwC", logo: "pwc.webp" },
+  { name: "SOCAR", logo: "socar.webp" },
+  { name: "Dövlət Su Agentliyi", logo: "state-water-agency.webp" },
+  { name: "Təmiz Şəhər", logo: "temiz-seher.webp" },
+  { name: "TotalEnergies", logo: "totalenergies.webp" },
 ];
 
 function Partners() {
@@ -38,8 +38,6 @@ function Partners() {
           className="partners-hero-content"
           data-aos="fade-up"
         >
-          <span>ECOHUB / TƏRƏFDAŞLAR</span>
-
           <h1>
             Güclü tərəfdaşlıq,
             <br />
@@ -61,14 +59,7 @@ function Partners() {
           className="partners-heading"
           data-aos="fade-up"
         >
-          <span>BİRLİKDƏ DAHA GÜCLÜYÜK</span>
-
           <h2>Tərəfdaşlarımız</h2>
-
-          <p>
-            Ortaq məqsədlərimiz və güclü əməkdaşlığımız
-            sayəsində daha yaşıl gələcək qururuq.
-          </p>
         </div>
 
         {/* PARTNERS GRID */}
@@ -99,9 +90,6 @@ function Partners() {
         data-aos="fade-up"
       >
         <div className="partners-cta-content">
-
-          <span>GƏLƏCƏYİ BİRLİKDƏ QURAQ</span>
-
           <h2>
             Siz də tərəfdaşımız olun!
           </h2>

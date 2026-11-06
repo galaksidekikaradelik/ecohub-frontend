@@ -8,6 +8,7 @@ const navLinks = [
   { title: "LAYİHƏLƏR", href: "/projects" },
   { title: "XƏBƏRLƏR", href: "/news" },
   { title: "TƏRƏFDAŞLAR", href: "/partners" },
+  { title: "KÖNÜLLÜLƏRİMİZ", href: "/volunteers" },
   { title: "HAQQIMIZDA", href: "/about" },
   { title: "ƏLAQƏ", href: "/contact" },
 ];
@@ -42,7 +43,7 @@ const Navbar = () => {
         {/* Logo */}
         <NavLink to="/" className="navbar-logo">
           <img
-            src="/images/ecohub-logo-white.png"
+            src="/images/ecohub-logo-white.webp"
             alt="EcoHub"
           />
         </NavLink>
