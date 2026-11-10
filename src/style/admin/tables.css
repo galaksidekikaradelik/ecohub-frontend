@@ -1,0 +1,89 @@
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--admin-border);
+  text-align: left;
+  font-size: 13px;
+}
+
+.admin-table th {
+  color: var(--admin-muted);
+  font-weight: 600;
+  background: #FAFCFA;
+}
+
+.admin-table td {
+  color: var(--admin-text);
+}
+
+.admin-table tbody tr:hover {
+  background: #FAFCFA;
+}
+
+.admin-table-image {
+  width: 54px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.admin-table-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-status-new {
+  background: #E9F2FF;
+  color: #3975C6;
+}
+
+.admin-status-review {
+  background: #FFF4DF;
+  color: #B77A1C;
+}
+
+.admin-status-accepted {
+  background: #E5F5E9;
+  color: #278347;
+}
+
+.admin-status-rejected {
+  background: #FCEAEA;
+  color: #C44747;
+}
+
+.admin-status-select {
+  padding: 7px 9px;
+  border: none;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.admin-empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--admin-muted);
+}

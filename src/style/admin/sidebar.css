@@ -1,0 +1,381 @@
+
+/* =====================================
+   ECOHUB ADMIN SIDEBAR
+===================================== */
+
+.admin-sidebar {
+
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+
+  width: 224px;
+  height: 100vh;
+  padding: 12px 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f8fbf9;
+  border-right: 1px solid #e8efeb;
+
+  overflow: visible;
+}
+
+.admin-sidebar-green-shape {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 16px;
+
+  width: var(--sb-strip);
+
+  background: linear-gradient(
+    180deg,
+    #087c46 0%,
+    #006b3d 45%,
+    #005b35 100%
+  );
+
+  border-radius: 42px;
+  z-index: 0;
+}
+
+
+.admin-sidebar-brand {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 96px;
+  flex-shrink: 0;
+}
+
+.admin-brand-icon {
+  width: var(--sb-strip);
+  height: 88px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--sb-mint);
+}
+
+.admin-brand-icon svg {
+  transition: transform 0.25s ease;
+}
+
+.admin-brand-icon:hover svg {
+  transform: rotate(-12deg);
+}
+
+.admin-brand-text {
+  min-width: 0;
+}
+
+.admin-brand-text h2 {
+  margin: 0 0 7px;
+
+  color: #006b3d;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.admin-brand-text span {
+  color: #6b7a72;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.admin-sidebar-close {
+  display: none;
+}
+
+
+.admin-sidebar-nav {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1;
+  min-height: 0;
+  padding-top: 4px;
+}
+
+.admin-nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: var(--sb-strip);
+  min-height: var(--sb-item);
+  padding: 0 16px;
+
+  flex-shrink: 0;
+
+  color: #fff;
+  background: transparent;
+  text-decoration: none;
+
+  border-radius: 30px;
+  white-space: nowrap;
+
+  transition:
+    width 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.admin-nav-link svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.admin-nav-link span {
+  opacity: 0;
+  visibility: hidden;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.admin-nav-link:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.admin-nav-link:active {
+  transform: scale(0.98);
+}
+
+.admin-nav-link.active {
+  width: var(--sb-pill);
+  min-width: var(--sb-pill);
+
+  z-index: 3;
+
+  color: #006b3d;
+  font-weight: 700;
+
+  background: var(--sb-mint);
+  box-shadow: 0 3px 10px rgba(0, 80, 45, 0.04);
+}
+
+.admin-nav-link.active span {
+  opacity: 1;
+  visibility: visible;
+}
+
+.admin-nav-link.active svg {
+  color: #006b3d;
+}
+
+
+.admin-nav-link.active::before,
+.admin-nav-link.active::after {
+  content: "";
+
+  position: absolute;
+  left: var(--sb-strip);
+
+  width: var(--sb-fillet);
+  height: var(--sb-fillet);
+
+  pointer-events: none;
+}
+
+
+.admin-nav-link.active::before {
+  top: calc(0px - var(--sb-fillet));
+
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent var(--sb-fillet),
+    var(--sb-green) calc(var(--sb-fillet) + 0.5px)
+  );
+}
+
+
+.admin-nav-link.active::after {
+  bottom: calc(0px - var(--sb-fillet));
+
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent var(--sb-fillet),
+    var(--sb-green) calc(var(--sb-fillet) + 0.5px)
+  );
+}
+
+.admin-sidebar-bottom {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar-settings,
+.admin-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--sb-strip);
+  height: var(--sb-item);
+
+  color: #fff;
+  background: transparent;
+
+  border: none;
+  border-radius: 30px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.admin-sidebar-settings:hover,
+.admin-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.admin-sidebar-settings:active,
+.admin-logout-btn:active {
+  transform: scale(0.94);
+}
+
+.admin-sidebar-settings svg,
+.admin-logout-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.admin-user-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  font-weight: 700;
+
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.admin-sidebar-overlay {
+  display: none;
+}
+
+.admin-brand-icon img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.admin-nav-link:hover:not(.active),
+.admin-nav-link:focus-visible:not(.active) {
+  width: var(--sb-pill);
+  z-index: 4;
+  color: var(--admin-primary, #006b3d);
+  background: #eafcf1;
+  outline: none;
+}
+
+.admin-nav-link:hover:not(.active) span,
+.admin-nav-link:focus-visible:not(.active) span {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease 0.08s;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-close {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+
+    color: var(--admin-text, #1b2b22);
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .admin-sidebar-close:hover {
+    background: #edf5ef;
+  }
+
+  .admin-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+
+    display: block;
+    background: rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media (max-height: 760px) {
+  .admin-sidebar {
+    --sb-item: 46px;
+  }
+
+  .admin-sidebar-nav,
+  .admin-sidebar-bottom {
+    gap: 6px;
+  }
+
+  .admin-sidebar-brand {
+    min-height: 86px;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-sidebar {
+    width: 224px;
+  }
+
+  .admin-nav-link.active {
+    width: 208px;
+    min-width: 208px;
+  }
+}

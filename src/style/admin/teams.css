@@ -1,0 +1,134 @@
+
+/* ========================================
+   KOMANDA KARTLARI
+======================================== */
+
+.admin-team-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+
+.admin-team-card-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-team-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-team-card-arrow {
+  flex-shrink: 0;
+  color: var(--admin-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.admin-team-card-main:hover .admin-team-card-arrow {
+  transform: translateX(4px);
+  color: var(--admin-primary);
+}
+
+/* ========================================
+   REDAKTƏ VƏ SİLMƏ DÜYMƏLƏRİ
+======================================== */
+
+.admin-team-card-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.admin-team-edit-btn,
+.admin-team-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+  background: var(--admin-white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Redaktə düyməsi */
+
+.admin-team-edit-btn {
+  color: var(--admin-primary);
+}
+
+.admin-team-edit-btn:hover {
+  background: #EAF4ED;
+  border-color: var(--admin-secondary);
+}
+
+/* Silmə düyməsi */
+
+.admin-team-delete-btn {
+  color: var(--admin-danger);
+}
+
+.admin-team-delete-btn:hover {
+  background: #FDECEC;
+  border-color: var(--admin-danger);
+}
+
+/* ========================================
+   SİLMƏ MODALININ TƏSDİQ DÜYMƏSİ
+======================================== */
+
+.admin-team-confirm-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: var(--admin-danger);
+  color: var(--admin-white);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-team-confirm-delete:hover {
+  background: #C43D3D;
+}
+
+/* ========================================
+   MOBİL UYĞUNLAŞDIRMA
+======================================== */
+
+@media (max-width: 520px) {
+  .admin-team-card {
+    gap: 8px;
+  }
+
+  .admin-team-card-main {
+    gap: 9px;
+  }
+
+  .admin-team-card-actions {
+    gap: 5px;
+  }
+
+  .admin-team-edit-btn,
+  .admin-team-delete-btn {
+    width: 31px;
+    height: 31px;
+  }
+}

@@ -63,22 +63,53 @@ const activities = [
 const teamMembers = [
   {
     id: 1,
-    name: "Ad Soyad",
-    position: "Vəzifə",
-    image: "/images/team-1.webp",
+    name: "Tükəzban Hüseynova",
+    position: "Sədr",
+    image: "/images/team-1.png",
   },
   {
     id: 2,
-    name: "Ad Soyad",
-    position: "Vəzifə",
-    image: "/images/team-2.webp",
+    name: "Əlirza Əliyev",
+    position: "Maliyyə və strateji planlama meneceri",
+    image: "/images/team-2.png",
   },
   {
     id: 3,
-    name: "Ad Soyad",
-    position: "Vəzifə",
-    image: "/images/team-3.webp",
+    name: "Türkan Şahvələdli",
+    position: "Maarifləndirmə və kommunikasiya meneceri",
+    image: "/images/team-3.png",
   },
+    {
+    id: 4,
+    name: "Raul İsrafilov",
+    position: "Layihələrin idarəedilməsi mütəxəssisi",
+    image: "/images/team-4.png",
+  },
+  {
+    id: 5,
+    name: "Murad Şükürlü",
+    position: "Kommunikasiya mütəxəssisi",
+    image: "/images/team-5.png",
+  },
+  {
+    id: 6,
+    name: "Zaur Məmmədov",
+    position: "Satınalma və təchizat mütəxəssisi",
+    image: "/images/team-6.png",
+  },
+    {
+    id: 7,
+    name: "Rauf Zeynalov",
+    position: "Baş rəqəmsal inzibatçı",
+    image: "/images/team-7.png",
+  },
+  {
+    id: 8,
+    name: "Məhəmmədəli Kazımov",
+    position: "IT mütəxəssisi",
+    image: "/images/team-8.png",
+  },
+
 ];
 
 function About() {
@@ -118,7 +149,7 @@ function About() {
 
             <div className="who-image">
               <img
-                src="/images/about-eco.webp"
+                src="/images/about-content.png"
                 alt="EcoHub ekoloji təşəbbüsləri"
               />
             </div>

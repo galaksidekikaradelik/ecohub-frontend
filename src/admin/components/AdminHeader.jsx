@@ -15,8 +15,6 @@ function AdminHeader({ onMenuClick, title = "İdarəetmə paneli" }) {
         </button>
 
         <div>
-          <span className="admin-header-caption">ECOHUB / ADMIN</span>
-          <h2>{title}</h2>
         </div>
       </div>
 

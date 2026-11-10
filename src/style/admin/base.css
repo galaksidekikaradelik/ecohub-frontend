@@ -1,0 +1,24 @@
+* {
+  box-sizing: border-box;
+}
+
+.admin-page {
+  min-height: 100vh;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: inherit;
+}
+
+.admin-card {
+  background: var(--admin-white);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--admin-muted);
+}

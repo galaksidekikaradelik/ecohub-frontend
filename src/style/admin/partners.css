@@ -1,0 +1,124 @@
+.admin-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-partner-card {
+  padding: 20px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--admin-border);
+  border-radius: 13px;
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-partner-logo {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 17px;
+  overflow: hidden;
+  color: var(--admin-primary);
+  background: #EDF5EF;
+  border-radius: 12px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.admin-partner-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-partner-card h3 {
+  margin: 0 0 8px;
+  color: var(--admin-primary);
+  font-size: 16px;
+}
+
+.admin-partner-card p {
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-partner-card > a {
+  color: var(--admin-primary);
+  font-size: 12px;
+}
+
+.admin-partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+
+/* Tərəfdaş loqoları */
+
+.admin-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-partner-card {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  box-shadow: var(--admin-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-partner-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(2, 96, 45, 0.1);
+}
+
+.admin-partner-logo {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #edf2ee;
+  border-radius: 10px;
+}
+
+.admin-partner-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-partner-logo span {
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.admin-partner-card .admin-item-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .admin-partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-partner-grid {
+    grid-template-columns: 1fr;
+  }
+}

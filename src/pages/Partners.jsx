@@ -4,28 +4,28 @@ import { Link } from "react-router-dom";
 import "../style/page/partners.css";
 
 const partners = [
-  { name: "ADA University", logo: "ada-university.webp" },
-  { name: "ADRA", logo: "adra.webp" },
-  { name: "Araz", logo: "araz.webp" },
-  { name: "Bakcell", logo: "bakcell.webp" },
-  { name: "Bravo", logo: "bravo.webp" },
-  { name: "Carlsberg Azerbaijan", logo: "carlsberg-azerbaijan.webp" },
-  { name: "Coca-Cola", logo: "coca-cola.webp" },
-  { name: "Ekologiya Nazirliyi", logo: "ecology-ministry.webp" },
-  { name: "GETF", logo: "getf.webp" },
-  { name: "Global Water Challenge", logo: "global-water-challenge.webp" },
-  { name: "JTI", logo: "jti.webp" },
-  { name: "LU-MUN", logo: "lu-mun.webp" },
-  { name: "McDonald's", logo: "mcdonalds.webp" },
-  { name: "PACT", logo: "pact.webp" },
-  { name: "PASHA Bank", logo: "pasha-bank.webp" },
-  { name: "PASHA Holding", logo: "pasha-holding.webp" },
-  { name: "P&G", logo: "pg.webp" },
-  { name: "PwC", logo: "pwc.webp" },
-  { name: "SOCAR", logo: "socar.webp" },
-  { name: "Dövlət Su Agentliyi", logo: "state-water-agency.webp" },
-  { name: "Təmiz Şəhər", logo: "temiz-seher.webp" },
-  { name: "TotalEnergies", logo: "totalenergies.webp" },
+  { name: "ADA University", logo: "ada-university.webp", website: "" },
+  { name: "ADRA", logo: "adra.webp", website: "" },
+  { name: "Araz", logo: "araz.webp", website: "" },
+  { name: "Bakcell", logo: "bakcell.webp", website: "" },
+  { name: "Bravo", logo: "bravo.webp", website: "" },
+  { name: "Carlsberg Azerbaijan", logo: "carlsberg-azerbaijan.webp", website: "" },
+  { name: "Coca-Cola", logo: "coca-cola.webp", website: "" },
+  { name: "Ekologiya Nazirliyi", logo: "ecology-ministry.webp", website: "" },
+  { name: "GETF", logo: "getf.webp", website: "" },
+  { name: "Global Water Challenge", logo: "global-water-challenge.webp", website: "" },
+  { name: "JTI", logo: "jti.webp", website: "" },
+  { name: "LU-MUN", logo: "lu-mun.webp", website: "" },
+  { name: "McDonald's", logo: "mcdonalds.webp", website: "" },
+  { name: "PACT", logo: "pact.webp", website: "" },
+  { name: "PASHA Bank", logo: "pasha-bank.webp", website: "" },
+  { name: "PASHA Holding", logo: "pasha-holding.webp", website: "" },
+  { name: "P&G", logo: "pg.webp", website: "" },
+  { name: "PwC", logo: "pwc.webp", website: "" },
+  { name: "SOCAR", logo: "socar.webp", website: "" },
+  { name: "Dövlət Su Agentliyi", logo: "state-water-agency.webp", website: "" },
+  { name: "Təmiz Şəhər", logo: "temiz-seher.webp", website: "" },
+  { name: "TotalEnergies", logo: "totalenergies.webp", website: "" },
 ];
 
 function Partners() {
@@ -54,7 +54,6 @@ function Partners() {
       {/* PARTNERS SECTION */}
       <section className="partners-section">
 
-        {/* HEADING */}
         <div
           className="partners-heading"
           data-aos="fade-up"
@@ -64,23 +63,39 @@ function Partners() {
 
         {/* PARTNERS GRID */}
         <div className="partners-grid">
-          {partners.map((partner, index) => (
-            <div
-              className="partner-card"
-              key={partner.logo}
-              data-aos="zoom-in"
-              data-aos-delay={(index % 4) * 100}
-            >
+          {partners.map((partner, index) => {
+            const logo = (
               <img
                 src={`/partners/${partner.logo}`}
                 alt={partner.name}
                 loading="lazy"
               />
-            </div>
-          ))}
-        </div>
+            );
 
-        
+            return (
+              <div
+                className="partner-card"
+                key={partner.logo}
+                data-aos="zoom-in"
+                data-aos-delay={(index % 4) * 100}
+              >
+                {partner.website ? (
+                  <a
+                    href={partner.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${partner.name} veb-saytına keç`}
+                    className="partner-link"
+                  >
+                    {logo}
+                  </a>
+                ) : (
+                  logo
+                )}
+              </div>
+            );
+          })}
+        </div>
 
       </section>
 
@@ -107,7 +122,6 @@ function Partners() {
             Tərəfdaşlıq üçün müraciət et
             <span>↗</span>
           </Link>
-
         </div>
       </section>
 

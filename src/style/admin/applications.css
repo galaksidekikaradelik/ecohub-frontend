@@ -1,0 +1,213 @@
+
+/* APPLICATIONS PAGE */
+
+.admin-applications {
+  width: 100%;
+}
+
+/* TOOLBAR */
+.admin-toolbar,
+.admin-app-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 380px);
+  color: var(--admin-muted);
+}
+
+.admin-search .admin-input {
+  min-width: 0;
+}
+
+.admin-muted-text {
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+/* FILTERS */
+.admin-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-filter-btn {
+  padding: 9px 15px;
+  color: var(--admin-muted);
+  background: #FFFFFF;
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.admin-filter-btn:hover,
+.admin-filter-btn.active {
+  color: var(--admin-primary);
+  background: #EAF4EC;
+  border-color: #CDE5D2;
+}
+
+/* APPLICATION TABLE */
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--admin-border);
+  border-radius: 15px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 16px 17px;
+  border-bottom: 1px solid var(--admin-border);
+  text-align: left;
+  font-size: 13px;
+}
+
+.admin-table th {
+  color: #718177;
+  background: #F8FBF9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.admin-table td {
+  color: var(--admin-text);
+}
+
+.admin-table tbody tr {
+  transition: background .2s ease;
+}
+
+.admin-table tbody tr:hover {
+  background: #F8FBF9;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* STATUS BADGES */
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-status-new {
+  color: #3975C6;
+  background: #E9F2FF;
+}
+
+.admin-status-review {
+  color: #B77A1C;
+  background: #FFF4DF;
+}
+
+.admin-status-accepted {
+  color: #278347;
+  background: #E5F5E9;
+}
+
+.admin-status-rejected {
+  color: #C44747;
+  background: #FCEAEA;
+}
+
+/* STATUS SELECT */
+.admin-status-select {
+  padding: 8px 11px;
+  color: var(--admin-text);
+  background: #F7FAF7;
+  border: 1px solid var(--admin-border);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+/* TABLE ACTIONS */
+.admin-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--admin-primary);
+  background: #F2F8F4;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.admin-icon-btn:hover {
+  background: #E3F2E7;
+}
+
+.admin-icon-btn.danger {
+  color: var(--admin-danger);
+}
+
+.admin-icon-btn.danger:hover {
+  background: #FCECEC;
+}
+
+/* EMPTY STATE */
+.admin-empty {
+  padding: 45px 20px;
+  color: var(--admin-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .admin-toolbar,
+  .admin-app-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-search {
+    width: 100%;
+  }
+
+  .admin-filters {
+    width: 100%;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 13px 12px;
+  }
+}

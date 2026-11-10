@@ -1,0 +1,168 @@
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-form-full {
+  grid-column: 1 / -1;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-form-group label {
+  color: var(--admin-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-input,
+.admin-select,
+.admin-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: var(--admin-text);
+  font: inherit;
+  font-size: 14px;
+  transition: .2s ease;
+}
+
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus {
+  border-color: var(--admin-secondary);
+  box-shadow: 0 0 0 3px rgba(107, 193, 76, .12);
+}
+
+.admin-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 145px;
+  padding: 20px;
+  color: var(--admin-primary);
+  background: #F7FAF7;
+  border: 1px dashed #A9C6AF;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.admin-upload-icon {
+  margin-bottom: 10px;
+}
+
+.admin-upload-zone strong {
+  font-size: 13px;
+}
+
+.admin-upload-zone small {
+  margin-top: 6px;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+.admin-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.admin-image-preview {
+  position: relative;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.admin-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-image-preview button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: white;
+  background: rgba(160, 30, 30, .85);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.admin-image-preview > span {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 3px 7px;
+  color: white;
+  background: rgba(0, 0, 0, .55);
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.admin-upload-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.admin-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-detail-grid > div {
+  padding: 13px;
+  background: #F7FAF7;
+  border-radius: 9px;
+}
+
+.admin-detail-grid span,
+.admin-detail-grid strong {
+  display: block;
+}
+
+.admin-detail-grid span {
+  margin-bottom: 6px;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+.admin-detail-grid strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-detail-full {
+  grid-column: 1 / -1;
+}
+
+.admin-detail-status {
+  max-width: 180px;
+}

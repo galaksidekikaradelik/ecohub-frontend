@@ -11,7 +11,9 @@ const initialProjects = [
     category: "Ağacəkmə",
     descriptionAz: "Yaşıllıq sahələrinin genişləndirilməsi.",
     descriptionEn: "Expanding green spaces.",
-    images: ["/images/project-trees.webp"]
+    descriptionLongAz: "Layihənin Azərbaycan dilində ətraflı məlumatı...",
+    descriptionLongEn: "Detailed information about the project...",
+    images: ["/images/project-trees.webp"],
   },
   {
     id: 2,
@@ -20,8 +22,10 @@ const initialProjects = [
     category: "Təkrar emal",
     descriptionAz: "Tullantıların düzgün çeşidlənməsi və təkrar emalı.",
     descriptionEn: "Proper waste sorting and recycling.",
-    images: ["/images/project-recycling.webp"]
-  }
+    descriptionLongAz: "Layihənin Azərbaycan dilində ətraflı məlumatı...",
+    descriptionLongEn: "Detailed information about the project...",
+    images: ["/images/project-recycling.webp"],
+  },
 ];
 
 const emptyForm = {
@@ -30,7 +34,9 @@ const emptyForm = {
   category: "",
   descriptionAz: "",
   descriptionEn: "",
-  images: []
+  descriptionLongAz: "",
+  descriptionLongEn: "",
+  images: [],
 };
 
 function AdminProjects() {
@@ -44,66 +50,102 @@ function AdminProjects() {
     project.titleAz.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Form sahələrini yeniləmək
   const updateField = (field, value) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    setForm((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
   };
 
+  // Yeni layihə yaratmaq
   const openCreate = () => {
     setEditingId(null);
-    setForm(emptyForm);
+    setForm({ ...emptyForm });
     setModalOpen(true);
   };
 
+  // Layihəni redaktə etmək
   const openEdit = (project) => {
     setEditingId(project.id);
-    setForm({ ...project });
+
+    setForm({
+      ...emptyForm,
+      ...project,
+      images: project.images || [],
+    });
+
     setModalOpen(true);
   };
 
+  // Layihəni yadda saxlamaq
   const saveProject = (event) => {
     event.preventDefault();
 
-    if (!form.titleAz.trim() || !form.titleEn.trim()) return;
+    if (!form.titleAz.trim() || !form.titleEn.trim()) {
+      return;
+    }
 
     if (editingId) {
       setProjects((prev) =>
         prev.map((item) =>
-          item.id === editingId ? { ...form, id: editingId } : item
+          item.id === editingId
+            ? { ...form, id: editingId }
+            : item
         )
       );
     } else {
       setProjects((prev) => [
-        { ...form, id: Date.now() },
-        ...prev
+        {
+          ...form,
+          id: Date.now(),
+        },
+        ...prev,
       ]);
     }
 
     setModalOpen(false);
+    setForm({ ...emptyForm });
+    setEditingId(null);
   };
 
+  // Layihəni silmək
   const deleteProject = (id) => {
-    if (window.confirm("Bu layihəni silmək istədiyinizə əminsiniz?")) {
-      setProjects((prev) => prev.filter((item) => item.id !== id));
+    if (
+      window.confirm(
+        "Bu layihəni silmək istədiyinizə əminsiniz?"
+      )
+    ) {
+      setProjects((prev) =>
+        prev.filter((item) => item.id !== id)
+      );
     }
   };
 
   return (
     <section>
+      {/* Səhifə başlığı */}
       <div className="admin-page-heading">
         <div>
           <h1>Layihələr</h1>
-          <p>EcoHub layihələrini əlavə et və idarə et.</p>
         </div>
 
-        <button className="admin-btn" onClick={openCreate}>
-          <Plus size={18} /> Yeni layihə
+        <button
+          type="button"
+          className="admin-btn"
+          onClick={openCreate}
+        >
+          <Plus size={18} />
+          Yeni layihə
         </button>
       </div>
 
+      {/* Layihələr */}
       <div className="admin-card">
         <div className="admin-toolbar">
           <div className="admin-search">
             <Search size={18} />
+
             <input
               className="admin-input"
               placeholder="Layihə axtar..."
@@ -111,12 +153,18 @@ function AdminProjects() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <span className="admin-muted-text">{projects.length} layihə</span>
+
+          <span className="admin-muted-text">
+            {projects.length} layihə
+          </span>
         </div>
 
         <div className="admin-project-grid">
           {filteredProjects.map((project) => (
-            <article className="admin-project-card" key={project.id}>
+            <article
+              className="admin-project-card"
+              key={project.id}
+            >
               <div className="admin-project-image">
                 {project.images?.[0] && (
                   <img
@@ -128,6 +176,7 @@ function AdminProjects() {
                     alt={project.titleAz}
                   />
                 )}
+
                 <span>{project.category}</span>
               </div>
 
@@ -137,17 +186,21 @@ function AdminProjects() {
 
                 <div className="admin-item-actions">
                   <button
+                    type="button"
                     className="admin-btn admin-btn-secondary"
                     onClick={() => openEdit(project)}
                   >
-                    <Pencil size={15} /> Redaktə
+                    <Pencil size={15} />
+                    Redaktə
                   </button>
 
                   <button
+                    type="button"
                     className="admin-btn admin-btn-danger"
                     onClick={() => deleteProject(project.id)}
                   >
-                    <Trash2 size={15} /> Sil
+                    <Trash2 size={15} />
+                    Sil
                   </button>
                 </div>
               </div>
@@ -155,59 +208,180 @@ function AdminProjects() {
           ))}
 
           {filteredProjects.length === 0 && (
-            <div className="admin-empty">Layihə tapılmadı.</div>
+            <div className="admin-empty">
+              Layihə tapılmadı.
+            </div>
           )}
         </div>
       </div>
 
+      {/* Yeni layihə / Redaktə modalı */}
       {modalOpen && (
         <div className="admin-modal-backdrop">
-          <form className="admin-modal" onSubmit={saveProject}>
+          <form
+            className="admin-modal"
+            onSubmit={saveProject}
+          >
             <div className="admin-modal-header">
               <div>
-                <h2>{editingId ? "Layihəni redaktə et" : "Yeni layihə"}</h2>
-                <p>Layihənin məlumatlarını daxil et.</p>
+                <h2>
+                  {editingId
+                    ? "Layihəni redaktə et"
+                    : "Yeni layihə"}
+                </h2>
+
+                <p>
+                  Layihənin bütün məlumatlarını daxil et.
+                </p>
               </div>
-              <button type="button" className="admin-icon-btn" onClick={() => setModalOpen(false)}>
+
+              <button
+                type="button"
+                className="admin-icon-btn"
+                onClick={() => setModalOpen(false)}
+                aria-label="Bağla"
+              >
                 <X size={21} />
               </button>
             </div>
 
             <div className="admin-form-grid">
+              {/* Layihə adları */}
               <div className="admin-form-group">
                 <label>Layihənin adı (AZ) *</label>
-                <input className="admin-input" value={form.titleAz} onChange={(e) => updateField("titleAz", e.target.value)} required />
+
+                <input
+                  className="admin-input"
+                  value={form.titleAz}
+                  onChange={(e) =>
+                    updateField("titleAz", e.target.value)
+                  }
+                  placeholder="Layihənin Azərbaycan dilində adı"
+                  required
+                />
               </div>
 
               <div className="admin-form-group">
                 <label>Project title (EN) *</label>
-                <input className="admin-input" value={form.titleEn} onChange={(e) => updateField("titleEn", e.target.value)} required />
+
+                <input
+                  className="admin-input"
+                  value={form.titleEn}
+                  onChange={(e) =>
+                    updateField("titleEn", e.target.value)
+                  }
+                  placeholder="Project title in English"
+                  required
+                />
               </div>
 
-              <div className="admin-form-group">
+              {/* Kateqoriya */}
+              <div className="admin-form-group admin-form-full">
                 <label>Kateqoriya</label>
-                <input className="admin-input" value={form.category} onChange={(e) => updateField("category", e.target.value)} />
+
+                <input
+                  className="admin-input"
+                  value={form.category}
+                  onChange={(e) =>
+                    updateField("category", e.target.value)
+                  }
+                  placeholder="Məsələn: Ağacəkmə, Təkrar emal..."
+                />
               </div>
 
+              {/* Qısa təsvir */}
               <div className="admin-form-group">
                 <label>Qısa təsvir (AZ)</label>
-                <textarea className="admin-textarea" value={form.descriptionAz} onChange={(e) => updateField("descriptionAz", e.target.value)} />
+
+                <textarea
+                  className="admin-textarea"
+                  rows={3}
+                  value={form.descriptionAz}
+                  onChange={(e) =>
+                    updateField("descriptionAz", e.target.value)
+                  }
+                  placeholder="Layihənin qısa təsviri..."
+                />
               </div>
 
               <div className="admin-form-group">
                 <label>Short description (EN)</label>
-                <textarea className="admin-textarea" value={form.descriptionEn} onChange={(e) => updateField("descriptionEn", e.target.value)} />
+
+                <textarea
+                  className="admin-textarea"
+                  rows={3}
+                  value={form.descriptionEn}
+                  onChange={(e) =>
+                    updateField("descriptionEn", e.target.value)
+                  }
+                  placeholder="Short project description..."
+                />
+              </div>
+
+              {/* Ətraflı məlumat */}
+              <div className="admin-form-group admin-form-full">
+                <label>Ətraflı məlumat (AZ)</label>
+
+                <textarea
+                  className="admin-textarea admin-long-textarea"
+                  rows={7}
+                  value={form.descriptionLongAz}
+                  onChange={(e) =>
+                    updateField(
+                      "descriptionLongAz",
+                      e.target.value
+                    )
+                  }
+                  placeholder="Layihənin məqsədi, fəaliyyəti, nəticələri və digər ətraflı məlumatları yaz..."
+                />
               </div>
 
               <div className="admin-form-group admin-form-full">
+                <label>Detailed information (EN)</label>
+
+                <textarea
+                  className="admin-textarea admin-long-textarea"
+                  rows={7}
+                  value={form.descriptionLongEn}
+                  onChange={(e) =>
+                    updateField(
+                      "descriptionLongEn",
+                      e.target.value
+                    )
+                  }
+                  placeholder="Write the project's goals, activities, results and other detailed information..."
+                />
+              </div>
+
+              {/* Şəkillər */}
+              <div className="admin-form-group admin-form-full">
                 <label>Layihə şəkilləri</label>
-                <ImageUploader images={form.images} onChange={(images) => updateField("images", images)} />
+
+                <ImageUploader
+                  images={form.images}
+                  onChange={(images) =>
+                    updateField("images", images)
+                  }
+                />
               </div>
             </div>
 
+            {/* Modal düymələri */}
             <div className="admin-modal-actions">
-              <button type="button" className="admin-btn admin-btn-secondary" onClick={() => setModalOpen(false)}>Ləğv et</button>
-              <button type="submit" className="admin-btn">Yadda saxla</button>
+              <button
+                type="button"
+                className="admin-btn admin-btn-secondary"
+                onClick={() => setModalOpen(false)}
+              >
+                Ləğv et
+              </button>
+
+              <button
+                type="submit"
+                className="admin-btn"
+              >
+                Yadda saxla
+              </button>
             </div>
           </form>
         </div>

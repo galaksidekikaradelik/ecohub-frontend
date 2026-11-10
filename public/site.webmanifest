@@ -1,0 +1,23 @@
+
+{
+  "name": "EcoHub",
+  "short_name": "EcoHub",
+  "description": "Ekoloji təşəbbüslər və könüllülük platforması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E9EFED",
+  "theme_color": "#02602D",
+  "lang": "az",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

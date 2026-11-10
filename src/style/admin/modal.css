@@ -1,0 +1,92 @@
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(15, 35, 22, .55);
+}
+
+.admin-modal {
+  width: min(100%, 780px);
+  max-height: 90vh;
+  padding: 25px;
+  overflow-y: auto;
+  background: white;
+  border-radius: 17px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+}
+
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.admin-modal-header h2 {
+  margin: 0 0 6px;
+  color: var(--admin-primary);
+  font-size: 21px;
+}
+
+.admin-modal-header p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: var(--admin-primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.admin-btn:hover {
+  background: #014D24;
+  transform: translateY(-1px);
+}
+
+.admin-btn-secondary {
+  background: #EAF3EC;
+  color: var(--admin-primary);
+}
+
+.admin-btn-secondary:hover {
+  background: #DCEBDD;
+  color: var(--admin-primary);
+}
+
+.admin-btn-danger {
+  background: #FCECEC;
+  color: var(--admin-danger);
+}
+
+.admin-btn-danger:hover {
+  background: #F8DADA;
+  color: #B72F2F;
+}

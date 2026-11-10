@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -13,11 +14,17 @@ import NewsDetail from "./pages/NewsDetail";
 import Partners from "./pages/Partners";
 import Contact from "./pages/Contact";
 import Volunteers from "./pages/Volunteers";
+import NotFound from "./pages/NotFound";
+import QrAttendance from "./pages/QrAttendance";
 
 import AdminLogin from "./admin/AdminLogin";
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/pages/AdminDashboard";
 import AdminApplications from "./admin/pages/AdminApplications";
+import AdminVolunteers from "./admin/pages/AdminVolunteers";
+import AdminTeams from "./admin/pages/AdminTeams";
+import AdminTeamDetail from "./admin/pages/AdminTeamDetail";
+import AdminCertificates from "./admin/pages/AdminCertificates";
 import AdminProjects from "./admin/pages/AdminProjects";
 import AdminNews from "./admin/pages/AdminNews";
 import AdminPartners from "./admin/pages/AdminPartners";
@@ -30,16 +37,15 @@ function SiteLayout() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
-
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />
-
         <Route path="/partners" element={<Partners />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/volunteers" element={<Volunteers />} />
+        <Route path="*" element={<NotFound />} />
+        <Route path="/qr-attendance" element={<QrAttendance />} />
       </Routes>
 
       <Footer />
@@ -60,6 +66,10 @@ function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="applications" element={<AdminApplications />} />
+          <Route path="volunteers" element={<AdminVolunteers />} />
+          <Route path="teams" element={<AdminTeams />} />
+          <Route path="teams/:teamId" element={<AdminTeamDetail />} />
+          <Route path="certificates" element={<AdminCertificates />} />
           <Route path="projects" element={<AdminProjects />} />
           <Route path="news" element={<AdminNews />} />
           <Route path="partners" element={<AdminPartners />} />

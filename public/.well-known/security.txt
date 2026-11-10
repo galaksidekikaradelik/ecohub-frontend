@@ -1,0 +1,4 @@
+
+Contact: mailto:YOUR-SECURITY-EMAIL
+Preferred-Languages: az, en
+Canonical: https://ecohub.az/.well-known/security.txt

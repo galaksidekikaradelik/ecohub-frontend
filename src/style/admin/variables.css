@@ -1,0 +1,27 @@
+:root {
+  --admin-primary: #02602D;
+  --admin-secondary: #6BC14C;
+  --admin-accent: #88C749;
+
+  --admin-bg: #F4F7F5;
+  --admin-white: #FFFFFF;
+
+  --admin-text: #193B29;
+  --admin-muted: #7B8D81;
+  --admin-border: #E3EBE5;
+
+  --admin-danger: #DC5252;
+  --admin-warning: #E6A23C;
+
+  --admin-shadow: 0 4px 18px rgba(2, 96, 45, 0.07);
+
+
+  --sb-strip: 65px;
+  --sb-pill: 208px;
+  --sb-item: 48px;
+  --sb-fillet: 18px;
+  --sb-green: #006b3d;
+  --sb-mint: #d8fae9;
+
+  
+}

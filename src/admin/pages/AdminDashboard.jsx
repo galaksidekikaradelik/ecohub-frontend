@@ -54,7 +54,6 @@ function AdminDashboard() {
       <div className="admin-page-heading">
         <div>
           <h1>Dashboard</h1>
-          <p>EcoHub idarəetmə panelinin ümumi vəziyyəti.</p>
         </div>
 
         <span className="admin-today">6 Noyabr 2026</span>
