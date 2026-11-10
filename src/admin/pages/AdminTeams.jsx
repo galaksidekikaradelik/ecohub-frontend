@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Users,
-  ArrowRight,
   Pencil,
   Trash2,
   X,
@@ -17,14 +16,13 @@ import {
 } from "../data/volunteerStorage";
 
 function AdminTeams() {
-  const [teams, setTeams] = useState(getTeams);
-  const [volunteers, setVolunteers] = useState(getVolunteers);
+  const [teams, setTeams] = useState([]);
+  const [volunteers, setVolunteers] = useState([]);
 
   const [editingTeam, setEditingTeam] = useState(null);
   const [teamName, setTeamName] = useState("");
   const [deletingTeam, setDeletingTeam] = useState(null);
 
-  // Məlumatları yenilə
   const refreshData = () => {
     setTeams(getTeams());
     setVolunteers(getVolunteers());
@@ -34,21 +32,31 @@ function AdminTeams() {
     refreshData();
   }, []);
 
-  // Redaktə modalını aç
-  const openEditModal = (team) => {
-    setEditingTeam(team);
-    setTeamName(team);
+  // Aktiv könüllülər
+  const getActiveMembers = (teamName) => {
+    return volunteers.filter(
+      (item) =>
+        item.team === teamName &&
+        item.status !== "completed"
+    );
   };
 
-  // Redaktə modalını bağla
+  // Redaktə modalı
+  const openEditModal = (team) => {
+    setEditingTeam(team);
+    setTeamName(team.name);
+  };
+
   const closeEditModal = () => {
     setEditingTeam(null);
     setTeamName("");
   };
 
-  // Komandanın adını dəyiş
+  // Komanda adını dəyiş
   const handleUpdateTeam = (e) => {
     e.preventDefault();
+
+    if (!editingTeam) return;
 
     const newName = teamName.trim();
 
@@ -57,32 +65,21 @@ function AdminTeams() {
       return;
     }
 
-    if (newName === editingTeam) {
-      closeEditModal();
-      return;
-    }
+    const result = updateTeam(editingTeam.id, newName);
 
-    const success = updateTeam(editingTeam, newName);
-
-    if (!success) {
-      alert("Bu adda komanda artıq mövcuddur.");
+    if (!result.success) {
+      alert(result.message || "Komanda yenilənə bilmədi.");
       return;
     }
 
     closeEditModal();
     refreshData();
-
     alert("Komandanın adı uğurla dəyişdirildi.");
   };
 
-  // Silmə modalını aç
+  // Silmə modalı
   const openDeleteModal = (team) => {
-    const members = getVolunteers().filter(
-      (item) =>
-        item.team === team &&
-        item.active &&
-        !item.completed
-    );
+    const members = getActiveMembers(team.name);
 
     if (members.length > 0) {
       alert(
@@ -94,7 +91,6 @@ function AdminTeams() {
     setDeletingTeam(team);
   };
 
-  // Silmə modalını bağla
   const closeDeleteModal = () => {
     setDeletingTeam(null);
   };
@@ -103,13 +99,10 @@ function AdminTeams() {
   const handleDeleteTeam = () => {
     if (!deletingTeam) return;
 
-    const success = deleteTeam(deletingTeam);
+    const result = deleteTeam(deletingTeam.id);
 
-    if (!success) {
-      alert(
-        "Komanda silinə bilmədi. Aktiv könüllüləri başqa komandaya keçirdiyinə əmin ol."
-      );
-
+    if (!result.success) {
+      alert(result.message || "Komanda silinə bilmədi.");
       closeDeleteModal();
       refreshData();
       return;
@@ -117,6 +110,7 @@ function AdminTeams() {
 
     closeDeleteModal();
     refreshData();
+    alert("Komanda uğurla silindi.");
   };
 
   return (
@@ -129,18 +123,12 @@ function AdminTeams() {
 
       <div className="admin-team-grid">
         {teams.map((team) => {
-          const members = volunteers.filter(
-            (item) =>
-              item.team === team &&
-              item.active &&
-              !item.completed
-          );
+          const members = getActiveMembers(team.name);
 
           return (
-            <div className="admin-team-card" key={team}>
-              {/* Komanda səhifəsinə keçid */}
+            <div className="admin-team-card" key={team.id}>
               <Link
-                to={`/admin/teams/${encodeURIComponent(team)}`}
+                to={`/admin/teams/${encodeURIComponent(team.name)}`}
                 className="admin-team-card-main"
               >
                 <div className="admin-team-icon">
@@ -148,21 +136,18 @@ function AdminTeams() {
                 </div>
 
                 <div className="admin-team-card-info">
-                  <h3>{team}</h3>
+                  <h3>{team.name}</h3>
                   <p>{members.length} aktiv könüllü</p>
                 </div>
-
-                
               </Link>
 
-              {/* Redaktə və silmə düymələri */}
               <div className="admin-team-card-actions">
                 <button
                   type="button"
                   className="admin-team-edit-btn"
                   onClick={() => openEditModal(team)}
                   title="Redaktə et"
-                  aria-label={`${team} redaktə et`}
+                  aria-label={`${team.name} redaktə et`}
                 >
                   <Pencil size={16} />
                 </button>
@@ -172,7 +157,7 @@ function AdminTeams() {
                   className="admin-team-delete-btn"
                   onClick={() => openDeleteModal(team)}
                   title="Sil"
-                  aria-label={`${team} sil`}
+                  aria-label={`${team.name} sil`}
                 >
                   <Trash2 size={16} />
                 </button>
@@ -188,8 +173,8 @@ function AdminTeams() {
         </div>
       )}
 
-      {/* Komandanı redaktə modalı */}
-      {editingTeam !== null && (
+      {/* REDAKTƏ MODALI */}
+      {editingTeam && (
         <div
           className="admin-volunteer-modal-overlay"
           onClick={closeEditModal}
@@ -253,8 +238,8 @@ function AdminTeams() {
         </div>
       )}
 
-      {/* Komandanı silmə modalı */}
-      {deletingTeam !== null && (
+      {/* SİLMƏ MODALI */}
+      {deletingTeam && (
         <div
           className="admin-volunteer-modal-overlay"
           onClick={closeDeleteModal}
@@ -267,9 +252,8 @@ function AdminTeams() {
               <div>
                 <h2>Komandanı silmək istəyirsən?</h2>
                 <p>
-                  <strong>{deletingTeam}</strong> komandası
-                  siyahıdan silinəcək. Davamiyyət tarixçəsi
-                  saxlanılacaq.
+                  <strong>{deletingTeam.name}</strong> komandası
+                  siyahıdan silinəcək. Davamiyyət arxivi saxlanılacaq.
                 </p>
               </div>
 

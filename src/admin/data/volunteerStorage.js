@@ -256,19 +256,80 @@ export const completeVolunteer = (volunteerId) => {
   return updated;
 };
 
+
 // --------------------------------------------------
 // TEAMS
 // --------------------------------------------------
 
-export const getTeams = () => readStorage(TEAMS_KEY, []);
+// Köhnə və səhv formatda saxlanmış komandaları düzəldir
+export const getTeams = () => {
+  const savedTeams = readStorage(TEAMS_KEY, []);
+  const usedIds = new Set();
+  let needsSave = false;
 
-export const saveTeams = (teams) => writeStorage(TEAMS_KEY, teams);
+  const normalizedTeams = savedTeams.map((team) => {
+    let name = "";
+    let id = "";
+
+    if (typeof team === "string") {
+      // Köhnə format: "Team 1"
+      name = team.trim();
+      needsSave = true;
+    } else if (team && typeof team === "object") {
+      id = team.id || "";
+
+      // Əvvəlki səhv zamanı string obyektə spread olunub.
+      // Rəqəmli açarlarda köhnə komanda adı hələ də qalır.
+      const characterKeys = Object.keys(team)
+        .filter((key) => /^\d+$/.test(key))
+        .sort((a, b) => Number(a) - Number(b));
+
+      if (!id && characterKeys.length > 0) {
+        name = characterKeys
+          .map((key) => team[key])
+          .join("")
+          .trim();
+
+        needsSave = true;
+      } else {
+        name = String(team.name || "").trim();
+      }
+    }
+
+    if (!name) {
+      needsSave = true;
+      return null;
+    }
+
+    // ID olmayan və ya təkrarlanan ID-ləri yenilə
+    if (!id || usedIds.has(String(id))) {
+      id = createId();
+      needsSave = true;
+    }
+
+    usedIds.add(String(id));
+
+    return { id: String(id), name };
+  }).filter(Boolean);
+
+  if (needsSave) {
+    writeStorage(TEAMS_KEY, normalizedTeams);
+  }
+
+  return normalizedTeams;
+};
+
+export const saveTeams = (teams) =>
+  writeStorage(TEAMS_KEY, teams);
 
 export const createTeam = (teamName) => {
   const name = String(teamName || "").trim();
 
   if (!name) {
-    return { success: false, message: "Komanda adı boş ola bilməz." };
+    return {
+      success: false,
+      message: "Komanda adı boş ola bilməz.",
+    };
   }
 
   const teams = getTeams();
@@ -278,7 +339,10 @@ export const createTeam = (teamName) => {
   );
 
   if (exists) {
-    return { success: false, message: "Bu adda komanda artıq mövcuddur." };
+    return {
+      success: false,
+      message: "Bu adda komanda artıq mövcuddur.",
+    };
   }
 
   const newTeam = {
@@ -286,7 +350,14 @@ export const createTeam = (teamName) => {
     name,
   };
 
-  saveTeams([...teams, newTeam]);
+  const saved = saveTeams([...teams, newTeam]);
+
+  if (!saved) {
+    return {
+      success: false,
+      message: "Komanda yadda saxlanılmadı.",
+    };
+  }
 
   return { success: true, team: newTeam };
 };
@@ -295,41 +366,63 @@ export const updateTeam = (teamId, newName) => {
   const name = String(newName || "").trim();
 
   if (!name) {
-    return { success: false, message: "Komanda adı boş ola bilməz." };
+    return {
+      success: false,
+      message: "Komanda adı boş ola bilməz.",
+    };
   }
 
   const teams = getTeams();
 
-  const team = teams.find(
-    (item) =>
-      String(item.id) === String(teamId) ||
-      item.name === teamId
+  // Yalnız unikal ID ilə seçilmiş komandanı tap
+  const teamIndex = teams.findIndex(
+    (team) => String(team.id) === String(teamId)
   );
 
-  if (!team) {
-    return { success: false, message: "Komanda tapılmadı." };
+  if (teamIndex === -1) {
+    return {
+      success: false,
+      message: "Komanda tapılmadı. Səhifəni yenilə və yenidən yoxla.",
+    };
   }
 
+  const selectedTeam = teams[teamIndex];
+  const oldName = selectedTeam.name;
+
   const duplicate = teams.some(
-    (item) =>
-      item.id !== team.id &&
-      item.name.toLowerCase() === name.toLowerCase()
+    (team, index) =>
+      index !== teamIndex &&
+      team.name.toLowerCase() === name.toLowerCase()
   );
 
   if (duplicate) {
-    return { success: false, message: "Bu adda komanda artıq mövcuddur." };
+    return {
+      success: false,
+      message: "Bu adda komanda artıq mövcuddur.",
+    };
   }
 
-  const oldName = team.name;
+  if (oldName === name) {
+    return { success: true };
+  }
 
-  const updatedTeams = teams.map((item) =>
-    item.id === team.id
-      ? { ...item, name }
-      : item
+  // Yalnız seçilmiş indeksdəki komandanı dəyiş
+  const updatedTeams = teams.map((team, index) =>
+    index === teamIndex
+      ? { ...team, name }
+      : team
   );
 
-  saveTeams(updatedTeams);
+  const saved = saveTeams(updatedTeams);
 
+  if (!saved) {
+    return {
+      success: false,
+      message: "Komanda yadda saxlanılmadı.",
+    };
+  }
+
+  // Könüllülərin komanda adını yenilə
   const volunteers = getVolunteers();
 
   saveVolunteers(
@@ -340,6 +433,7 @@ export const updateTeam = (teamId, newName) => {
     )
   );
 
+  // Müraciətlərdəki komanda adını yenilə
   const applications = getApplications();
 
   saveApplications(
@@ -350,6 +444,9 @@ export const updateTeam = (teamId, newName) => {
     )
   );
 
+  // Köhnə həftəlik arxiv açarlarını dəyişmirik.
+  // Beləliklə, keçmiş tarixçə qorunur.
+
   return { success: true };
 };
 
@@ -357,13 +454,14 @@ export const deleteTeam = (teamId) => {
   const teams = getTeams();
 
   const team = teams.find(
-    (item) =>
-      String(item.id) === String(teamId) ||
-      item.name === teamId
+    (item) => String(item.id) === String(teamId)
   );
 
   if (!team) {
-    return { success: false, message: "Komanda tapılmadı." };
+    return {
+      success: false,
+      message: "Komanda tapılmadı.",
+    };
   }
 
   const activeVolunteers = getVolunteers().filter(
@@ -380,10 +478,22 @@ export const deleteTeam = (teamId) => {
     };
   }
 
-  saveTeams(teams.filter((item) => item.id !== team.id));
+  const updatedTeams = teams.filter(
+    (item) => String(item.id) !== String(teamId)
+  );
+
+  const saved = saveTeams(updatedTeams);
+
+  if (!saved) {
+    return {
+      success: false,
+      message: "Komanda silinə bilmədi.",
+    };
+  }
 
   return { success: true };
 };
+
 
 // --------------------------------------------------
 // ATTENDANCE
