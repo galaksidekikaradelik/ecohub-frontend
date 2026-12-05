@@ -1,80 +1,123 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import {
   Users,
-  Pencil,
   Trash2,
   X,
+  RefreshCw,
 } from "lucide-react";
 
+import api from "../../api/axiosInstance";
 import {
   getVolunteers,
-  getTeams,
-  updateTeam,
-  deleteTeam,
-} from "../data/volunteerStorage";
+} from "../../services/volunteerService";
 
 function AdminTeams() {
   const [teams, setTeams] = useState([]);
   const [volunteers, setVolunteers] = useState([]);
 
-  const [editingTeam, setEditingTeam] = useState(null);
-  const [teamName, setTeamName] = useState("");
   const [deletingTeam, setDeletingTeam] = useState(null);
 
-  const refreshData = () => {
-    setTeams(getTeams());
-    setVolunteers(getVolunteers());
-  };
+  const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    refreshData();
-  }, []);
+  // Backend cavabından siyahı əldə etmək
+  const normalizeList = (data) => {
+    if (Array.isArray(data)) return data;
 
-  // Aktiv könüllülər
-  const getActiveMembers = (teamName) => {
-    return volunteers.filter(
-      (item) =>
-        item.team === teamName &&
-        item.status !== "completed"
+    return (
+      data?.content ||
+      data?.data ||
+      data?.teams ||
+      data?.volunteers ||
+      []
     );
   };
 
-  // Redaktə modalı
-  const openEditModal = (team) => {
-    setEditingTeam(team);
-    setTeamName(team.name);
+  // Komanda məlumatlarını standartlaşdırmaq
+  const normalizeTeams = (data) => {
+    return normalizeList(data).map((team, index) => {
+      if (typeof team === "string") {
+        return {
+          id: team,
+          name: team,
+        };
+      }
+
+      return {
+        ...team,
+        id: team.id ?? team.teamId ?? index,
+        name: team.name ?? team.teamName ?? "Adsız komanda",
+      };
+    });
   };
 
-  const closeEditModal = () => {
-    setEditingTeam(null);
-    setTeamName("");
-  };
+  // Backend-dən komandaları və könüllüləri gətirmək
+  const refreshData = useCallback(async () => {
+    setLoading(true);
+    setError("");
 
-  // Komanda adını dəyiş
-  const handleUpdateTeam = (e) => {
-    e.preventDefault();
+    try {
+      const [teamsResult, volunteersResult] = await Promise.allSettled([
+        api.get("/admin/teams"),
+        getVolunteers(),
+      ]);
 
-    if (!editingTeam) return;
+      if (teamsResult.status === "fulfilled") {
+        setTeams(normalizeTeams(teamsResult.value.data));
+      } else {
+        console.error(
+          "Komandalar yüklənmədi:",
+          teamsResult.reason
+        );
 
-    const newName = teamName.trim();
+        setError(
+          teamsResult.reason?.response?.data?.message ||
+            "Komandaları yükləmək mümkün olmadı."
+        );
+      }
 
-    if (!newName) {
-      alert("Komanda adı boş ola bilməz.");
-      return;
+      if (volunteersResult.status === "fulfilled") {
+        setVolunteers(normalizeList(volunteersResult.value));
+      } else {
+        console.error(
+          "Könüllülər yüklənmədi:",
+          volunteersResult.reason
+        );
+
+        setVolunteers([]);
+      }
+    } finally {
+      setLoading(false);
     }
+  }, []);
 
-    const result = updateTeam(editingTeam.id, newName);
-
-    if (!result.success) {
-      alert(result.message || "Komanda yenilənə bilmədi.");
-      return;
-    }
-
-    closeEditModal();
+  useEffect(() => {
     refreshData();
-    alert("Komandanın adı uğurla dəyişdirildi.");
+  }, [refreshData]);
+
+  // Komandaya aid aktiv könüllüləri tapmaq
+  const getActiveMembers = (teamName) => {
+    return volunteers.filter((volunteer) => {
+      const volunteerTeam =
+        typeof volunteer.team === "object"
+          ? volunteer.team?.name
+          : volunteer.team;
+
+      const team =
+        volunteerTeam ||
+        volunteer.teamName ||
+        "";
+
+      const isActive =
+        volunteer.status?.toLowerCase() !== "completed" &&
+        volunteer.completed !== true &&
+        volunteer.active !== false;
+
+      return team === teamName && isActive;
+    });
   };
 
   // Silmə modalı
@@ -92,25 +135,36 @@ function AdminTeams() {
   };
 
   const closeDeleteModal = () => {
+    if (deleting) return;
     setDeletingTeam(null);
   };
 
-  // Komandanı sil
-  const handleDeleteTeam = () => {
+  // Komandanı backend-dən silmək
+  const handleDeleteTeam = async () => {
     if (!deletingTeam) return;
 
-    const result = deleteTeam(deletingTeam.id);
+    setDeleting(true);
 
-    if (!result.success) {
-      alert(result.message || "Komanda silinə bilmədi.");
-      closeDeleteModal();
-      refreshData();
-      return;
+    try {
+      await api.delete(
+        `/admin/teams/${encodeURIComponent(deletingTeam.id)}`
+      );
+
+      setDeletingTeam(null);
+
+      await refreshData();
+
+      alert("Komanda uğurla silindi.");
+    } catch (err) {
+      console.error("Komanda silinmədi:", err);
+
+      alert(
+        err.response?.data?.message ||
+          "Komandanı silmək mümkün olmadı."
+      );
+    } finally {
+      setDeleting(false);
     }
-
-    closeDeleteModal();
-    refreshData();
-    alert("Komanda uğurla silindi.");
   };
 
   return (
@@ -119,122 +173,80 @@ function AdminTeams() {
         <div>
           <h1>Komandalar</h1>
         </div>
+
+        <button
+          type="button"
+          className="admin-icon-btn"
+          onClick={refreshData}
+          disabled={loading}
+          title="Yenilə"
+        >
+          <RefreshCw size={18} />
+        </button>
       </div>
 
-      <div className="admin-team-grid">
-        {teams.map((team) => {
-          const members = getActiveMembers(team.name);
-
-          return (
-            <div className="admin-team-card" key={team.id}>
-              <Link
-                to={`/admin/teams/${encodeURIComponent(team.name)}`}
-                className="admin-team-card-main"
-              >
-                <div className="admin-team-icon">
-                  <Users size={25} />
-                </div>
-
-                <div className="admin-team-card-info">
-                  <h3>{team.name}</h3>
-                  <p>{members.length} aktiv könüllü</p>
-                </div>
-              </Link>
-
-              <div className="admin-team-card-actions">
-                <button
-                  type="button"
-                  className="admin-team-edit-btn"
-                  onClick={() => openEditModal(team)}
-                  title="Redaktə et"
-                  aria-label={`${team.name} redaktə et`}
-                >
-                  <Pencil size={16} />
-                </button>
-
-                <button
-                  type="button"
-                  className="admin-team-delete-btn"
-                  onClick={() => openDeleteModal(team)}
-                  title="Sil"
-                  aria-label={`${team.name} sil`}
-                >
-                  <Trash2 size={16} />
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {teams.length === 0 && (
+      {error && (
         <div className="admin-empty">
-          Hələ heç bir komanda yaradılmayıb.
+          {error}
+
+          <button
+            type="button"
+            onClick={refreshData}
+            style={{ marginLeft: 12 }}
+          >
+            Yenidən yoxla
+          </button>
         </div>
       )}
 
-      {/* REDAKTƏ MODALI */}
-      {editingTeam && (
-        <div
-          className="admin-volunteer-modal-overlay"
-          onClick={closeEditModal}
-        >
-          <div
-            className="admin-volunteer-modal admin-team-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="admin-volunteer-modal-header">
-              <div>
-                <h2>Komandanı redaktə et</h2>
-                <p>Komandanın yeni adını daxil et.</p>
-              </div>
+      <div className="admin-team-grid">
+        {loading ? (
+          <div className="admin-empty">
+            Komandalar yüklənir...
+          </div>
+        ) : (
+          teams.map((team) => {
+            const members = getActiveMembers(team.name);
 
-              <button
-                type="button"
-                className="admin-volunteer-modal-close"
-                onClick={closeEditModal}
+            return (
+              <div
+                className="admin-team-card"
+                key={team.id}
               >
-                <X size={21} />
-              </button>
-            </div>
+                <Link
+                  to={`/admin/teams/${encodeURIComponent(team.id)}`}
+                  className="admin-team-card-main"
+                >
+                  <div className="admin-team-icon">
+                    <Users size={25} />
+                  </div>
 
-            <form onSubmit={handleUpdateTeam}>
-              <div className="admin-volunteer-modal-body">
-                <div className="admin-form-group">
-                  <label htmlFor="edit-team-name">
-                    Komandanın adı <span>*</span>
-                  </label>
+                  <div className="admin-team-card-info">
+                    <h3>{team.name}</h3>
+                    <p>{members.length} aktiv könüllü</p>
+                  </div>
+                </Link>
 
-                  <input
-                    id="edit-team-name"
-                    className="admin-input"
-                    type="text"
-                    value={teamName}
-                    onChange={(e) => setTeamName(e.target.value)}
-                    autoFocus
-                    required
-                  />
+                <div className="admin-team-card-actions">
+                  <button
+                    type="button"
+                    className="admin-team-delete-btn"
+                    onClick={() => openDeleteModal(team)}
+                    title="Sil"
+                    aria-label={`${team.name} sil`}
+                  >
+                    <Trash2 size={16} />
+                  </button>
                 </div>
               </div>
+            );
+          })
+        )}
+      </div>
 
-              <div className="admin-volunteer-modal-footer">
-                <button
-                  type="button"
-                  className="admin-volunteer-cancel-btn"
-                  onClick={closeEditModal}
-                >
-                  Ləğv et
-                </button>
-
-                <button
-                  type="submit"
-                  className="admin-primary-btn"
-                >
-                  Yadda saxla
-                </button>
-              </div>
-            </form>
-          </div>
+      {!loading && !error && teams.length === 0 && (
+        <div className="admin-empty">
+          Hələ heç bir komanda yaradılmayıb.
         </div>
       )}
 
@@ -251,9 +263,10 @@ function AdminTeams() {
             <div className="admin-volunteer-modal-header">
               <div>
                 <h2>Komandanı silmək istəyirsən?</h2>
+
                 <p>
                   <strong>{deletingTeam.name}</strong> komandası
-                  siyahıdan silinəcək. Davamiyyət arxivi saxlanılacaq.
+                  siyahıdan silinəcək.
                 </p>
               </div>
 
@@ -261,6 +274,7 @@ function AdminTeams() {
                 type="button"
                 className="admin-volunteer-modal-close"
                 onClick={closeDeleteModal}
+                disabled={deleting}
               >
                 <X size={21} />
               </button>
@@ -271,6 +285,7 @@ function AdminTeams() {
                 type="button"
                 className="admin-volunteer-cancel-btn"
                 onClick={closeDeleteModal}
+                disabled={deleting}
               >
                 Ləğv et
               </button>
@@ -279,9 +294,10 @@ function AdminTeams() {
                 type="button"
                 className="admin-team-confirm-delete"
                 onClick={handleDeleteTeam}
+                disabled={deleting}
               >
                 <Trash2 size={17} />
-                Bəli, sil
+                {deleting ? "Silinir..." : "Bəli, sil"}
               </button>
             </div>
           </div>

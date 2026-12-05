@@ -1,125 +1,134 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../hooks/useLanguage";
+import { getPartners } from "../services/partnerService";
 import "../style/page/partners.css";
 
-const partners = [
-  { name: "ADA University", logo: "ada-university.webp", website: "" },
-  { name: "ADRA", logo: "adra.webp", website: "" },
-  { name: "Araz", logo: "araz.webp", website: "" },
-  { name: "Bakcell", logo: "bakcell.webp", website: "" },
-  { name: "Bravo", logo: "bravo.webp", website: "" },
-  { name: "Carlsberg Azerbaijan", logo: "carlsberg-azerbaijan.webp", website: "" },
-  { name: "Coca-Cola", logo: "coca-cola.webp", website: "" },
-  { name: "Ekologiya Nazirliyi", logo: "ecology-ministry.webp", website: "" },
-  { name: "GETF", logo: "getf.webp", website: "" },
-  { name: "Global Water Challenge", logo: "global-water-challenge.webp", website: "" },
-  { name: "JTI", logo: "jti.webp", website: "" },
-  { name: "LU-MUN", logo: "lu-mun.webp", website: "" },
-  { name: "McDonald's", logo: "mcdonalds.webp", website: "" },
-  { name: "PACT", logo: "pact.webp", website: "" },
-  { name: "PASHA Bank", logo: "pasha-bank.webp", website: "" },
-  { name: "PASHA Holding", logo: "pasha-holding.webp", website: "" },
-  { name: "P&G", logo: "pg.webp", website: "" },
-  { name: "PwC", logo: "pwc.webp", website: "" },
-  { name: "SOCAR", logo: "socar.webp", website: "" },
-  { name: "Dövlət Su Agentliyi", logo: "state-water-agency.webp", website: "" },
-  { name: "Təmiz Şəhər", logo: "temiz-seher.webp", website: "" },
-  { name: "TotalEnergies", logo: "totalenergies.webp", website: "" },
-];
-
 function Partners() {
+  const { t } = useLanguage();
+
+  const [partners, setPartners] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const fetchPartners = async () => {
+      try {
+        setLoading(true);
+        setError(false);
+
+        const data = await getPartners();
+        setPartners(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Tərəfdaşların yüklənmə xətası:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPartners();
+  }, []);
+
   return (
     <main className="partners-page">
 
-      {/* HERO SECTION */}
       <section className="partners-hero">
         <div
           className="partners-hero-content"
           data-aos="fade-up"
         >
           <h1>
-            Güclü tərəfdaşlıq,
+            {t("partnersPage.heroTitle1")}
             <br />
-            dayanıqlı gələcək.
+            {t("partnersPage.heroTitle2")}
           </h1>
 
           <p>
-            Ətraf mühitin qorunması və dayanıqlı inkişaf
-            naminə bizimlə birlikdə çalışan tərəfdaşlarımız.
+            {t("partnersPage.heroDescription")}
           </p>
         </div>
       </section>
 
-      {/* PARTNERS SECTION */}
       <section className="partners-section">
 
         <div
           className="partners-heading"
           data-aos="fade-up"
         >
-          <h2>Tərəfdaşlarımız</h2>
+          <h2>{t("partnersPage.sectionTitle")}</h2>
         </div>
 
-        {/* PARTNERS GRID */}
-        <div className="partners-grid">
-          {partners.map((partner, index) => {
-            const logo = (
-              <img
-                src={`/partners/${partner.logo}`}
-                alt={partner.name}
-                loading="lazy"
-              />
-            );
+        {loading ? (
+          <div className="partners-loading">
+            {t("partnersPage.loading")}
+          </div>
+        ) : error ? (
+          <div className="partners-error">
+            {t("partnersPage.error")}
+          </div>
+        ) : partners.length === 0 ? (
+          <div className="partners-empty">
+            {t("partnersPage.empty")}
+          </div>
+        ) : (
+          <div className="partners-grid">
+            {partners.map((partner, index) => {
+              const logo = (
+                <img
+                  src={partner.logoUrl}
+                  alt={partner.name}
+                  loading="lazy"
+                />
+              );
 
-            return (
-              <div
-                className="partner-card"
-                key={partner.logo}
-                data-aos="zoom-in"
-                data-aos-delay={(index % 4) * 100}
-              >
-                {partner.website ? (
-                  <a
-                    href={partner.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${partner.name} veb-saytına keç`}
-                    className="partner-link"
-                  >
-                    {logo}
-                  </a>
-                ) : (
-                  logo
-                )}
-              </div>
-            );
-          })}
-        </div>
+              return (
+                <div
+                  className="partner-card"
+                  key={partner.id}
+                  data-aos="zoom-in"
+                  data-aos-delay={(index % 4) * 100}
+                >
+                  {partner.websiteUrl ? (
+                    <a
+                      href={partner.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${partner.name} ${t("partnersPage.websiteLabel")}`}
+                      className="partner-link"
+                    >
+                      {logo}
+                    </a>
+                  ) : (
+                    logo
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
 
       </section>
 
-      {/* BOTTOM CTA */}
       <section
         className="partners-cta"
         data-aos="fade-up"
       >
         <div className="partners-cta-content">
           <h2>
-            Siz də tərəfdaşımız olun!
+            {t("partnersPage.ctaTitle")}
           </h2>
 
           <p>
-            Ekoloji təşəbbüslərimizə qoşulun, ortaq
-            layihələr həyata keçirək və daha dayanıqlı
-            gələcəyin qurulmasına birlikdə töhfə verək.
+            {t("partnersPage.ctaDescription")}
           </p>
 
           <Link
             to="/contact"
             className="partners-cta-button"
           >
-            Tərəfdaşlıq üçün müraciət et
+            {t("partnersPage.ctaButton")}
             <span>↗</span>
           </Link>
         </div>

@@ -1,143 +1,174 @@
 
-import React from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import "../style/page/project-detail.css";
-
-const projectDetails = {
-  "01": {
-    category: "Ağacəkmə",
-    title: "Yaşıl gələcək naminə",
-    subtitle:
-      "Bu gün əkilən hər ağac gələcəyimiz üçün atılan bir addımdır.",
-    image: "/images/project-trees.webp",
-    description:
-      "EcoHub yaşıllıq sahələrinin artırılması, təbii ekosistemlərin qorunması və ekoloji məsuliyyətin təşviqi istiqamətində ağacəkmə təşəbbüsləri həyata keçirir.",
-    mission:
-      "Əsas məqsəd yaşıllıq sahələrinin genişləndirilməsi, ağacların qorunması və icmaların ətraf mühitin mühafizəsində iştirakının artırılmasıdır.",
-    activities: [
-      "Ağacəkmə aksiyalarının təşkili",
-      "Ekoloji maarifləndirmə tədbirləri",
-      "Yerli icmaların təşəbbüslərə cəlb edilməsi",
-      "Yaşıllıqların qorunmasının təşviqi",
-    ],
-  },
-
-  "02": {
-    category: "Təkrar emal",
-    title: "Tullantılara ikinci həyat",
-    subtitle:
-      "Tullantı deyil, yenidən istifadə oluna biləcək resurs.",
-    image: "/images/project-recycling.webp",
-    description:
-      "EcoHub qablaşdırma tullantılarının toplanması, çeşidlənməsi və təkrar emala yönləndirilməsi istiqamətində təşəbbüslər həyata keçirir.",
-    mission:
-      "Əsas məqsəd tullantıların ətraf mühitə mənfi təsirini azaltmaq və cəmiyyətdə təkrar emal mədəniyyətini inkişaf etdirməkdir.",
-    activities: [
-      "Qablaşdırma tullantılarının toplanması",
-      "Tullantıların çeşidlənməsinin təşviqi",
-      "Təkrar emal mədəniyyətinin təbliği",
-      "İcma əsaslı ekoloji tədbirlər",
-    ],
-  },
-
-  "03": {
-    category: "Su resursları",
-    title: "Suya çıxış və su bərpası",
-    subtitle:
-      "Su həyatdır. Onun qorunması hamımızın məsuliyyətidir.",
-    image: "/images/project-water.webp",
-    description:
-      "EcoHub yerli icmalar üçün suya çıxış imkanlarının yaxşılaşdırılması və su resurslarının dayanıqlı idarə olunmasını dəstəkləyən təşəbbüslərə diqqət yetirir.",
-    mission:
-      "Əsas məqsəd su resurslarının qorunması, sudan səmərəli istifadənin təşviqi və icmaların suya çıxış imkanlarının yaxşılaşdırılmasına töhfə verməkdir.",
-    activities: [
-      "Suya çıxış təşəbbüslərinin dəstəklənməsi",
-      "Su ehtiyatlarının qorunması",
-      "Sudan səmərəli istifadənin təşviqi",
-      "Su mövzusunda maarifləndirmə",
-    ],
-  },
-
-  "04": {
-    category: "Ekoloji aksiyalar",
-    title: "Təmiz sahillər",
-    subtitle:
-      "Təmiz ətraf mühit daha sağlam gələcəyin əsasını təşkil edir.",
-    image: "/images/project-cleanup.webp",
-    description:
-      "EcoHub sahilyanı ərazilərin tullantılardan təmizlənməsi və ekoloji məsuliyyətin artırılması məqsədilə təmizlik aksiyaları və maarifləndirmə təşəbbüsləri həyata keçirir.",
-    mission:
-      "Əsas məqsəd sahil ekosistemlərinin qorunması, tullantıların azaldılması və könüllülərin ətraf mühitin mühafizəsinə cəlb edilməsidir.",
-    activities: [
-      "Sahil təmizlik aksiyalarının təşkili",
-      "Könüllülərin cəlb edilməsi",
-      "Tullantıların düzgün idarə olunmasının təşviqi",
-      "Ekoloji maarifləndirmə tədbirləri",
-    ],
-  },
-};
+import { getProjectById } from "../services/projectService";
+import { useLanguage } from "../hooks/useLanguage";
 
 function ProjectDetail() {
   const { id } = useParams();
-  const project = projectDetails[String(id).padStart(2, "0")];
-  if (!project) {
-    return <Navigate to="/projects" replace />;
+  const { language, t } = useLanguage();
+
+  const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadProject = async () => {
+      try {
+        setLoading(true);
+        setError(false);
+
+        const data = await getProjectById(id);
+
+        if (active) {
+          setProject(data);
+        }
+      } catch (err) {
+        console.error("Layihə detalları yüklənmədi:", err);
+
+        if (active) {
+          setError(true);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadProject();
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <main className="project-detail-page">
+        <p className="projects-empty">
+          {t("projectDetail.loading")}
+        </p>
+      </main>
+    );
   }
+
+  if (error || !project) {
+    return (
+      <main className="project-detail-page">
+        <div className="project-detail-content">
+          <div className="project-detail-main">
+            <h2>
+              {error
+                ? t("projectDetail.error")
+                : t("projectDetail.notFound")}
+            </h2>
+
+            <Link to="/projects" className="project-back-link">
+              ← {t("projectDetail.back")}
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const getLocalizedValue = (azValue, enValue, fallback = "") => {
+    if (language === "en") {
+      return enValue || azValue || fallback;
+    }
+
+    return azValue || enValue || fallback;
+  };
+
+  const category =
+    typeof project.category === "object"
+      ? getLocalizedValue(
+          project.category?.nameAz || project.category?.name,
+          project.category?.nameEn
+        )
+      : getLocalizedValue(
+          project.categoryAz || project.category,
+          project.categoryEn
+        );
+
+  const title = getLocalizedValue(
+    project.titleAz || project.title,
+    project.titleEn
+  );
+
+  const subtitle = getLocalizedValue(
+    project.subtitleAz || project.subtitle,
+    project.subtitleEn
+  );
+
+  const description = getLocalizedValue(
+    project.descriptionAz || project.description,
+    project.descriptionEn
+  );
+
+  const mission = getLocalizedValue(
+    project.missionAz || project.mission,
+    project.missionEn
+  );
+
+  const activities = getLocalizedValue(
+    project.activitiesAz || project.activities,
+    project.activitiesEn,
+    []
+  );
+
+  const activityList = Array.isArray(activities)
+    ? activities
+    : [];
 
   return (
     <main className="project-detail-page">
-
-      {/* HERO */}
       <section
         className="project-detail-hero"
         style={{
-          backgroundImage: `linear-gradient(rgba(0,35,16,.72), rgba(0,35,16,.72)), url("${project.image}")`,
+          backgroundImage: `linear-gradient(rgba(0,35,16,.72), rgba(0,35,16,.72)), url("${project.image || ""}")`,
         }}
       >
         <div className="project-detail-hero-content">
           <Link to="/projects" className="project-back-link">
-            ← Bütün layihələr
+            ← {t("projectDetail.back")}
           </Link>
 
           <span className="project-detail-category">
-            {project.category}
+            {category}
           </span>
 
-          <h1>{project.title}</h1>
+          <h1>{title}</h1>
 
-          <p>{project.subtitle}</p>
+          <p>{subtitle}</p>
         </div>
       </section>
 
-      {/* CONTENT */}
       <section className="project-detail-content">
-
-        <div
-          className="project-detail-main"
-          data-aos="fade-up"
-        >
+        <div className="project-detail-main" data-aos="fade-up">
           <span className="project-detail-label">
-            LAYİHƏ HAQQINDA
+            {t("projectDetail.aboutLabel")}
           </span>
 
-          <h2>Birlikdə daha böyük dəyişiklik yarada bilərik.</h2>
+          <h2>{t("projectDetail.introTitle")}</h2>
 
-          <p>{project.description}</p>
+          <p>{description}</p>
 
           <div className="project-detail-mission">
-            <h3>Layihənin məqsədi</h3>
-            <p>{project.mission}</p>
+            <h3>{t("projectDetail.missionTitle")}</h3>
+            <p>{mission}</p>
           </div>
         </div>
 
-        <aside
-          className="project-detail-sidebar"
-          data-aos="fade-left"
-        >
-          <h3>Əsas fəaliyyətlər</h3>
+        <aside className="project-detail-sidebar" data-aos="fade-left">
+          <h3>{t("projectDetail.activitiesTitle")}</h3>
 
           <ul>
-            {project.activities.map((activity, index) => (
+            {activityList.map((activity, index) => (
               <li key={index}>
                 <span>✓</span>
                 {activity}
@@ -146,36 +177,33 @@ function ProjectDetail() {
           </ul>
 
           <Link to="/contact" className="project-contact-link">
-            Bizimlə əlaqə saxla
+            {t("projectDetail.contact")}
             <span>↗</span>
           </Link>
         </aside>
-
       </section>
 
-      {/* IMAGE */}
-      <section
-        className="project-detail-image-section"
-        data-aos="fade-up"
-      >
-        <img src={project.image} alt={project.title} />
-      </section>
+      {project.image && (
+        <section
+          className="project-detail-image-section"
+          data-aos="fade-up"
+        >
+          <img
+            src={project.image}
+            alt={title || t("projectDetail.imageAlt")}
+          />
+        </section>
+      )}
 
-      {/* BOTTOM */}
-      <section
-        className="project-detail-bottom"
-        data-aos="fade-up"
-      >
-        <h2>Ekoloji dəyişimin bir hissəsi ol.</h2>
-        <p>
-          Daha yaşıl və dayanıqlı gələcək üçün EcoHub ilə
-          birlikdə hərəkət et.
-        </p>
+      <section className="project-detail-bottom" data-aos="fade-up">
+        <h2>{t("projectDetail.bottomTitle")}</h2>
+
+        <p>{t("projectDetail.bottomDescription")}</p>
+
         <Link to="/contact">
-          Bizə qoşul <span>↗</span>
+          {t("projectDetail.bottomButton")} <span>↗</span>
         </Link>
       </section>
-
     </main>
   );
 }

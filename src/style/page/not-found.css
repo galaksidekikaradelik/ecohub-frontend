@@ -1,49 +1,292 @@
-
 .not-found {
-  min-height: 70vh;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
-  text-align: center;
-  background: #E9EFED;
+  overflow: hidden;
+  padding: 60px 24px;
+  background: #f4f8f5;
+  color: #02602d;
 }
 
 .not-found-content {
-  max-width: 550px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  
 }
 
-.not-found-content span {
-  display: block;
-  color: #02602D;
-  font-size: clamp(80px, 15vw, 150px);
+.not-found-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.not-found-decoration-one {
+  width: 520px;
+  height: 520px;
+  top: -250px;
+  right: -180px;
+  background: rgba(136, 199, 73, 0.12);
+}
+
+.not-found-decoration-two {
+  width: 420px;
+  height: 420px;
+  bottom: -240px;
+  left: -160px;
+  background: rgba(107, 193, 76, 0.1);
+}
+
+.not-found-brand {
+  margin-bottom: 35px;
+}
+
+.not-found-brand img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.not-found-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.not-found-number {
+  font-size: clamp(110px, 20vw, 190px);
+  line-height: 0.9;
   font-weight: 800;
-  line-height: 1;
+  letter-spacing: -12px;
+  color: #02602d;
 }
 
-.not-found-content h1 {
-  margin: 20px 0 12px;
-  color: #193B29;
-  font-size: 30px;
+.not-found-leaf {
+  width: clamp(85px, 13vw, 125px);
+  height: clamp(85px, 13vw, 125px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6bc14c;
 }
 
-.not-found-content p {
-  margin-bottom: 28px;
-  color: #52705D;
-  line-height: 1.7;
+.not-found-leaf svg {
+  width: 65%;
+  height: 65%;
 }
 
-.not-found-content a {
-  display: inline-block;
-  padding: 13px 25px;
-  border-radius: 30px;
-  background: #02602D;
-  color: white;
-  text-decoration: none;
+.not-found-text {
+  max-width: 590px;
+}
+
+.not-found-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 17px;
+  color: #6b9871;
+  font-size: 12px;
   font-weight: 700;
-  transition: background 0.2s ease;
+  letter-spacing: 2.5px;
 }
 
-.not-found-content a:hover {
-  background: #6BC14C;
+.not-found-eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #88c749;
+}
+
+.not-found-text h1 {
+  margin: 0 0 16px;
+  color: #02602d;
+  font-size: clamp(28px, 5vw, 43px);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.not-found-text p {
+  max-width: 530px;
+  margin: 0 auto;
+  color: #64796b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.not-found-home,
+.not-found-projects {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 23px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+  transition: all 0.3s ease;
+}
+
+.not-found-home {
+  background: #02602d;
+  color: #ffffff;
+}
+
+.not-found-home:hover {
+  background: #014d24;
+  transform: translateY(-3px);
+}
+
+.not-found-projects {
+  border: 1px solid #d5e2d9;
+  color: #02602d;
+  background: #ffffff;
+}
+
+.not-found-projects:hover {
+  border-color: #88c749;
+  background: #f4f8f5;
+  transform: translateY(-3px);
+}
+
+
+
+
+
+@media (max-width: 600px) {
+  .not-found {
+    padding: 45px 20px;
+  }
+
+  .not-found-brand {
+    margin-bottom: 45px;
+  }
+
+  .not-found-brand img {
+    width: 125px;
+  }
+
+  .not-found-illustration {
+    gap: 8px;
+  }
+
+  .not-found-number {
+    letter-spacing: -7px;
+  }
+
+  .not-found-text h1 {
+    font-size: 29px;
+  }
+
+  .not-found-text p {
+    font-size: 14px;
+  }
+
+  .not-found-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .not-found-home,
+  .not-found-projects {
+    width: 100%;
+  }
+
+
+}
+
+
+.not-found {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 24px;
+  background:
+    linear-gradient(
+      rgba(0, 35, 16, 0.48),
+      rgba(0, 35, 16, 0.58)
+    ),
+    url("/images/ecohub-404-background.png") center center / cover no-repeat;
+  color: #ffffff;
+}
+
+.not-found-decoration {
+  display: none;
+}
+
+.not-found-number {
+  color: #ffffff;
+}
+
+
+
+.not-found-eyebrow {
+  color: #b8d9b5;
+}
+
+.not-found-text h1 {
+  color: #ffffff;
+}
+
+.not-found-text p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.not-found-home {
+  background: #6bc14c;
+  color: #ffffff;
+}
+
+.not-found-home:hover {
+  background: #88c749;
+}
+
+.not-found-projects {
+  background: rgba(0, 35, 16, 0.25);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.not-found-projects:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+
+
+
+
+.not-found-brand img {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 600px) {
+  .not-found {
+    padding: 45px 20px;
+    background-position: 65% center;
+  }
 }

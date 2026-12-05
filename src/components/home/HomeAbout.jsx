@@ -1,31 +1,31 @@
-import React from "react";
+
+import { Link } from "react-router-dom";
+import { useLanguage } from "../../hooks/useLanguage";
 import "../../style/components/home-about.css";
 
 const About = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="about" id="about">
-
-      {/* Image */}
       <div
         className="about-image"
         data-aos="fade-right"
       >
         <img
           src="/images/home2-hero.webp"
-          alt="EcoHub ekoloji fəaliyyətləri"
+          alt={t("homeAbout.imageAlt")}
         />
       </div>
 
-      {/* Content */}
       <div
         className="about-content"
         data-aos="fade-left"
         data-aos-delay="150"
       >
         <div className="about-text">
-
           <h2 data-aos="fade-up">
-            Haqqımızda
+            {t("homeAbout.title")}
           </h2>
 
           <div
@@ -35,43 +35,28 @@ const About = () => {
           ></div>
 
           <p data-aos="fade-up" data-aos-delay="150">
-            EcoHub dairəvi iqtisadiyyat və dayanıqlılıq
-            təşəbbüslərinin inkişafına həsr olunmuş
-            qeyri-kommersiya ekoloji platformadır.
+            {t("homeAbout.paragraph1")}
           </p>
 
           <p data-aos="fade-up" data-aos-delay="250">
-            Təşkilatın fəaliyyəti icmalar üçün suya çıxış
-            və su bərpası layihələri, qablaşdırma
-            tullantılarının təkrar emalı, tullantıların
-            dayanıqlı idarə olunması, ağacəkmə kampaniyaları
-            və sahilyanı təmizlik aksiyalarını əhatə edir.
+            {t("homeAbout.paragraph2")}
           </p>
 
           <p data-aos="fade-up" data-aos-delay="350">
-            Dövlət qurumları, beynəlxalq şirkətlər,
-            vətəndaş cəmiyyəti təşkilatları və yerli
-            icmalarla əməkdaşlıq çərçivəsində EcoHub
-            ESG hədəflərini dəstəkləyən, ekoloji
-            maarifləndirməni gücləndirən və Azərbaycanda
-            dayanıqlı inkişaf nəticələrinə töhfə verən
-            yüksək görünürlüklü icma əsaslı ekoloji
-            proqramlar həyata keçirir.
+            {t("homeAbout.paragraph3")}
           </p>
 
-          <a
-            href="/about"
+          <Link
+            to="/about"
             className="about-button"
             data-aos="fade-up"
             data-aos-delay="450"
           >
-            Fəaliyyət istiqamətlərimiz
+            {t("homeAbout.button")}
             <span>→</span>
-          </a>
-
+          </Link>
         </div>
       </div>
-
     </section>
   );
 };

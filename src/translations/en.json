@@ -1,0 +1,386 @@
+
+{
+  "navbar": {
+    "home": "HOME",
+    "projects": "PROJECTS",
+    "news": "NEWS",
+    "partners": "PARTNERS",
+    "volunteers": "OUR VOLUNTEERS",
+    "about": "ABOUT US",
+    "contact": "CONTACT",
+    "language": "Language selection"
+  },
+  "about": {
+    "heroTitle": "A better environment,",
+    "heroHighlight": " a better future.",
+    "heroDescription": "We work together to protect nature, use resources efficiently, and build a sustainable future.",
+    "heroButton": "Discover our work",
+
+    "whoTitle": "Who We Are",
+    "whoImageAlt": "EcoHub environmental initiatives",
+    "whoDescription": "Guided by the motto “A Better Environment, A Better Future,” we are a platform committed to achieving environmental sustainability and promoting a sense of environmental responsibility. We offer solutions that encourage the integration of packaging waste into the circular economy, promote efficient water use and tree planting, and bring together various stakeholders — government institutions, businesses, civil society organizations, and individuals — to achieve shared environmental goals.",
+
+    "missionTitle": "Our Mission",
+    "missionDescription": "Our mission is to help reduce the negative environmental impact of plastic waste, support recycling, introduce innovative solutions in this field, promote the zero-waste philosophy, and engage more people in these efforts.",
+
+    "goals": [
+      "Support all environmental initiatives aimed at improving environmental conditions",
+      "Improve environmental conditions in our country by promoting plastic waste recycling",
+      "Improve the plastic waste management system",
+      "Promote environmental awareness among people"
+    ],
+
+    "activitiesTitle": "What We Do",
+    "activities": [
+      "Environmental Education",
+      "Environmental Innovation",
+      "Recycling",
+      "Tree Planting Campaigns",
+      "Clean-up Campaigns",
+      "Sustainability Initiatives",
+      "Development of the Circular Economy"
+    ],
+
+    "teamTitle": "Our Team",
+    "team": [
+      {
+        "name": "Tükəzban Hüseynova",
+        "position": "Chairperson"
+      },
+      {
+        "name": "Əlirza Əliyev",
+        "position": "Finance and Strategic Planning Manager"
+      },
+      {
+        "name": "Türkan Şahvələdli",
+        "position": "Awareness and Communications Manager"
+      },
+      {
+        "name": "Raul İsrafilov",
+        "position": "Project Management Specialist"
+      },
+      {
+        "name": "Murad Şükürlü",
+        "position": "Communications Specialist"
+      },
+      {
+        "name": "Zaur Məmmədov",
+        "position": "Procurement and Supply Specialist"
+      },
+
+      {
+        "name": "Rauf Zeynalov",
+        "position": "Chief Digital Administrator"
+      },
+
+      {
+        "name": "Məhəmmədəli Kazımov",
+        "position": "IT Specialist"
+      }
+    ]
+  },
+
+  "contact": {
+    "heroTitle": "Get in Touch",
+    "heroDescription": "Contact us with your questions, suggestions, or collaboration inquiries. Let's build a greener future together.",
+    "sectionTitle": "We're Here to Listen",
+    "infoTitle": "Contact Information",
+    "infoDescription": "Your thoughts and suggestions matter to us. Get in touch with our team.",
+    "addressTitle": "Address",
+    "address": "79 Zaur Nudiraliyev Street, Baku, Azerbaijan",
+    "phoneTitle": "Phone",
+    "emailTitle": "Email",
+    "socialTitle": "Follow Us on Social Media",
+    "formTitle": "Send Us a Message",
+    "formDescription": "Fill out the form and we'll get in touch with you.",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your name",
+    "emailLabel": "Email",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Subject of your message",
+    "messageLabel": "Your Message",
+    "messagePlaceholder": "Write your message here...",
+    "submitButton": "Send Message",
+    "formMessage": "Your form is ready. Email or backend integration is required to send messages.",
+    "mapTitle": "Where Are We Located?",
+    "mapAlt": "Location of the EcoHub office"
+  },
+
+  "homeAbout": {
+    "title": "About Us",
+    "paragraph1": "EcoHub is a non-profit environmental platform dedicated to advancing circular economy and sustainability initiatives.",
+    "paragraph2": "The organization's activities include projects that improve community access to water and restore water resources, packaging waste recycling, sustainable waste management, tree-planting campaigns, and coastal clean-up activities.",
+    "paragraph3": "Through collaboration with government institutions, international companies, civil society organizations, and local communities, EcoHub implements high-visibility, community-based environmental programs that support ESG goals, strengthen environmental awareness, and contribute to sustainable development outcomes in Azerbaijan.",
+    "button": "Our Areas of Work",
+    "imageAlt": "EcoHub environmental activities"
+  },
+
+  "hero": {
+    "title1": "A Better",
+    "title2": "Environment,",
+    "title3": "A Better Future.",
+    "description": "Taking action together today for a sustainable tomorrow.",
+    "button": "Discover Our Work"
+  },
+
+  "homeNews": {
+    "title": "News",
+    "loading": "Loading news...",
+    "error": "Unable to load news.",
+    "empty": "There are no news articles yet.",
+    "readMore": "Read more",
+    "allNews": "All News"
+  },
+
+  "homePartners": {
+    "title": "Our Partners"
+  },
+
+  "projects": {
+    "title": "Our Projects",
+    "loading": "Loading projects...",
+    "error": "Unable to load projects.",
+    "empty": "There are no projects to display at the moment.",
+    "readMore": "Read more",
+    "previous": "Previous project",
+    "next": "Next project",
+    "imageAlt": "EcoHub project",
+    "detailsLabel": "project details"
+  },
+
+  "newsPage": {
+    "heroTitle": "News and Updates",
+    "heroDescription": "Stay up to date with the latest news about environmental protection, sustainable development and our projects.",
+    "sectionTitle": "News",
+    "allCategories": "All",
+    "loading": "Loading news...",
+    "error": "Unable to load news. Please try again later.",
+    "imageAlt": "EcoHub news",
+    "readMore": "Read More",
+    "emptyCategory": "There are no news articles in this category yet.",
+    "loadMore": "Load More"
+  },
+
+  "newsDetail": {
+    "loading": "Loading news...",
+    "error": "Unable to load news details.",
+    "back": "Back to all news",
+    "imageAlt": "EcoHub news",
+    "aboutLabel": "ABOUT THIS NEWS"
+  },
+
+  "footer": {
+    "aboutTitle": "About Us",
+    "aboutDescription": "EcoHub is a non-profit environmental platform dedicated to the development of circular economy and sustainability initiatives.",
+    "readMore": "Read More",
+    "projectsTitle": "Our Projects",
+    "projects": [
+      "Tree Planting Campaigns",
+      "Sustainable Water Initiatives",
+      "Environmental Initiatives",
+      "Environmental Awareness",
+      "Cleanup Campaigns",
+      "Waste Management"
+    ],
+    "newsTitle": "News",
+    "news": [
+      {
+        "title": "EcoHub's Environmental Initiatives Continue",
+        "date": "21/05/2026"
+      },
+      {
+        "title": "A New Project for Environmental Protection",
+        "date": "31/12/2025"
+      },
+      {
+        "title": "An Event Held with the Participation of EcoHub Volunteers",
+        "date": "08/10/2025"
+      }
+    ],
+    "contactTitle": "Contact",
+    "address": "Baku, Azerbaijan",
+    "copyright": "All rights reserved."
+  },
+
+  "notFound": {
+    "code": "404",
+    "eyebrow": "PAGE NOT FOUND",
+    "title": "Looks like we've lost our way.",
+    "description": "The page you're looking for doesn't exist, has been removed, or its address has changed. Don't worry, let's get you back on track.",
+    "button": "Back to Home",
+    "secondary": "Explore Our Projects"
+  },
+
+  "partnersPage": {
+    "heroTitle1": "Strong Partnerships,",
+    "heroTitle2": "A Sustainable Future.",
+    "heroDescription": "Meet the partners working alongside us to protect the environment and promote sustainable development.",
+    "sectionTitle": "Our Partners",
+    "loading": "Loading partners...",
+    "error": "Unable to load partners.",
+    "empty": "No partners have been added yet.",
+    "websiteLabel": "Visit website",
+    "ctaTitle": "Become Our Partner!",
+    "ctaDescription": "Join our environmental initiatives, collaborate on meaningful projects, and help us build a more sustainable future together.",
+    "ctaButton": "Apply for Partnership"
+  },
+
+  "projectDetail": {
+    "loading": "Loading project details...",
+    "error": "Unable to load project details.",
+    "notFound": "Project not found.",
+    "back": "All Projects",
+    "aboutLabel": "ABOUT THE PROJECT",
+    "introTitle": "Together, we can create a greater impact.",
+    "missionTitle": "Project Mission",
+    "activitiesTitle": "Key Activities",
+    "contact": "Get in Touch",
+    "imageAlt": "EcoHub project",
+    "bottomTitle": "Be Part of the Environmental Change.",
+    "bottomDescription": "Take action with EcoHub for a greener and more sustainable future.",
+    "bottomButton": "Join Us"
+  },
+
+  "projectsPage": {
+    "heroTitle1": "A Greener Future",
+    "heroTitle2": "Starts Together.",
+    "heroDescription": "Explore our initiatives that protect nature, promote efficient resource use and support a sustainable future.",
+    "heroButton": "Explore Our Projects",
+    "sectionTitle": "Our Projects",
+    "categories": {
+      "all": "All",
+      "treePlanting": "Tree Planting",
+      "recycling": "Recycling",
+      "water": "Water Resources",
+      "environmental": "Environmental Campaigns"
+    },
+    "loading": "Loading projects...",
+    "error": "Unable to load projects.",
+    "empty": "There are no projects in this category yet.",
+    "imageAlt": "EcoHub project",
+    "readMore": "Learn More"
+  },
+
+  "volunteerHero": {
+    "title1": "Be a part",
+    "title2": "of the change!",
+    "description": "Take a step towards a greener future with us. Join our volunteer team and become part of the environmental change.",
+    "button": "Apply now"
+  },
+
+  "volunteerStepOne": {
+    "title": "Personal Information",
+    "description": "Please enter your personal information.",
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "fatherName": "Father's Name",
+      "gender": "Gender",
+      "birthDate": "Date of Birth",
+      "email": "Email (Gmail only)",
+      "phone": "Phone Number",
+      "address": "Current Residential Address",
+      "citizenship": "Citizenship",
+      "citizenshipOther": "Specify Your Citizenship",
+      "education": "Education",
+      "educationOther": "Other Education Level",
+      "institution": "Name of Educational Institution",
+      "specialty": "Specialization"
+    },
+    "placeholders": {
+      "firstName": "Enter your first name",
+      "lastName": "Enter your last name",
+      "fatherName": "Enter your father's name",
+      "email": "example@gmail.com",
+      "phone": "+994 XX XXX XX XX",
+      "address": "Enter your residential address",
+      "citizenshipOther": "Citizenship",
+      "education": "Select your education level",
+      "educationOther": "Your education level",
+      "institution": "Enter the institution name",
+      "specialty": "Enter your specialization"
+    },
+    "options": {
+      "female": "Female",
+      "male": "Male",
+      "azerbaijani": "Azerbaijani",
+      "other": "Other",
+      "incompleteSecondary": "Incomplete Secondary Education",
+      "secondary": "Secondary Education",
+      "vocational": "Vocational Education",
+      "bachelor": "Bachelor's Degree",
+      "master": "Master's Degree"
+    }
+  },
+
+  "volunteerStepTwo": {
+    "title": "Skills and Interests",
+    "description": "Tell us about your skills and what you expect from the volunteering programme.",
+    "fields": {
+      "languages": "Language Skills (Which languages do you speak and at what level? Use the A1–C2 scale.)",
+      "computerSkills": "Computer Skills (Which software can you use and at what level?)",
+      "canva": "Can you work with Canva?",
+      "interests": "Which areas of volunteering are you interested in?",
+      "experience": "Tell us about environmental courses, training sessions and projects you have participated in.",
+      "expectations": "What do you expect from the volunteering programme?",
+      "social": "Your Social Media Accounts (at least one required)",
+      "extraNotes": "Do you have any additional notes?"
+    },
+    "placeholders": {
+      "languages": "Example: Azerbaijani — C2, English — B2, Russian — B1",
+      "computerSkills": "List the software you use and your proficiency level.",
+      "interestOther": "Specify another area you are interested in",
+      "experience": "List the courses, training sessions and projects you have participated in. If you have no experience, you can mention that too.",
+      "expectations": "Share your expectations with us.",
+      "instagram": "Instagram profile link",
+      "facebook": "Facebook profile link",
+      "linkedin": "LinkedIn profile link",
+      "extraNotes": "Enter any additional information you would like to share."
+    },
+    "options": {
+      "canvaNo": "No",
+      "canvaMedium": "Intermediate",
+      "canvaHigh": "Advanced",
+      "projectManagement": "Project Management",
+      "contentCreation": "Content Writing and Creation",
+      "videoAppearance": "Appearing in Videos",
+      "other": "Other"
+    },
+    "hints": {
+      "social": "Enter the link to at least one of your Facebook, Instagram or LinkedIn accounts. Public profiles are preferred."
+    }
+  },
+
+  "volunteersPage": {
+    "eyebrow": "VOLUNTEER REGISTRATION",
+    "title": "Join Our Team",
+    "description": "Complete the two-step registration form to apply to become an EcoHub volunteer.",
+    "back": "Back",
+    "next": "Next Step",
+    "submitting": "Submitting...",
+    "submit": "Submit Application"
+  },
+
+  "volunteerValidation": {
+    "required": "This field is required.",
+    "gmail": "Only Gmail addresses are accepted.",
+    "citizenship": "Please specify your citizenship.",
+    "education": "Please specify your education level.",
+    "interest": "Please select at least one area or fill in the Other field.",
+    "socialRequired": "Please provide at least one social media link.",
+    "socialInvalid": "Please enter valid social media links (starting with https://).",
+    "submitError": "An error occurred while submitting your application. Please try again."
+  },
+
+  "volunteerProgress": {
+    "personalInfo": "Personal Information",
+    "skillsInterests": "Skills and Interests"
+  },
+
+  "volunteerSuccess": {
+    "title": "Your application has been submitted successfully!",
+    "description": "Your volunteer registration details have been received. Our team will review your application.",
+    "button": "New Application"
+  }
+
+}

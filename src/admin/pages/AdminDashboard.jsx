@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Users,
   UserPlus,
@@ -7,48 +7,133 @@ import {
   FolderKanban,
   Newspaper,
   Handshake,
-  ArrowUpRight
+  ArrowUpRight,
+  RefreshCw,
 } from "lucide-react";
 
-const statistics = [
+import {
+  getDashboardStats,
+  getLatestApplications,
+} from "../../services/dashboardService";
+
+const statisticsConfig = [
   {
-    title: "Ümumi müraciətlər",
-    value: "128",
-    note: "Bütün könüllü müraciətləri",
+    title: "Ümumi könüllülər",
+    key: "totalVolunteers",
+    note: "Bütün könüllülər",
     icon: Users,
-    color: "green"
+    color: "green",
   },
   {
     title: "Yeni müraciətlər",
-    value: "24",
+    key: "newVolunteers",
     note: "Baxılmağı gözləyən",
     icon: UserPlus,
-    color: "blue"
+    color: "blue",
   },
   {
     title: "Qəbul edilənlər",
-    value: "76",
+    key: "acceptedVolunteers",
     note: "Təsdiqlənmiş könüllülər",
     icon: UserCheck,
-    color: "orange"
+    color: "orange",
   },
   {
     title: "Layihələr",
-    value: "12",
+    key: "totalProjects",
     note: "İdarə olunan layihələr",
     icon: FolderKanban,
-    color: "purple"
-  }
+    color: "purple",
+  },
 ];
 
-const recentApplications = [
-  { name: "Aysel Məmmədova", email: "aysel@example.com", date: "06.11.2026", status: "Yeni" },
-  { name: "Murad Əliyev", email: "murad@example.com", date: "05.11.2026", status: "Baxılır" },
-  { name: "Nigar Həsənova", email: "nigar@example.com", date: "04.11.2026", status: "Qəbul edildi" },
-  { name: "Elvin Quliyev", email: "elvin@example.com", date: "03.11.2026", status: "Yeni" }
-];
+const formatDate = (value) => {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return String(value);
+
+  return new Intl.DateTimeFormat("az-AZ", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(date);
+};
+
+const getStatusInfo = (status) => {
+  const normalized = String(status || "").toLowerCase();
+
+  if (
+    normalized.includes("accept") ||
+    normalized.includes("approved") ||
+    normalized.includes("qəbul")
+  ) {
+    return {
+      label: "Qəbul edildi",
+      className: "admin-status-accepted",
+    };
+  }
+
+  if (
+    normalized.includes("review") ||
+    normalized.includes("pending") ||
+    normalized.includes("bax")
+  ) {
+    return {
+      label: "Baxılır",
+      className: "admin-status-review",
+    };
+  }
+
+  return {
+    label: "Yeni",
+    className: "admin-status-new",
+  };
+};
 
 function AdminDashboard() {
+  const [stats, setStats] = useState(null);
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadDashboard = async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const [statsData, applicationsData] = await Promise.all([
+        getDashboardStats(),
+        getLatestApplications(),
+      ]);
+
+      setStats(statsData);
+      setApplications(
+        Array.isArray(applicationsData) ? applicationsData : []
+      );
+    } catch (err) {
+      console.error("Dashboard məlumatları yüklənmədi:", err);
+
+      setError(
+        err.response?.data?.message ||
+          "Dashboard məlumatlarını yükləmək mümkün olmadı."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDashboard();
+  }, []);
+
+  const today = new Intl.DateTimeFormat("az-AZ", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+
   return (
     <section className="admin-dashboard">
       <div className="admin-page-heading">
@@ -56,21 +141,35 @@ function AdminDashboard() {
           <h1>Dashboard</h1>
         </div>
 
-        <span className="admin-today">6 Noyabr 2026</span>
+        <span className="admin-today">{today}</span>
       </div>
 
+      {error && (
+        <div className="admin-dashboard-error">
+          {error}
+          <button type="button" onClick={loadDashboard}>
+            <RefreshCw size={15} />
+            Yenidən yoxla
+          </button>
+        </div>
+      )}
+
       <div className="admin-stat-grid">
-        {statistics.map((item) => {
+        {statisticsConfig.map((item) => {
           const Icon = item.icon;
 
           return (
-            <div className="admin-stat-card" key={item.title}>
+            <div className="admin-stat-card" key={item.key}>
               <div className={`admin-stat-icon ${item.color}`}>
                 <Icon size={22} />
               </div>
 
               <span>{item.title}</span>
-              <strong>{item.value}</strong>
+
+              <strong>
+                {loading ? "..." : stats?.[item.key] ?? 0}
+              </strong>
+
               <small>{item.note}</small>
             </div>
           );
@@ -84,7 +183,10 @@ function AdminDashboard() {
               <h3>Son müraciətlər</h3>
               <p>Ən son göndərilmiş könüllü müraciətləri</p>
             </div>
-            <a href="/admin/applications">Hamısına bax <ArrowUpRight size={15} /></a>
+
+            <a href="/admin/applications">
+              Hamısına bax <ArrowUpRight size={15} />
+            </a>
           </div>
 
           <div className="admin-table-wrap">
@@ -99,24 +201,55 @@ function AdminDashboard() {
               </thead>
 
               <tbody>
-                {recentApplications.map((person) => (
-                  <tr key={person.email}>
-                    <td>{person.name}</td>
-                    <td>{person.email}</td>
-                    <td>{person.date}</td>
-                    <td>
-                      <span className={`admin-status ${
-                        person.status === "Yeni"
-                          ? "admin-status-new"
-                          : person.status === "Baxılır"
-                          ? "admin-status-review"
-                          : "admin-status-accepted"
-                      }`}>
-                        {person.status}
-                      </span>
+                {loading ? (
+                  <tr>
+                    <td colSpan="4">Müraciətlər yüklənir...</td>
+                  </tr>
+                ) : applications.length === 0 ? (
+                  <tr>
+                    <td colSpan="4">
+                      Hələ heç bir müraciət daxil olmayıb.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  applications.map((person, index) => {
+                    const name =
+                      person.fullName ||
+                      person.name ||
+                      [person.firstName, person.lastName]
+                        .filter(Boolean)
+                        .join(" ") ||
+                      "Adsız istifadəçi";
+
+                    const email =
+                      person.email ||
+                      person.emailAddress ||
+                      "—";
+
+                    const date =
+                      person.createdAt ||
+                      person.applicationDate ||
+                      person.createdDate ||
+                      person.date;
+
+                    const status = getStatusInfo(person.status);
+
+                    return (
+                      <tr key={person.id || person.email || index}>
+                        <td>{name}</td>
+                        <td>{email}</td>
+                        <td>{formatDate(date)}</td>
+                        <td>
+                          <span
+                            className={`admin-status ${status.className}`}
+                          >
+                            {status.label}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>

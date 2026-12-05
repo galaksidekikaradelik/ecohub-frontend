@@ -1,35 +1,34 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
+import { useLanguage } from "../../hooks/useLanguage";
 import "../../style/components/hero.css";
 
 const Hero = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="hero">
       <div className="hero-overlay"></div>
 
       <div className="hero-content">
-
         <h1>
-          Daha yaxşı
+          {t("hero.title1")}
           <br />
-          ətraf mühit,
+          {t("hero.title2")}
           <br />
-          daha yaxşı gələcək.
+          {t("hero.title3")}
         </h1>
 
         <div className="hero-line"></div>
 
-        <p>
-          Dayanıqlı inkişaf naminə bu gün birlikdə hərəkət edirik.
-        </p>
+        <p>{t("hero.description")}</p>
 
-        <a href="/projects" className="hero-button">
-          Fəaliyyətimizlə tanış olun
+        <Link to="/projects" className="hero-button">
+          {t("hero.button")}
           <span>→</span>
-        </a>
-
+        </Link>
       </div>
-
     </section>
   );
 };

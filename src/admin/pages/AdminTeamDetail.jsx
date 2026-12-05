@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Trophy, Crown, CalendarDays } from "lucide-react";
 
+import api from "../../api/axiosInstance";
+import { getVolunteers } from "../../services/volunteerService";
+
 import {
-  getVolunteers,
-  getTeams,
   getAttendance,
   setManualAttendance,
   getWeekDates,
@@ -23,11 +24,6 @@ const weekdays = [
   "Bazar",
 ];
 
-const normalizeTeams = (items = []) =>
-  items.map((item) =>
-    typeof item === "string" ? item : item.name
-  );
-
 const parseDate = (value) => {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year, month - 1, day);
@@ -39,7 +35,7 @@ const isPresent = (record) => {
 
   return Boolean(
     record.present ||
-    (Array.isArray(record.sessions) && record.sessions.length > 0)
+      (Array.isArray(record.sessions) && record.sessions.length > 0)
   );
 };
 
@@ -55,18 +51,94 @@ const formatDate = (date) => {
 const formatWeekRange = (start, end) =>
   `${formatDate(start)} – ${formatDate(end)}`;
 
+const normalizeList = (data) => {
+  if (Array.isArray(data)) return data;
+
+  const list =
+    data?.content ||
+    data?.data ||
+    data?.volunteers ||
+    data?.members ||
+    [];
+
+  return Array.isArray(list) ? list : [];
+};
+
+const getTeamName = (data) => {
+  const team = data?.data || data?.team || data;
+
+  return (
+    team?.name ||
+    team?.teamName ||
+    team?.team?.name ||
+    ""
+  );
+};
+
+// Könüllünün adını müxtəlif backend formatlarından götürür.
+const getVolunteerName = (volunteer) => {
+  if (!volunteer) return "Adsız könüllü";
+
+  const fullName =
+    volunteer.name ||
+    volunteer.fullName ||
+    volunteer.volunteerName ||
+    volunteer.displayName;
+
+  if (fullName) return fullName;
+
+  const firstName =
+    volunteer.firstName ||
+    volunteer.firstname ||
+    volunteer.first_name ||
+    "";
+
+  const lastName =
+    volunteer.lastName ||
+    volunteer.lastname ||
+    volunteer.last_name ||
+    "";
+
+  const combinedName = [firstName, lastName]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+
+  return combinedName || "Adsız könüllü";
+};
+
+const getVolunteerTeam = (volunteer) => {
+  const assignedTeam = volunteer?.team;
+
+  if (typeof assignedTeam === "object" && assignedTeam !== null) {
+    return {
+      id:
+        assignedTeam.id ??
+        assignedTeam.teamId ??
+        assignedTeam.team_id,
+      name: assignedTeam.name ?? assignedTeam.teamName ?? "",
+    };
+  }
+
+  return {
+    id: volunteer?.teamId ?? volunteer?.team_id,
+    name: assignedTeam || volunteer?.teamName || "",
+  };
+};
+
 function AdminTeamDetail() {
   const { teamId } = useParams();
-  const team = decodeURIComponent(teamId);
 
-  const [volunteers, setVolunteers] = useState(getVolunteers);
+  const [team, setTeam] = useState(null);
+  const [volunteers, setVolunteers] = useState([]);
   const [attendance, setAttendance] = useState(getAttendance);
   const [archive, setArchive] = useState([]);
 
-  const today = new Date();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const currentWeekDates = useMemo(
-    () => getWeekDates(today),
+    () => getWeekDates(new Date()),
     []
   );
 
@@ -75,36 +147,74 @@ function AdminTeamDetail() {
 
   const [selectedWeek, setSelectedWeek] = useState(currentWeekStart);
 
-  const teams = normalizeTeams(getTeams());
-  const teamExists = teams.includes(team);
+  const teamName = team?.name || "";
 
-  // Arxiv məlumatlarını yenilə.
-  // getTeamWeeklyArchive əvvəlki həftələrin snapshot-larını da yaradır.
-  const refreshArchive = () => {
-    setArchive(getTeamWeeklyArchive(team));
-  };
+  // Komanda və könüllüləri backend-dən yüklə.
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const [teamResult, volunteersResult] = await Promise.all([
+        api.get(`/admin/teams/${encodeURIComponent(teamId)}`),
+        getVolunteers(),
+      ]);
+
+      const teamData = teamResult.data;
+      const normalizedTeam =
+        teamData?.data || teamData?.team || teamData;
+
+      const name = getTeamName(teamData);
+
+      if (!name) {
+        throw new Error("Backend cavabında komanda adı tapılmadı.");
+      }
+
+      setTeam({
+        ...normalizedTeam,
+        id: normalizedTeam?.id ?? normalizedTeam?.teamId ?? teamId,
+        name,
+      });
+
+      setVolunteers(normalizeList(volunteersResult));
+      setAttendance(getAttendance());
+    } catch (err) {
+      console.error("Komanda məlumatları yüklənmədi:", err);
+
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Komanda məlumatlarını yükləmək mümkün olmadı."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [teamId]);
 
   useEffect(() => {
-    if (!teamExists) return;
+    loadData();
+  }, [loadData]);
 
-    // Cari həftənin ilkin snapshot-u yaradılır.
-    saveWeekSnapshot(team, new Date());
+  // Komanda adı məlum olduqdan sonra lokal arxivi yüklə.
+  useEffect(() => {
+    if (!teamName) return;
 
-    // Keçmiş həftələrin arxivi yüklənir.
-    setArchive(getTeamWeeklyArchive(team));
+    saveWeekSnapshot(teamName, new Date());
+    setArchive(getTeamWeeklyArchive(teamName));
+  }, [teamName]);
 
-    setVolunteers(getVolunteers());
-    setAttendance(getAttendance());
-  }, [team, teamExists]);
+  const refreshArchive = () => {
+    if (teamName) {
+      setArchive(getTeamWeeklyArchive(teamName));
+    }
+  };
 
   // Cari həftənin tarixləri.
   const currentWeek = useMemo(
-    () =>
-      currentWeekDates.map((date) => new Date(date)),
-    [currentWeekStart]
+    () => currentWeekDates.map((date) => new Date(date)),
+    [currentWeekDates]
   );
 
-  // Seçilmiş həftə arxivdə varmı?
   const selectedSnapshot = archive.find(
     (item) => item.weekStart === selectedWeek
   );
@@ -122,20 +232,38 @@ function AdminTeamDetail() {
       date.setDate(start.getDate() + index);
       return date;
     });
-  }, [selectedWeek, isCurrentWeek, currentWeekStart]);
+  }, [selectedWeek, isCurrentWeek, currentWeek]);
 
   const weekEnd = dateKey(weekDates[6]);
 
-  // Cari həftədə aktiv könüllülər.
-  const activeMembers = volunteers.filter(
-    (item) =>
-      item.team === team &&
-      item.active !== false &&
-      !item.completed &&
-      item.status !== "completed"
-  );
+  // Cari həftənin aktiv üzvləri.
+  const activeMembers = useMemo(() => {
+    const backendMembers = Array.isArray(team?.members)
+      ? team.members
+      : [];
 
-  // Tarixi həftədə arxivdə saxlanılmış üzvlər.
+    const source =
+      volunteers.length > 0 ? volunteers : backendMembers;
+
+    return source.filter((volunteer) => {
+      const volunteerTeam = getVolunteerTeam(volunteer);
+
+      const matchesTeam =
+        String(volunteerTeam.id) === String(teamId) ||
+        volunteerTeam.name === teamName;
+
+      const status = String(volunteer.status || "").toLowerCase();
+
+      const isActive =
+        volunteer.active !== false &&
+        volunteer.completed !== true &&
+        status !== "completed";
+
+      return matchesTeam && isActive;
+    });
+  }, [volunteers, team, teamId, teamName]);
+
+  // Tarixi həftənin arxivdə saxlanılmış üzvləri.
   const historicalMembers = selectedSnapshot?.members || [];
 
   const members = isCurrentWeek
@@ -168,7 +296,7 @@ function AdminTeamDetail() {
   const eligibleMembers = attendanceCounts.filter(
     (member) =>
       !member.isTeamLeader &&
-      member.status !== "completed"
+      String(member.status || "").toLowerCase() !== "completed"
   );
 
   const highest = Math.max(
@@ -184,7 +312,7 @@ function AdminTeamDetail() {
       : []
     : selectedSnapshot?.winners || [];
 
-  // Davamiyyət dəyişdirilməsi.
+  // Davamiyyət dəyişdirilməsi (hazırda lokal yaddaşda).
   const toggleAttendance = (volunteerId, date) => {
     if (!isCurrentWeek) return;
 
@@ -193,9 +321,7 @@ function AdminTeamDetail() {
     const nextValue = !isPresent(currentRecord);
 
     setManualAttendance(volunteerId, date, nextValue);
-
     setAttendance(getAttendance());
-    setVolunteers(getVolunteers());
     refreshArchive();
   };
 
@@ -214,6 +340,7 @@ function AdminTeamDetail() {
               minute: "2-digit",
             })
           : null),
+
       checkOut:
         session.checkOutDisplay ||
         (session.checkOut
@@ -225,7 +352,7 @@ function AdminTeamDetail() {
     }));
   };
 
-  if (!teamExists) {
+  if (loading) {
     return (
       <section>
         <div className="admin-page-heading">
@@ -235,10 +362,35 @@ function AdminTeamDetail() {
               Komandalara qayıt
             </Link>
 
-            <h1>Komanda tapılmadı</h1>
-            <p>
-              Bu komanda silinmiş və ya adı dəyişdirilmiş ola bilər.
-            </p>
+            <h1>Komanda yüklənir...</h1>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (error || !team) {
+    return (
+      <section>
+        <div className="admin-page-heading">
+          <div>
+            <Link to="/admin/teams" className="admin-back-link">
+              <ArrowLeft size={17} />
+              Komandalara qayıt
+            </Link>
+
+            <h1>Komanda məlumatları yüklənmədi</h1>
+
+            <p>{error || "Bu komanda tapılmadı."}</p>
+
+            <button
+              type="button"
+              className="admin-primary-btn"
+              onClick={loadData}
+              style={{ marginTop: "15px" }}
+            >
+              Yenidən yoxla
+            </button>
           </div>
         </div>
       </section>
@@ -255,12 +407,7 @@ function AdminTeamDetail() {
             Komandalara qayıt
           </Link>
 
-          <h1>{team}</h1>
-          <p>
-            {isCurrentWeek
-              ? "Cari həftənin davamiyyət məlumatları"
-              : "Arxivdə saxlanılmış həftənin məlumatları"}
-          </p>
+          <h1>{teamName}</h1>
         </div>
       </div>
 
@@ -309,8 +456,10 @@ function AdminTeamDetail() {
 
           {winners.length > 0 ? (
             <div className="admin-winner-names">
-              {winners.map((winner) => (
-                <strong key={winner.id}>{winner.name}</strong>
+              {winners.map((winner, index) => (
+                <strong key={winner.id ?? index}>
+                  {getVolunteerName(winner)}
+                </strong>
               ))}
             </div>
           ) : (
@@ -331,6 +480,7 @@ function AdminTeamDetail() {
         <div className="admin-section-heading">
           <div>
             <h3>Həftəlik davamiyyət</h3>
+
             <p>
               {isCurrentWeek
                 ? "Davamiyyəti checkbox vasitəsilə qeyd edə bilərsən."
@@ -362,84 +512,88 @@ function AdminTeamDetail() {
             </thead>
 
             <tbody>
-              {attendanceCounts.map((member) => (
-                <tr key={member.id}>
-                  <td>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "7px",
-                      }}
-                    >
-                      {member.isTeamLeader && (
-                        <Crown
-                          size={16}
-                          color="#D49B25"
-                          title="Team Leader"
-                        />
-                      )}
+              {attendanceCounts.map((member, memberIndex) => {
+                const memberName = getVolunteerName(member);
 
-                      <span>{member.name}</span>
-                    </div>
-                  </td>
-
-                  {weekDates.map((date, index) => {
-                    const checked = isCurrentWeek
-                      ? isPresent(
-                          attendance[dateKey(date)]?.[member.id]
-                        )
-                      : (member.attendedDates || []).includes(
-                          dateKey(date)
-                        );
-
-                    const sessions = isCurrentWeek
-                      ? getSessionTimes(member.id, date)
-                      : [];
-
-                    return (
-                      <td key={index}>
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            gap: "4px",
-                          }}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            disabled={!isCurrentWeek}
-                            onChange={() =>
-                              toggleAttendance(member.id, date)
-                            }
-                            aria-label={`${member.name}, ${weekdays[index]}`}
+                return (
+                  <tr key={member.id ?? memberIndex}>
+                    <td>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "7px",
+                        }}
+                      >
+                        {member.isTeamLeader && (
+                          <Crown
+                            size={16}
+                            color="#D49B25"
+                            title="Team Leader"
                           />
+                        )}
 
-                          {sessions.map((session, sessionIndex) => (
-                            <small
-                              key={sessionIndex}
-                              style={{
-                                fontSize: "10px",
-                                whiteSpace: "nowrap",
-                                color: "#52705D",
-                              }}
-                            >
-                              {session.checkIn || "—"} –{" "}
-                              {session.checkOut || "Açıq"}
-                            </small>
-                          ))}
-                        </div>
-                      </td>
-                    );
-                  })}
+                        <span>{memberName}</span>
+                      </div>
+                    </td>
 
-                  <td>
-                    <strong>{member.count}/7</strong>
-                  </td>
-                </tr>
-              ))}
+                    {weekDates.map((date, index) => {
+                      const checked = isCurrentWeek
+                        ? isPresent(
+                            attendance[dateKey(date)]?.[member.id]
+                          )
+                        : (member.attendedDates || []).includes(
+                            dateKey(date)
+                          );
+
+                      const sessions = isCurrentWeek
+                        ? getSessionTimes(member.id, date)
+                        : [];
+
+                      return (
+                        <td key={index}>
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              alignItems: "center",
+                              gap: "4px",
+                            }}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              disabled={!isCurrentWeek}
+                              onChange={() =>
+                                toggleAttendance(member.id, date)
+                              }
+                              aria-label={`${memberName}, ${weekdays[index]}`}
+                            />
+
+                            {sessions.map((session, sessionIndex) => (
+                              <small
+                                key={sessionIndex}
+                                style={{
+                                  fontSize: "10px",
+                                  whiteSpace: "nowrap",
+                                  color: "#52705D",
+                                }}
+                              >
+                                {session.checkIn || "—"} –{" "}
+                                {session.checkOut || "Açıq"}
+                              </small>
+                            ))}
+                          </div>
+                        </td>
+                      );
+                    })}
+
+                    <td>
+                      <strong>{member.count}/7</strong>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
 
@@ -464,7 +618,10 @@ function AdminTeamDetail() {
             <Crown
               size={14}
               color="#D49B25"
-              style={{ verticalAlign: "middle", marginRight: "5px" }}
+              style={{
+                verticalAlign: "middle",
+                marginRight: "5px",
+              }}
             />
             Team Leader
           </span>
@@ -474,7 +631,10 @@ function AdminTeamDetail() {
               type="checkbox"
               checked
               readOnly
-              style={{ verticalAlign: "middle", marginRight: "5px" }}
+              style={{
+                verticalAlign: "middle",
+                marginRight: "5px",
+              }}
             />
             İştirak edib
           </span>

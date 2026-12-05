@@ -1,22 +1,24 @@
 
 import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useLanguage } from "../hooks/useLanguage";
 import "../style/components/navbar.css";
-
-const navLinks = [
-  { title: "ƏSAS SƏHİFƏ", href: "/" },
-  { title: "LAYİHƏLƏR", href: "/projects" },
-  { title: "XƏBƏRLƏR", href: "/news" },
-  { title: "TƏRƏFDAŞLAR", href: "/partners" },
-  { title: "KÖNÜLLÜLƏRİMİZ", href: "/volunteers" },
-  { title: "HAQQIMIZDA", href: "/about" },
-  { title: "ƏLAQƏ", href: "/contact" },
-];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [language, setLanguage] = useState("EN");
   const [languageOpen, setLanguageOpen] = useState(false);
+
+  const { language, changeLanguage, t } = useLanguage();
+
+  const navLinks = [
+    { title: t("navbar.home"), href: "/" },
+    { title: t("navbar.projects"), href: "/projects" },
+    { title: t("navbar.news"), href: "/news" },
+    { title: t("navbar.partners"), href: "/partners" },
+    { title: t("navbar.volunteers"), href: "/volunteers" },
+    { title: t("navbar.about"), href: "/about" },
+    { title: t("navbar.contact"), href: "/contact" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,8 +33,8 @@ const Navbar = () => {
     };
   }, []);
 
-  const changeLanguage = (lang) => {
-    setLanguage(lang);
+  const handleLanguageChange = (lang) => {
+    changeLanguage(lang);
     setLanguageOpen(false);
   };
 
@@ -71,11 +73,11 @@ const Navbar = () => {
             className={`language-button ${
               languageOpen ? "language-active" : ""
             }`}
-            onClick={() => setLanguageOpen(!languageOpen)}
+            onClick={() => setLanguageOpen((prev) => !prev)}
             aria-expanded={languageOpen}
-            aria-label="Dil seçimi"
+            aria-label={t("navbar.language")}
           >
-            {language}
+            {language.toUpperCase()}
             <span className="language-arrow">⌄</span>
           </button>
 
@@ -83,16 +85,16 @@ const Navbar = () => {
             <div className="language-dropdown">
               <button
                 type="button"
-                className={language === "AZ" ? "selected" : ""}
-                onClick={() => changeLanguage("AZ")}
+                className={language === "az" ? "selected" : ""}
+                onClick={() => handleLanguageChange("az")}
               >
                 AZ
               </button>
 
               <button
                 type="button"
-                className={language === "EN" ? "selected" : ""}
-                onClick={() => changeLanguage("EN")}
+                className={language === "en" ? "selected" : ""}
+                onClick={() => handleLanguageChange("en")}
               >
                 EN
               </button>

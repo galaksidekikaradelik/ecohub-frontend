@@ -1,16 +1,23 @@
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Leaf, LockKeyhole, Mail } from "lucide-react";
+import { adminLogin } from "../services/authService";
 import "../style/admin/admin.css";
 
 function AdminLogin() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo =
+    location.state?.from?.pathname || "/admin";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!email.trim() || !password.trim()) {
@@ -18,8 +25,27 @@ function AdminLogin() {
       return;
     }
 
-    sessionStorage.setItem("ecohub-admin", "true");
-    navigate("/admin");
+    setError("");
+    setLoading(true);
+
+    try {
+      await adminLogin({
+        username: email.trim(),
+        password,
+      });
+
+      // Köhnə saxta login məlumatını sil
+      sessionStorage.removeItem("ecohub-admin");
+
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      setError(
+        err.message ||
+          "Email və ya şifrə yanlışdır. Yenidən cəhd edin."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -38,34 +64,50 @@ function AdminLogin() {
 
         <div className="admin-login-field">
           <label>E-poçt ünvanı</label>
+
           <div className="admin-login-input-wrap">
             <Mail size={18} />
+
             <input
-              type="email"
-              placeholder="admin@example.com"
+              type="text"
+              placeholder="admin@ecohub.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="username"
+              disabled={loading}
             />
           </div>
         </div>
 
         <div className="admin-login-field">
           <label>Şifrə</label>
+
           <div className="admin-login-input-wrap">
             <LockKeyhole size={18} />
+
             <input
               type="password"
               placeholder="Şifrənizi daxil edin"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              disabled={loading}
             />
           </div>
         </div>
 
-        {error && <div className="admin-login-error">{error}</div>}
+        {error && (
+          <div className="admin-login-error">
+            {error}
+          </div>
+        )}
 
-        <button type="submit" className="admin-login-submit">
-          Daxil ol
+        <button
+          type="submit"
+          className="admin-login-submit"
+          disabled={loading}
+        >
+          {loading ? "Daxil olunur..." : "Daxil ol"}
         </button>
 
         <span className="admin-login-footer">

@@ -1,8 +1,26 @@
-
 import React from "react";
-import { Menu, Bell, Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import {
+  Menu,
+  Bell,
+  Search,
+  LogOut,
+} from "lucide-react";
+
+import { adminLogout } from "../../services/authService";
 
 function AdminHeader({ onMenuClick, title = "İdarəetmə paneli" }) {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    adminLogout();
+
+    // Köhnə login məlumatını da sil
+    sessionStorage.removeItem("ecohub-admin");
+
+    navigate("/admin/login", { replace: true });
+  };
+
   return (
     <header className="admin-header">
       <div className="admin-header-left">
@@ -14,7 +32,8 @@ function AdminHeader({ onMenuClick, title = "İdarəetmə paneli" }) {
           <Menu size={22} />
         </button>
 
-        <div>
+        <div className="admin-header-title">
+          <h2>{title}</h2>
         </div>
       </div>
 
@@ -28,12 +47,25 @@ function AdminHeader({ onMenuClick, title = "İdarəetmə paneli" }) {
           className="admin-notification-btn"
           title="Bildirişlər"
           aria-label="Bildirişlər"
+          type="button"
         >
           <Bell size={19} />
           <span />
         </button>
 
-        <div className="admin-header-avatar">A</div>
+        <div className="admin-header-avatar" title="Admin">
+          A
+        </div>
+
+        <button
+          className="admin-logout-btn"
+          onClick={handleLogout}
+          type="button"
+          title="Hesabdan çıxış"
+        >
+          <LogOut size={18} />
+          <span>Çıxış</span>
+        </button>
       </div>
     </header>
   );

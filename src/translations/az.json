@@ -1,0 +1,382 @@
+
+
+{
+  "navbar": {
+    "home": "ƏSAS SƏHİFƏ",
+    "projects": "LAYİHƏLƏR",
+    "news": "XƏBƏRLƏR",
+    "partners": "TƏRƏFDAŞLAR",
+    "volunteers": "KÖNÜLLÜLƏRİMİZ",
+    "about": "HAQQIMIZDA",
+    "contact": "ƏLAQƏ",
+    "language": "Dil seçimi"
+  },
+  "about": {
+    "heroTitle": "Daha yaxşı ətraf mühit,",
+    "heroHighlight": " daha yaxşı gələcək.",
+    "heroDescription": "Təbiəti qorumaq, resurslardan səmərəli istifadə etmək və dayanıqlı gələcək qurmaq üçün birlikdə çalışırıq.",
+    "heroButton": "Fəaliyyətimizi kəşf et",
+
+    "whoTitle": "Biz kimik",
+    "whoImageAlt": "EcoHub ekoloji təşəbbüsləri",
+    "whoDescription": "“Daha yaxşı ətraf mühit, Daha yaxşı gələcək” şüarı ilə ekoloji dayanıqlılığa nail olmağı hədəfləyən, ekoloji məsuliyyət hissini aşılayan, qablaşdırma tullantılarının dövri iqtisadiyyata cəlbini stimullaşdıran həllər təklif edən, sudan səmərəli istifadəni və ağacəkməni təşviq edən, eləcə də müxtəlif maraqlı tərəfləri – dövlət qurumları, iş dünyası, ictimai təşkilatları və fərdləri ekoloji məqsədlərə nail olmaq üçün birləşdirən platformayıq.",
+
+    "missionTitle": "Missiyamız",
+    "missionDescription": "Bizim missiyamız plastik tullantılarının ətraf mühitə mənfi təsirinin azalmasına kömək etmək, təkrar emala dəstək göstərmək, bu sahədə innovativ həllər tətbiq etmək və sıfır tullantı fəlsəfəsini təbliğ edib daha çox insanı bu fəaliyyətlərə cəlb etməkdir.",
+
+    "goals": [
+      "Ətraf mühitin vəziyyətinin yaxşılaşdırılmasına yönəldilmiş bütün ekoloji fəaliyyətləri dəstəkləmək",
+      "Plastik tullantıları təkrar emala cəlb etməklə ölkəmizdə ekoloji vəziyyətin yaxşılaşdırılması",
+      "Plastik tullantıların idarə edilməsi sisteminin təkmilləşdirilməsi",
+      "İnsanlarda ekoloji tərbiyəni təbliğ etmək"
+    ],
+
+    "activitiesTitle": "Nə edirik",
+    "activities": [
+      "Ekoloji maariflənmə",
+      "Ekoloji innovasiya",
+      "Təkrar emal",
+      "Ağacəkmə aksiyaları",
+      "Təmizlik aksiyaları",
+      "Dayanıqlılıq fəaliyyətləri",
+      "Dövri iqtisadiyyatın inkişafı"
+    ],
+
+    "teamTitle": "Komandamız",
+    "team": [
+      {
+        "name": "Tükəzban Hüseynova",
+        "position": "Sədr"
+      },
+      {
+        "name": "Əlirza Əliyev",
+        "position": "Maliyyə və strateji planlama meneceri"
+      },
+
+      {
+        "name": "Raul İsrafilov",
+        "position": "Layihələrin idarəedilməsi mütəxəssisi"
+      },
+      {
+        "name": "Murad Şükürlü",
+        "position": "Kommunikasiya mütəxəssisi"
+      },
+      {
+        "name": "Zaur Məmmədov",
+        "position": "Satınalma və təchizat mütəxəssisi"
+      },
+      {
+        "name": "Rauf Zeynalov",
+        "position": "Baş rəqəmsal inzibatçı"
+      },
+      {
+        "name": "Məhəmmədəli Kazımov",
+        "position": "IT mütəxəssisi"
+      }
+    ]
+  },
+
+  "contact": {
+    "heroTitle": "Bizimlə əlaqə",
+    "heroDescription": "Suallarınız, təklifləriniz və əməkdaşlıq müraciətləriniz üçün bizimlə əlaqə saxlayın. Daha yaşıl gələcəyi birlikdə quraq.",
+    "sectionTitle": "Sizi dinləməyə hazırıq",
+    "infoTitle": "Əlaqə məlumatları",
+    "infoDescription": "Fikirləriniz və təklifləriniz bizim üçün dəyərlidir. Bizimlə əlaqə saxlayın.",
+    "addressTitle": "Ünvan",
+    "address": "Zaur Nudirəliyev küçəsi, 79, Bakı, Azərbaycan",
+    "phoneTitle": "Telefon",
+    "emailTitle": "E-poçt",
+    "socialTitle": "Bizi sosial şəbəkələrdə izləyin",
+    "formTitle": "Bizə mesaj göndərin",
+    "formDescription": "Formu doldurun, sizinlə əlaqə saxlayaq.",
+    "nameLabel": "Ad və soyad",
+    "namePlaceholder": "Adınızı daxil edin",
+    "emailLabel": "E-poçt",
+    "subjectLabel": "Mövzu",
+    "subjectPlaceholder": "Mesajınızın mövzusu",
+    "messageLabel": "Mesajınız",
+    "messagePlaceholder": "Mesajınızı buraya yazın...",
+    "submitButton": "Mesaj göndər",
+    "formMessage": "Formanız hazırdır. Mesajların göndərilməsi üçün e-poçt və ya backend inteqrasiyası lazımdır.",
+    "mapTitle": "Harada yerləşirik?",
+    "mapAlt": "EcoHub ofisinin yerləşdiyi ünvan"
+  },
+
+  "homeAbout": {
+    "title": "Haqqımızda",
+    "paragraph1": "EcoHub dairəvi iqtisadiyyat və dayanıqlılıq təşəbbüslərinin inkişafına həsr olunmuş qeyri-kommersiya ekoloji platformadır.",
+    "paragraph2": "Təşkilatın fəaliyyəti icmalar üçün suya çıxış və su bərpası layihələri, qablaşdırma tullantılarının təkrar emalı, tullantıların dayanıqlı idarə olunması, ağacəkmə kampaniyaları və sahilyanı təmizlik aksiyalarını əhatə edir.",
+    "paragraph3": "Dövlət qurumları, beynəlxalq şirkətlər, vətəndaş cəmiyyəti təşkilatları və yerli icmalarla əməkdaşlıq çərçivəsində EcoHub ESG hədəflərini dəstəkləyən, ekoloji maarifləndirməni gücləndirən və Azərbaycanda dayanıqlı inkişaf nəticələrinə töhfə verən yüksək görünürlüklü icma əsaslı ekoloji proqramlar həyata keçirir.",
+    "button": "Fəaliyyət istiqamətlərimiz",
+    "imageAlt": "EcoHub ekoloji fəaliyyətləri"
+  },
+
+  "hero": {
+    "title1": "Daha yaxşı",
+    "title2": "ətraf mühit,",
+    "title3": "daha yaxşı gələcək.",
+    "description": "Dayanıqlı inkişaf naminə bu gün birlikdə hərəkət edirik.",
+    "button": "Fəaliyyətimizlə tanış olun"
+  },
+
+  "homeNews": {
+    "title": "Xəbərlər",
+    "loading": "Xəbərlər yüklənir...",
+    "error": "Xəbərləri yükləmək mümkün olmadı.",
+    "empty": "Hazırda xəbər yoxdur.",
+    "readMore": "Daha ətraflı",
+    "allNews": "Bütün xəbərlər"
+  },
+
+  "homePartners": {
+    "title": "Tərəfdaşlarımız"
+  },
+
+  "projects": {
+    "title": "Layihələrimiz",
+    "loading": "Layihələr yüklənir...",
+    "error": "Layihələri yükləmək mümkün olmadı.",
+    "empty": "Hazırda nümayiş etdiriləcək layihə yoxdur.",
+    "readMore": "Daha ətraflı",
+    "previous": "Əvvəlki layihə",
+    "next": "Növbəti layihə",
+    "imageAlt": "EcoHub layihəsi",
+    "detailsLabel": "layihəsinin ətraflı məlumatı"
+  },
+
+  "newsPage": {
+    "heroTitle": "Xəbərlər və yeniliklər",
+    "heroDescription": "Ekologiya, dayanıqlı inkişaf və həyata keçirdiyimiz layihələrlə bağlı ən son yeniliklərdən xəbərdar olun.",
+    "sectionTitle": "Xəbərlər",
+    "allCategories": "Hamısı",
+    "loading": "Xəbərlər yüklənir...",
+    "error": "Xəbərləri yükləmək mümkün olmadı. Bir az sonra yenidən yoxlayın.",
+    "imageAlt": "EcoHub xəbəri",
+    "readMore": "Ətraflı oxu",
+    "emptyCategory": "Bu kateqoriyada hələ xəbər yoxdur.",
+    "loadMore": "Daha çox göstər"
+  },
+
+  "newsDetail": {
+    "loading": "Xəbər yüklənir...",
+    "error": "Xəbərin məlumatlarını yükləmək mümkün olmadı.",
+    "back": "Bütün xəbərlərə qayıt",
+    "imageAlt": "EcoHub xəbəri",
+    "aboutLabel": "XƏBƏR HAQQINDA"
+  },
+
+  "footer": {
+    "aboutTitle": "Haqqımızda",
+    "aboutDescription": "EcoHub dairəvi iqtisadiyyat və dayanıqlılıq təşəbbüslərinin inkişafına həsr olunmuş qeyri-kommersiya ekoloji platformadır.",
+    "readMore": "Daha ətraflı",
+    "projectsTitle": "Layihələrimiz",
+    "projects": [
+      "Ağacəkmə aksiyaları",
+      "Dayanıqlı su təşəbbüsləri",
+      "Ekoloji təşəbbüslər",
+      "Maarifləndirmə",
+      "Təmizlik aksiyaları",
+      "Tullantıların idarə olunması"
+    ],
+    "newsTitle": "Xəbərlər",
+    "news": [
+      {
+        "title": "EcoHub-un ekoloji təşəbbüsləri davam edir",
+        "date": "21/05/2026"
+      },
+      {
+        "title": "Ətraf mühitin qorunması istiqamətində yeni layihə",
+        "date": "31/12/2025"
+      },
+      {
+        "title": "EcoHub könüllülərinin iştirakı ilə tədbir keçirildi",
+        "date": "08/10/2025"
+      }
+    ],
+    "contactTitle": "Əlaqə",
+    "address": "Bakı, Azərbaycan",
+    "copyright": "Bütün hüquqlar qorunur."
+  },
+
+  "notFound": {
+    "code": "404",
+    "eyebrow": "SƏHİFƏ TAPILMADI",
+    "title": "Görünür, yolumuzu itirmişik.",
+    "description": "Axtardığınız səhifə mövcud deyil, silinib və ya ünvanı dəyişdirilib. Narahat olmayın, sizi doğru istiqamətə yönləndirək.",
+    "button": "Ana səhifəyə qayıt",
+    "secondary": "Layihələrimizə bax"
+  },
+
+  "partnersPage": {
+    "heroTitle1": "Güclü tərəfdaşlıq,",
+    "heroTitle2": "dayanıqlı gələcək.",
+    "heroDescription": "Ətraf mühitin qorunması və dayanıqlı inkişaf naminə bizimlə birlikdə çalışan tərəfdaşlarımız.",
+    "sectionTitle": "Tərəfdaşlarımız",
+    "loading": "Tərəfdaşlar yüklənir...",
+    "error": "Tərəfdaşları yükləmək mümkün olmadı.",
+    "empty": "Hələ tərəfdaş əlavə edilməyib.",
+    "websiteLabel": "veb-saytına keç",
+    "ctaTitle": "Siz də tərəfdaşımız olun!",
+    "ctaDescription": "Ekoloji təşəbbüslərimizə qoşulun, ortaq layihələr həyata keçirək və daha dayanıqlı gələcəyin qurulmasına birlikdə töhfə verək.",
+    "ctaButton": "Tərəfdaşlıq üçün müraciət et"
+  },
+
+  "projectDetail": {
+    "loading": "Layihə məlumatları yüklənir...",
+    "error": "Layihə məlumatlarını yükləmək mümkün olmadı.",
+    "notFound": "Layihə tapılmadı.",
+    "back": "Bütün layihələr",
+    "aboutLabel": "LAYİHƏ HAQQINDA",
+    "introTitle": "Birlikdə daha böyük dəyişiklik yarada bilərik.",
+    "missionTitle": "Layihənin məqsədi",
+    "activitiesTitle": "Əsas fəaliyyətlər",
+    "contact": "Bizimlə əlaqə saxla",
+    "imageAlt": "EcoHub layihəsi",
+    "bottomTitle": "Ekoloji dəyişimin bir hissəsi ol.",
+    "bottomDescription": "Daha yaşıl və dayanıqlı gələcək üçün EcoHub ilə birlikdə hərəkət et.",
+    "bottomButton": "Bizə qoşul"
+  },
+
+  "projectsPage": {
+    "heroTitle1": "Daha yaşıl gələcək",
+    "heroTitle2": "birlikdə başlayır.",
+    "heroDescription": "Təbiəti qoruyan, resurslardan səmərəli istifadəni təşviq edən və dayanıqlı gələcəyi dəstəkləyən təşəbbüslərimizlə tanış olun.",
+    "heroButton": "Layihələrimizi kəşf et",
+    "sectionTitle": "Layihələrimiz",
+    "categories": {
+      "all": "Hamısı",
+      "treePlanting": "Ağacəkmə",
+      "recycling": "Təkrar emal",
+      "water": "Su resursları",
+      "environmental": "Ekoloji aksiyalar"
+    },
+    "loading": "Layihələr yüklənir...",
+    "error": "Layihələri yükləmək mümkün olmadı.",
+    "empty": "Bu kateqoriyada hələ layihə yoxdur.",
+    "imageAlt": "EcoHub layihəsi",
+    "readMore": "Ətraflı məlumat"
+  },
+
+  "volunteerHero": {
+    "title1": "Dəyişimin bir",
+    "title2": "parçası ol!",
+    "description": "Daha yaşıl gələcək üçün bizimlə birlikdə addımla. Könüllülər komandamıza qoşul və ekoloji dəyişimin bir hissəsinə çevril.",
+    "button": "Qeydiyyatdan keç"
+  },
+
+  "volunteerStepOne": {
+    "title": "Şəxsi məlumatlar",
+    "description": "Özünüz haqqında məlumatları daxil edin.",
+    "fields": {
+      "firstName": "Adınız",
+      "lastName": "Soyadınız",
+      "fatherName": "Ata adınız",
+      "gender": "Cinsiniz",
+      "birthDate": "Təvəllüd",
+      "email": "E-mail (yalnız Gmail)",
+      "phone": "Əlaqə nömrəniz",
+      "address": "Faktiki yaşayış ünvanı",
+      "citizenship": "Vətəndaşlığınız",
+      "citizenshipOther": "Vətəndaşlığınızı qeyd edin",
+      "education": "Təhsiliniz",
+      "educationOther": "Digər təhsil səviyyəsi",
+      "institution": "Təhsil aldığınız müəssisənin adı",
+      "specialty": "İxtisasınız"
+    },
+    "placeholders": {
+      "firstName": "Adınızı daxil edin",
+      "lastName": "Soyadınızı daxil edin",
+      "fatherName": "Ata adınızı daxil edin",
+      "email": "example@gmail.com",
+      "phone": "+994 XX XXX XX XX",
+      "address": "Yaşadığınız ünvanı daxil edin",
+      "citizenshipOther": "Vətəndaşlıq",
+      "education": "Təhsil səviyyəsini seçin",
+      "educationOther": "Təhsil səviyyəniz",
+      "institution": "Müəssisənin adını daxil edin",
+      "specialty": "İxtisasınızı daxil edin"
+    },
+    "options": {
+      "female": "Qadın",
+      "male": "Kişi",
+      "azerbaijani": "Azərbaycanlı",
+      "other": "Digər",
+      "incompleteSecondary": "Natamam orta",
+      "secondary": "Tam orta",
+      "vocational": "Orta-ixtisas",
+      "bachelor": "Bakalavr",
+      "master": "Magistr"
+    }
+  },
+
+  "volunteerStepTwo": {
+    "title": "Bacarıqlar və maraqlar",
+    "description": "Bacarıqlarınız və könüllülük gözləntiləriniz haqqında məlumat verin.",
+    "fields": {
+      "languages": "Dil biliyi (hansı dilləri, hansı səviyyədə bilirsiniz? A1–C2 arasında dəyərləndirin)",
+      "computerSkills": "Kompüter bacarığı barədə məlumat (hansı proqramları, hansı səviyyədə istifadə etməyi bacarırsınız?)",
+      "canva": "Canva proqramı ilə işləməyi bacarırsınız?",
+      "interests": "Hansı sahədə könüllülük fəaliyyəti sizə maraqlıdır?",
+      "experience": "İştirak etdiyiniz ekoloji kurslar, təlimlər və layihələr haqqında məlumat",
+      "expectations": "Könüllülük proqramından gözləntiniz nədir?",
+      "social": "Sosial media hesablarınız (ən azı biri)",
+      "extraNotes": "Əlavə qeydləriniz varmı?"
+    },
+    "placeholders": {
+      "languages": "Məsələn: Azərbaycan dili — C2, İngilis dili — B2, Rus dili — B1",
+      "computerSkills": "İstifadə etdiyiniz proqramları və səviyyənizi qeyd edin.",
+      "interestOther": "Maraqlı olduğunuz digər sahəni qeyd edin",
+      "experience": "İştirak etdiyiniz kurslar, təlimlər və layihələri qeyd edin. Təcrübəniz yoxdursa, bunu da yaza bilərsiniz.",
+      "expectations": "Gözləntilərinizi bizimlə bölüşün.",
+      "instagram": "Instagram profil linki",
+      "facebook": "Facebook profil linki",
+      "linkedin": "LinkedIn profil linki",
+      "extraNotes": "Əlavə etmək istədiyiniz məlumatları qeyd edin."
+    },
+    "options": {
+      "canvaNo": "Xeyr",
+      "canvaMedium": "Orta səviyyə",
+      "canvaHigh": "Yüksək səviyyə",
+      "projectManagement": "Layihələrin idarəolunması",
+      "contentCreation": "Məzmunların yazılması, hazırlanması",
+      "videoAppearance": "Videolarda çıxış etmək",
+      "other": "Digər"
+    },
+    "hints": {
+      "social": "Facebook, Instagram və ya LinkedIn hesablarınızdan ən azı birinin linkini daxil edin. Açıq profillərin olması arzuolunandır."
+    }
+  },
+
+  "volunteersPage": {
+    "eyebrow": "KÖNÜLLÜ QEYDİYYATI",
+    "title": "Komandamıza qoşul",
+    "description": "Qeydiyyat formasını iki addımda tamamlayaraq EcoHub könüllüsü olmaq üçün müraciət et.",
+    "back": "Geri",
+    "next": "Növbəti addım",
+    "submitting": "Göndərilir...",
+    "submit": "Müraciəti göndər"
+  },
+
+  "volunteerValidation": {
+    "required": "Bu xana mütləq doldurulmalıdır.",
+    "gmail": "Yalnız Gmail ünvanı qəbul olunur.",
+    "citizenship": "Vətəndaşlığınızı qeyd edin.",
+    "education": "Təhsil səviyyənizi qeyd edin.",
+    "interest": "Ən azı bir sahə seçin və ya Digər bölməsini doldurun.",
+    "socialRequired": "Ən azı bir sosial media linki daxil edin.",
+    "socialInvalid": "Sosial media linklərini düzgün daxil edin (https:// ilə).",
+    "submitError": "Müraciət göndərilərkən xəta baş verdi. Yenidən cəhd edin."
+  },
+
+  "volunteerProgress": {
+    "personalInfo": "Şəxsi məlumatlar",
+    "skillsInterests": "Bacarıqlar və maraqlar"
+  },
+
+  "volunteerSuccess": {
+    "title": "Müraciətiniz uğurla göndərildi!",
+    "description": "Könüllü qeydiyyat məlumatlarınız qeydə alındı. Komandamız müraciətinizi nəzərdən keçirəcək.",
+    "button": "Yeni qeydiyyat"
+  }
+
+}

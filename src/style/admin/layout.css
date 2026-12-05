@@ -28,3 +28,43 @@
   color: var(--admin-muted);
   font-size: 14px;
 }
+
+
+.admin-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border, #D5E2D9);
+  border-radius: 10px;
+  background: #fff;
+  color: #52705D;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.admin-logout-btn:hover {
+  background: #fff1f0;
+  border-color: #e5b5b1;
+  color: #c0392b;
+}
+
+.admin-header-title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #02602D;
+}
+
+@media (max-width: 600px) {
+  .admin-logout-btn {
+    padding: 9px;
+  }
+
+  .admin-logout-btn span {
+    display: none;
+  }
+}

@@ -1,5 +1,5 @@
-
 import React from "react";
+import { useLanguage } from "../../hooks/useLanguage";
 import "../../style/components/home-partners.css";
 
 const partners = [
@@ -14,19 +14,18 @@ const partners = [
 ];
 
 function HomePartners() {
+  const { t } = useLanguage();
+
   return (
     <section className="home-partners">
-      
       <div className="home-partners-heading">
         <h2>
-          Tərəfdaşlarımız<span>.</span>
+          {t("homePartners.title")}<span>.</span>
         </h2>
-        
       </div>
 
       <div className="home-partners-marquee">
         <div className="home-partners-track">
-
           {[0, 1].map((group) => (
             <div
               className="home-partners-group"
@@ -43,10 +42,8 @@ function HomePartners() {
               ))}
             </div>
           ))}
-
         </div>
       </div>
-
     </section>
   );
 }

@@ -1,24 +1,28 @@
 
 import { useState } from "react";
-import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa";
+
 import {
   MapPin,
   Phone,
   Mail,
-  ArrowUpRight,
 } from "lucide-react";
 
+import { useLanguage } from "../hooks/useLanguage";
 import "../style/page/contact.css";
 
 function Contact() {
+  const { t } = useLanguage();
   const [formMessage, setFormMessage] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    setFormMessage(
-      "Formanız hazırdır. Mesajların göndərilməsi üçün e-poçt və ya backend inteqrasiyası lazımdır."
-    );
+    setFormMessage(t("contact.formMessage"));
   };
 
   return (
@@ -27,12 +31,9 @@ function Contact() {
       {/* HERO */}
       <section className="contact-hero">
         <div className="contact-hero-content" data-aos="fade-right">
-          <h1>Bizimlə əlaqə</h1>
+          <h1>{t("contact.heroTitle")}</h1>
 
-          <p>
-            Suallarınız, təklifləriniz və əməkdaşlıq müraciətləriniz üçün
-            bizimlə əlaqə saxlayın. Daha yaşıl gələcəyi birlikdə quraq.
-          </p>
+          <p>{t("contact.heroDescription")}</p>
         </div>
       </section>
 
@@ -41,18 +42,17 @@ function Contact() {
         <div className="contact-container">
 
           <div className="contact-heading" data-aos="fade-up">
-            <h2>Sizi dinləməyə hazırıq</h2>
+            <h2>{t("contact.sectionTitle")}</h2>
           </div>
 
           <div className="contact-layout">
 
             {/* CONTACT INFORMATION */}
             <div className="contact-info" data-aos="fade-right">
-              <h3>Əlaqə məlumatları</h3>
+              <h3>{t("contact.infoTitle")}</h3>
 
               <p className="contact-info-description">
-                Fikirləriniz və təklifləriniz bizim üçün dəyərlidir.
-                Bizimlə əlaqə saxlayın.
+                {t("contact.infoDescription")}
               </p>
 
               <div className="contact-info-item">
@@ -61,8 +61,8 @@ function Contact() {
                 </div>
 
                 <div>
-                  <h4>Ünvan</h4>
-                  <p>Zaur Nudirəliyev küçəsi, 79, Bakı, Azərbaycan</p>
+                  <h4>{t("contact.addressTitle")}</h4>
+                  <p>{t("contact.address")}</p>
                 </div>
               </div>
 
@@ -72,7 +72,7 @@ function Contact() {
                 </div>
 
                 <div>
-                  <h4>Telefon</h4>
+                  <h4>{t("contact.phoneTitle")}</h4>
                   <a href="tel:+994559944555">
                     055 994 45 55
                   </a>
@@ -85,7 +85,7 @@ function Contact() {
                 </div>
 
                 <div>
-                  <h4>E-poçt</h4>
+                  <h4>{t("contact.emailTitle")}</h4>
                   <a href="mailto:info@ecohub.az">
                     info@ecohub.az
                   </a>
@@ -94,10 +94,9 @@ function Contact() {
 
               {/* SOCIAL MEDIA */}
               <div className="contact-social">
-                <h4>Bizi sosial şəbəkələrdə izləyin</h4>
+                <h4>{t("contact.socialTitle")}</h4>
 
                 <div className="contact-social-links">
-
                   <a
                     href="https://www.instagram.com/ecohub.az/"
                     target="_blank"
@@ -133,18 +132,15 @@ function Contact() {
                   >
                     <FaYoutube />
                   </a>
-
                 </div>
               </div>
             </div>
 
             {/* CONTACT FORM */}
             <div className="contact-form-wrapper" data-aos="fade-left">
-              <h3>Bizə mesaj göndərin</h3>
+              <h3>{t("contact.formTitle")}</h3>
 
-              <p>
-                Formu doldurun, sizinlə əlaqə saxlayaq.
-              </p>
+              <p>{t("contact.formDescription")}</p>
 
               <form className="contact-form" onSubmit={handleSubmit}>
 
@@ -152,21 +148,21 @@ function Contact() {
 
                   <div className="contact-input-group">
                     <label htmlFor="contact-name">
-                      Ad və soyad
+                      {t("contact.nameLabel")}
                     </label>
 
                     <input
                       id="contact-name"
                       name="name"
                       type="text"
-                      placeholder="Adınızı daxil edin"
+                      placeholder={t("contact.namePlaceholder")}
                       required
                     />
                   </div>
 
                   <div className="contact-input-group">
                     <label htmlFor="contact-email">
-                      E-poçt
+                      {t("contact.emailLabel")}
                     </label>
 
                     <input
@@ -182,34 +178,34 @@ function Contact() {
 
                 <div className="contact-input-group">
                   <label htmlFor="contact-subject">
-                    Mövzu
+                    {t("contact.subjectLabel")}
                   </label>
 
                   <input
                     id="contact-subject"
                     name="subject"
                     type="text"
-                    placeholder="Mesajınızın mövzusu"
+                    placeholder={t("contact.subjectPlaceholder")}
                     required
                   />
                 </div>
 
                 <div className="contact-input-group">
                   <label htmlFor="contact-message">
-                    Mesajınız
+                    {t("contact.messageLabel")}
                   </label>
 
                   <textarea
                     id="contact-message"
                     name="message"
                     rows="6"
-                    placeholder="Mesajınızı buraya yazın..."
+                    placeholder={t("contact.messagePlaceholder")}
                     required
                   ></textarea>
                 </div>
 
                 <button type="submit" className="contact-submit">
-                  Mesaj göndər
+                  {t("contact.submitButton")}
                 </button>
 
                 {formMessage && (
@@ -230,12 +226,12 @@ function Contact() {
         <div className="contact-container">
 
           <div className="contact-heading" data-aos="fade-up">
-            <h2>Harada yerləşirik?</h2>
+            <h2>{t("contact.mapTitle")}</h2>
           </div>
 
           <div className="contact-map" data-aos="fade-up">
             <iframe
-              title="EcoHub ofisinin yerləşdiyi ünvan"
+              title={t("contact.mapAlt")}
               src="https://maps.google.com/maps?q=40.4128165,49.8559525&z=17&output=embed"
               width="100%"
               height="400"
