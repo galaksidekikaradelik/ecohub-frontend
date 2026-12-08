@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "../style/page/project-detail.css";
 import { getProjectById } from "../services/projectService";
@@ -134,9 +133,7 @@ function ProjectDetail() {
         }}
       >
         <div className="project-detail-hero-content">
-          <Link to="/projects" className="project-back-link">
-            ← {t("projectDetail.back")}
-          </Link>
+          
 
           <span className="project-detail-category">
             {category}
@@ -195,15 +192,7 @@ function ProjectDetail() {
         </section>
       )}
 
-      <section className="project-detail-bottom" data-aos="fade-up">
-        <h2>{t("projectDetail.bottomTitle")}</h2>
-
-        <p>{t("projectDetail.bottomDescription")}</p>
-
-        <Link to="/contact">
-          {t("projectDetail.bottomButton")} <span>↗</span>
-        </Link>
-      </section>
+      
     </main>
   );
 }

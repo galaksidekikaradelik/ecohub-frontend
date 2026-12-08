@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getProjects } from "../../services/projectService";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -127,7 +127,6 @@ const Projects = () => {
                       <div className="project-info">
                         <h3>{title}</h3>
 
-                        <p>{description}</p>
 
                         <Link
                           to={`/projects/${project.id}`}

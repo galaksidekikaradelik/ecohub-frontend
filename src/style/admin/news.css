@@ -73,6 +73,13 @@
   font-size: 11px;
 }
 
+.admin-category-item{
+  display: flex;
+  justify-content: space-between;
+  border-bottom: solid 1px var(--color-primary);
+  margin: 4px;
+}
+
 
 /* Ətraflı xəbər məzmunu */
 

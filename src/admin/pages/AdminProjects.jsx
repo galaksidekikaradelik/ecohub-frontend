@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import {
   Plus,
@@ -20,7 +21,6 @@ import {
   deleteProject as removeProject,
 } from "../../services/projectService";
 
-// Boş layihə formu
 const emptyForm = {
   title: "",
   titleEn: "",
@@ -36,7 +36,6 @@ const emptyForm = {
   images: [],
 };
 
-// Siyahıları normallaşdır
 const normalizeList = (data) => {
   if (Array.isArray(data)) return data;
   return data?.content || data?.data || data?.projects || [];
@@ -62,7 +61,6 @@ function AdminProjects() {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
 
-  // Kateqoriya formu
   const [categoryName, setCategoryName] = useState("");
   const [categoryNameEn, setCategoryNameEn] = useState("");
 
@@ -73,7 +71,6 @@ function AdminProjects() {
   const [error, setError] = useState("");
   const [categoryError, setCategoryError] = useState("");
 
-  // Məlumatları yüklə
   const loadData = async () => {
     setLoading(true);
     setError("");
@@ -98,19 +95,25 @@ function AdminProjects() {
     loadData();
   }, []);
 
-  // Layihə axtarışı
+  // Admin panelində də ən son əlavə olunan layihə yuxarıda olsun
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
-      const title = project.titleAz || project.title || "";
-      const titleEn = project.titleEn || "";
+    return [...projects]
+      .sort((a, b) => {
+        const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
 
-      return `${title} ${titleEn}`
-        .toLowerCase()
-        .includes(search.toLowerCase());
-    });
+        return dateB - dateA;
+      })
+      .filter((project) => {
+        const title = project.titleAz || project.title || "";
+        const titleEn = project.titleEn || "";
+
+        return `${title} ${titleEn}`
+          .toLowerCase()
+          .includes(search.toLowerCase());
+      });
   }, [projects, search]);
 
-  // Form sahələrini yenilə
   const updateField = (field, value) => {
     setForm((prev) => ({
       ...prev,
@@ -118,14 +121,12 @@ function AdminProjects() {
     }));
   };
 
-  // Layihə modalını bağla
   const closeModal = () => {
     setModalOpen(false);
     setEditingId(null);
     setForm({ ...emptyForm });
   };
 
-  // Kateqoriya modalını bağla
   const closeCategoryModal = () => {
     if (categorySaving) return;
 
@@ -135,7 +136,6 @@ function AdminProjects() {
     setCategoryError("");
   };
 
-  // Yeni layihə modalı
   const openCreate = () => {
     setEditingId(null);
     setForm({ ...emptyForm });
@@ -143,7 +143,6 @@ function AdminProjects() {
     setModalOpen(true);
   };
 
-  // Layihəni redaktə et
   const openEdit = async (project) => {
     const id = getProjectId(project);
 
@@ -208,7 +207,6 @@ function AdminProjects() {
     }
   };
 
-  // Yeni kateqoriya yarat
   const saveCategory = async (event) => {
     event.preventDefault();
 
@@ -221,7 +219,6 @@ function AdminProjects() {
       return;
     }
 
-    // Təkrar kateqoriya yoxlaması
     const alreadyExists = categories.some(
       (category) =>
         category.name?.trim().toLowerCase() ===
@@ -238,19 +235,16 @@ function AdminProjects() {
     setCategorySaving(true);
 
     try {
-      // ID göndərilmir, ID-ni database özü yaradır
       const newCategory = await createProjectCategory({
         name: categoryName.trim(),
         nameEn: categoryNameEn.trim(),
       });
 
-      // Backend-dən kateqoriyaları yenidən götür
       const categoryData = await getProjectCategories();
       const updatedCategories = normalizeList(categoryData);
 
       setCategories(updatedCategories);
 
-      // Yeni yaradılan kateqoriyanı tap
       const createdCategory = updatedCategories.find(
         (item) =>
           String(item.id) === String(newCategory?.id) ||
@@ -274,7 +268,6 @@ function AdminProjects() {
     }
   };
 
-  // Layihəni yadda saxla
   const saveProject = async (event) => {
     event.preventDefault();
     setError("");
@@ -352,7 +345,6 @@ function AdminProjects() {
     }
   };
 
-  // Layihəni sil
   const handleDelete = async (project) => {
     const id = getProjectId(project);
 
@@ -373,7 +365,6 @@ function AdminProjects() {
 
   return (
     <section>
-      {/* SƏHİFƏ BAŞLIĞI */}
       <div className="admin-page-heading">
         <div>
           <h1>Layihələr</h1>
@@ -410,7 +401,6 @@ function AdminProjects() {
         </div>
       )}
 
-      {/* LAYİHƏLƏR */}
       <div className="admin-card">
         <div className="admin-toolbar">
           <div className="admin-search">
@@ -509,7 +499,6 @@ function AdminProjects() {
         )}
       </div>
 
-      {/* LAYİHƏ YARAT / REDAKTƏ MODALI */}
       {modalOpen && (
         <div className="admin-modal-backdrop">
           <form
@@ -598,7 +587,6 @@ function AdminProjects() {
                 />
               </div>
 
-              {/* KATEQORİYA SEÇİMİ */}
               <div className="admin-form-group admin-form-full">
                 <div
                   style={{
@@ -768,7 +756,6 @@ function AdminProjects() {
         </div>
       )}
 
-      {/* AYRICA KATEQORİYA MODALI */}
       {categoryModalOpen && (
         <div
           className="admin-modal-backdrop"

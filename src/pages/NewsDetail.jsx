@@ -89,9 +89,7 @@ function NewsDetail() {
         }}
       >
         <div className="news-detail-hero-content">
-          <Link to="/news" className="news-detail-back">
-            ← {t("newsDetail.back")}
-          </Link>
+          
 
           <span className="news-detail-category">
             {news.category}
@@ -106,15 +104,10 @@ function NewsDetail() {
       </section>
 
       <section className="news-detail-content">
+        <Link to="/news" className="news-detail-all">
+            <span>←</span> {t("newsDetail.back")}
+          </Link>
         <div className="news-detail-container">
-          {news.image && (
-            <img
-              className="news-detail-image"
-              src={news.image}
-              alt={title || t("newsDetail.imageAlt")}
-            />
-          )}
-
           <div className="news-detail-text">
             <span className="news-detail-label">
               {t("newsDetail.aboutLabel")}
@@ -133,9 +126,15 @@ function NewsDetail() {
             ))}
           </div>
 
-          <Link to="/news" className="news-detail-all">
-            <span>←</span> {t("newsDetail.back")}
-          </Link>
+          {news.image && (
+            <img
+              className="news-detail-image"
+              src={news.image}
+              alt={title || t("newsDetail.imageAlt")}
+            />
+          )}
+
+          
         </div>
       </section>
     </main>

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../style/page/projects.css";
 import { getProjects } from "../services/projectService";
@@ -87,10 +87,18 @@ function Projects() {
     return category;
   };
 
+  // Yeni əlavə olunan layihələr birinci görünsün
+  const sortedProjects = [...projects].sort((a, b) => {
+    const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+
+    return dateB - dateA;
+  });
+
   const filteredProjects =
     activeCategory === "all"
-      ? projects
-      : projects.filter(
+      ? sortedProjects
+      : sortedProjects.filter(
           (project) => getProjectCategory(project) === activeCategory
         );
 
@@ -106,9 +114,7 @@ function Projects() {
             <span>{t("projectsPage.heroTitle2")}</span>
           </h1>
 
-          <p>
-            {t("projectsPage.heroDescription")}
-          </p>
+          <p>{t("projectsPage.heroDescription")}</p>
 
           <a href="#all-projects" className="projects-hero-button">
             {t("projectsPage.heroButton")}
@@ -177,7 +183,7 @@ function Projects() {
                 >
                   <div className="project-image">
                     <img
-                      src={project.image}
+                      src={project.imageUrl || project.image}
                       alt={title || t("projectsPage.imageAlt")}
                       loading="lazy"
                     />
