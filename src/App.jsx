@@ -63,7 +63,7 @@ function SiteLayout() {
         <Route path="/news/:id" element={<NewsDetail />} />
         <Route path="/partners" element={<Partners />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/volunteers" element={<Volunteers />} />
+        {/* <Route path="/volunteers" element={<Volunteers />} /> */}
         <Route path="/qr-attendance" element={<QrAttendance />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

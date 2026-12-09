@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useLanguage } from "../hooks/useLanguage";
 import "../style/components/navbar.css";
@@ -15,7 +15,7 @@ const Navbar = () => {
     { title: t("navbar.projects"), href: "/projects" },
     { title: t("navbar.news"), href: "/news" },
     { title: t("navbar.partners"), href: "/partners" },
-    { title: t("navbar.volunteers"), href: "/volunteers" },
+    // { title: t("navbar.volunteers"), href: "/volunteers" },
     { title: t("navbar.about"), href: "/about" },
     { title: t("navbar.contact"), href: "/contact" },
   ];
