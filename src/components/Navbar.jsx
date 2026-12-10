@@ -45,7 +45,7 @@ const Navbar = () => {
         {/* Logo */}
         <NavLink to="/" className="navbar-logo">
           <img
-            src="/images/ecohub-logo-white.webp"
+            src="/images/ecohub-ag-logo.png"
             alt="EcoHub"
           />
         </NavLink>

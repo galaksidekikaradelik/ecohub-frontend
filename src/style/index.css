@@ -10,10 +10,7 @@ body {
   color: var(--color-text);
 }
 
-button,
-a {
-  font-family: inherit;
-}
+
 
 ::selection {
   background: var(--color-accent);

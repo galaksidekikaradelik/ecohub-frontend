@@ -6,7 +6,6 @@
   width: 100%;
   z-index: 1000;
   padding: 28px 5.5%;
-
   background: transparent;
   transition: padding 0.35s ease;
 }
