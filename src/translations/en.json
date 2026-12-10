@@ -44,27 +44,27 @@
     "teamTitle": "Our Team",
     "team": [
       {
-        "name": "Tükəzban Hüseynova",
+        "name": "Tukezban Huseynova",
         "position": "Chairperson"
       },
       {
-        "name": "Əlirza Əliyev",
+        "name": "Alirza Aliyev",
         "position": "Finance and Strategic Planning Manager"
       },
       {
-        "name": "Türkan Şahvələdli",
+        "name": "Turkan Shahvaladli",
         "position": "Awareness and Communications Manager"
       },
       {
-        "name": "Raul İsrafilov",
+        "name": "Raul Israfilov",
         "position": "Project Management Specialist"
       },
       {
-        "name": "Murad Şükürlü",
+        "name": "Murad Shukurlu",
         "position": "Communications Specialist"
       },
       {
-        "name": "Zaur Məmmədov",
+        "name": "Zaur Mammadov",
         "position": "Procurement and Supply Specialist"
       },
 
@@ -74,8 +74,16 @@
       },
 
       {
-        "name": "Məhəmmədəli Kazımov",
+        "name": "Mahammadali Kazimov",
         "position": "IT Specialist"
+      },
+      {
+        "name": "Gumush Huseynova",
+        "position": "Full-Stack Developer"
+      },
+      {
+        "name": "Shabnam Osmanova",
+        "position": "Front-End and UI Developer"
       }
     ]
   },

@@ -33,6 +33,8 @@ const teamImages = [
   "/images/team-6.png",
   "/images/team-7.png",
   "/images/team-8.png",
+  "/images/team-9.png",
+  "/images/team-10.png"
 ];
 
 const activitySizes = [
@@ -216,10 +218,6 @@ function About() {
                     src={teamImages[index]}
                     alt={member.name}
                   />
-
-                  <span className="person-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
                 <div className="person-info">

@@ -37,7 +37,7 @@ function Footer() {
 
         <div className="footer-logo">
           <a href="/">
-            <img src="/images/ecohub-logo-white.webp" alt="EcoHub" />
+            <img src="/images/ecohub-ag-logo.png" alt="EcoHub" />
           </a>
         </div>
 
