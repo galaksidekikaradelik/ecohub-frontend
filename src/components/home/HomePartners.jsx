@@ -1,16 +1,20 @@
-import React from "react";
 import { useLanguage } from "../../hooks/useLanguage";
 import "../../style/components/home-partners.css";
 
 const partners = [
-  { name: "PAŞA Bank", logo: "/partners/pasha-bank.webp" },
-  { name: "JTI", logo: "/partners/jti.webp" },
+  { name: "Azərbaycan Respublikası Ekologiya və Təbii Sərvətlər Nazirliyi", logo: "/partners/ekologiya.webp" },
+  { name: "Coca Cola", logo: "/partners/cola.webp" },
+  { name: "Unep", logo: "/partners/unep.webp" },
+  { name: "Carlsberg", logo: "/partners/carlsberg.webp" },
   { name: "P&G", logo: "/partners/pg.webp" },
-  { name: "SOCAR", logo: "/partners/socar.webp" },
-  { name: "PAŞA Holding", logo: "/partners/pasha-holding.webp" },
-  { name: "McDonald's", logo: "/partners/mcdonalds.webp" },
-  { name: "PwC", logo: "/partners/pwc.webp" },
-  { name: "TotalEnergies", logo: "/partners/totalenergies.webp" },
+  { name: "Socar", logo: "/partners/socar.webp" },
+  { name: "Pasha Holding", logo: "/partners/pasah.webp" },
+  { name: "Pasha Bank", logo: "/partners/pasab.webp" },
+  { name: "Bakcell", logo: "/partners/bakcell.webp" },
+  { name: "Mc Donalds", logo: "/partners/mc.webp" },
+  { name: "JTI", logo: "/partners/jti.webp" },
+  { name: "Trendyol", logo: "/partners/trendyol.webp" },
+
 ];
 
 function HomePartners() {

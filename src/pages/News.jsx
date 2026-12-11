@@ -48,10 +48,31 @@ function News() {
     loadNews();
   }, []);
 
+    const sortedNews = [...newsData].sort((a, b) => {
+    const parseDate = (date) => {
+      if (!date) return 0;
+
+      // dd.MM.yyyy formatını dəstəkləyir
+      const parts = date.split(".");
+
+      if (parts.length === 3) {
+        return new Date(
+          `${parts[2]}-${parts[1]}-${parts[0]}`
+        ).getTime();
+      }
+
+      return new Date(date).getTime();
+    };
+
+    return parseDate(b.date) - parseDate(a.date);
+  });
+
   const filteredNews =
     activeCategory === "all"
-      ? newsData
-      : newsData.filter((news) => news.category === activeCategory);
+      ? sortedNews
+      : sortedNews.filter(
+          (news) => news.category === activeCategory
+        );
 
   const getNewsTitle = (news) => {
     if (language === "en") {
