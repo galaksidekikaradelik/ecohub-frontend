@@ -7,47 +7,71 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 
-import {
-  MapPin,
-  Phone,
-  Mail,
-} from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 
 import { useLanguage } from "../hooks/useLanguage";
+import { sendContactMessage } from "../services/contactService";
 import "../style/page/contact.css";
 
 function Contact() {
   const { t } = useLanguage();
-  const [formMessage, setFormMessage] = useState("");
 
-  const handleSubmit = (e) => {
+  const [formMessage, setFormMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormMessage(t("contact.formMessage"));
+
+    setFormMessage("");
+    setIsSuccess(false);
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const messageData = {
+      fullName: formData.get("name")?.trim(),
+      email: formData.get("email")?.trim(),
+      subject: formData.get("subject")?.trim(),
+      message: formData.get("message")?.trim(),
+    };
+
+    try {
+      await sendContactMessage(messageData);
+
+      setIsSuccess(true);
+      setFormMessage("Mesajınız uğurla göndərildi.");
+      form.reset();
+    } catch (error) {
+      console.error("Contact form error:", error.response?.data || error);
+
+      setIsSuccess(false);
+      setFormMessage(
+        error.response?.data?.message ||
+          "Mesaj göndərilmədi. Zəhmət olmasa bir daha cəhd edin."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <main className="contact-page">
-
-      {/* HERO */}
       <section className="contact-hero">
         <div className="contact-hero-content" data-aos="fade-right">
           <h1>{t("contact.heroTitle")}</h1>
-
           <p>{t("contact.heroDescription")}</p>
         </div>
       </section>
 
-      {/* CONTACT SECTION */}
       <section className="contact-section">
         <div className="contact-container">
-
           <div className="contact-heading" data-aos="fade-up">
             <h2>{t("contact.sectionTitle")}</h2>
           </div>
 
           <div className="contact-layout">
-
-            {/* CONTACT INFORMATION */}
             <div className="contact-info" data-aos="fade-right">
               <h3>{t("contact.infoTitle")}</h3>
 
@@ -59,7 +83,6 @@ function Contact() {
                 <div className="contact-icon">
                   <MapPin size={22} strokeWidth={1.8} />
                 </div>
-
                 <div>
                   <h4>{t("contact.addressTitle")}</h4>
                   <p>{t("contact.address")}</p>
@@ -70,12 +93,9 @@ function Contact() {
                 <div className="contact-icon">
                   <Phone size={22} strokeWidth={1.8} />
                 </div>
-
                 <div>
                   <h4>{t("contact.phoneTitle")}</h4>
-                  <a href="tel:+994559944555">
-                    055 994 45 55
-                  </a>
+                  <a href="tel:+994559944555">055 994 45 55</a>
                 </div>
               </div>
 
@@ -83,74 +103,42 @@ function Contact() {
                 <div className="contact-icon">
                   <Mail size={22} strokeWidth={1.8} />
                 </div>
-
                 <div>
                   <h4>{t("contact.emailTitle")}</h4>
-                  <a href="mailto:info@ecohub.az">
-                    info@ecohub.az
-                  </a>
+                  <a href="mailto:info@ecohub.az">info@ecohub.az</a>
                 </div>
               </div>
 
-              {/* SOCIAL MEDIA */}
               <div className="contact-social">
                 <h4>{t("contact.socialTitle")}</h4>
 
                 <div className="contact-social-links">
-                  <a
-                    href="https://www.instagram.com/ecohub.az/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                  >
+                  <a href="https://www.instagram.com/ecohub.az/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                     <FaInstagram />
                   </a>
-
-                  <a
-                    href="https://www.facebook.com/EcoHub.az/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                  >
+                  <a href="https://www.facebook.com/EcoHub.az/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                     <FaFacebookF />
                   </a>
-
-                  <a
-                    href="https://www.linkedin.com/company/ecohub-azerbaijan/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                  >
+                  <a href="https://www.linkedin.com/company/ecohub-azerbaijan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <FaLinkedinIn />
                   </a>
-
-                  <a
-                    href="https://www.youtube.com/channel/UCdKlBkodWtXjjmZCzpwDCIw"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="YouTube"
-                  >
+                  <a href="https://www.youtube.com/channel/UCdKlBkodWtXjjmZCzpwDCIw" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                     <FaYoutube />
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* CONTACT FORM */}
             <div className="contact-form-wrapper" data-aos="fade-left">
               <h3>{t("contact.formTitle")}</h3>
-
               <p>{t("contact.formDescription")}</p>
 
               <form className="contact-form" onSubmit={handleSubmit}>
-
                 <div className="contact-form-row">
-
                   <div className="contact-input-group">
                     <label htmlFor="contact-name">
                       {t("contact.nameLabel")}
                     </label>
-
                     <input
                       id="contact-name"
                       name="name"
@@ -164,7 +152,6 @@ function Contact() {
                     <label htmlFor="contact-email">
                       {t("contact.emailLabel")}
                     </label>
-
                     <input
                       id="contact-email"
                       name="email"
@@ -173,14 +160,12 @@ function Contact() {
                       required
                     />
                   </div>
-
                 </div>
 
                 <div className="contact-input-group">
                   <label htmlFor="contact-subject">
                     {t("contact.subjectLabel")}
                   </label>
-
                   <input
                     id="contact-subject"
                     name="subject"
@@ -194,37 +179,44 @@ function Contact() {
                   <label htmlFor="contact-message">
                     {t("contact.messageLabel")}
                   </label>
-
                   <textarea
                     id="contact-message"
                     name="message"
                     rows="6"
                     placeholder={t("contact.messagePlaceholder")}
                     required
-                  ></textarea>
+                  />
                 </div>
 
-                <button type="submit" className="contact-submit">
-                  {t("contact.submitButton")}
+                <button
+                  type="submit"
+                  className="contact-submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting
+                    ? "Göndərilir..."
+                    : t("contact.submitButton")}
                 </button>
 
                 {formMessage && (
-                  <p className="contact-form-message" role="status">
+                  <p
+                    className="contact-form-message"
+                    role="status"
+                    style={{
+                      color: isSuccess ? "#087b38" : "#c62828",
+                    }}
+                  >
                     {formMessage}
                   </p>
                 )}
-
               </form>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* MAP */}
       <section className="contact-map-section">
         <div className="contact-container">
-
           <div className="contact-heading" data-aos="fade-up">
             <h2>{t("contact.mapTitle")}</h2>
           </div>
@@ -239,12 +231,10 @@ function Contact() {
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            />
           </div>
-
         </div>
       </section>
-
     </main>
   );
 }

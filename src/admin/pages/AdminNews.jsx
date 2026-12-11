@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Search, Pencil, Trash2, X, FolderPlus } from "lucide-react";
 import ImageUploader from "../components/ImageUploader";
 

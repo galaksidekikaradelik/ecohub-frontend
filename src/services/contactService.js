@@ -2,48 +2,48 @@
 import api from "../api/axiosInstance";
 import endpoints from "../api/endpoints";
 
-// Public əlaqə forması
+// Public contact form
 export const sendContactMessage = async (messageData) => {
-  const response = await api.post(
+  const { data } = await api.post(
     endpoints.contact.public,
     messageData
   );
 
-  return response.data;
+  return data;
 };
 
-// Admin bütün mesajlar
+// Admin - all messages
 export const getContactMessages = async () => {
-  const response = await api.get(endpoints.contact.admin);
-  return response.data;
+  const { data } = await api.get(endpoints.contact.admin);
+  return data;
 };
 
-// Admin mesaj detalı
+// Admin - message details
 export const getContactMessageById = async (id) => {
-  const response = await api.get(
-    endpoints.contact.adminDetail(encodeURIComponent(id))
+  const { data } = await api.get(
+    endpoints.contact.adminDetail(id)
   );
 
-  return response.data;
+  return data;
 };
 
-// Admin mesaj göndərmək
+// Admin - create message
 export const createAdminContactMessage = async (messageData) => {
-  const response = await api.post(
+  const { data } = await api.post(
     endpoints.contact.admin,
     messageData
   );
 
-  return response.data;
+  return data;
 };
 
-// Mesaj silmək
+// Admin - delete message
 export const deleteContactMessage = async (id) => {
-  const response = await api.delete(
-    endpoints.contact.adminDetail(encodeURIComponent(id))
+  const { data } = await api.delete(
+    endpoints.contact.adminDetail(id)
   );
 
-  return response.data;
+  return data;
 };
 
 export default {

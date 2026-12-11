@@ -15,7 +15,7 @@ import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
 import Partners from "./pages/Partners";
 import Contact from "./pages/Contact";
-import Volunteers from "./pages/Volunteers";
+// import Volunteers from "./pages/Volunteers";
 import NotFound from "./pages/NotFound";
 import QrAttendance from "./pages/QrAttendance";
 
@@ -30,6 +30,7 @@ import AdminCertificates from "./admin/pages/AdminCertificates";
 import AdminProjects from "./admin/pages/AdminProjects";
 import AdminNews from "./admin/pages/AdminNews";
 import AdminPartners from "./admin/pages/AdminPartners";
+import AdminContacts from "./admin/pages/AdminContacts";
 
 import { isAdminAuthenticated } from "./services/authService";
 
@@ -105,6 +106,7 @@ function App() {
             <Route path="projects" element={<AdminProjects />} />
             <Route path="news" element={<AdminNews />} />
             <Route path="partners" element={<AdminPartners />} />
+            <Route path="contacts" element={<AdminContacts />} />
           </Route>
         </Routes>
       </BrowserRouter>

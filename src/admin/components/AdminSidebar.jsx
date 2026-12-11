@@ -1,5 +1,3 @@
-
-import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -13,6 +11,7 @@ import {
   LogOut,
   Settings,
   X,
+  Mail,
 } from "lucide-react";
 
 const menuItems = [
@@ -57,6 +56,11 @@ const menuItems = [
     path: "/admin/partners",
     icon: Handshake,
   },
+  {
+    title: "Əlaqə mesajları",
+    path: "/admin/contacts",
+    icon: Mail,
+},
 ];
 
 function AdminSidebar({ isOpen, onClose }) {
