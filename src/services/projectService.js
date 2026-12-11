@@ -27,9 +27,16 @@ export const getAdminProjectById = async (id) => {
   return getData(response);
 };
 
-// Kateqoriyaları gətir
+// Admin kateqoriyalar
 export const getProjectCategories = async () => {
   const response = await api.get("/admin/categories");
+  return getData(response);
+};
+
+// Public kateqoriyalar
+// Backend-də GET /api/categories endpoint-i olmalıdır.
+export const getPublicProjectCategories = async () => {
+  const response = await api.get("/categories");
   return getData(response);
 };
 
@@ -90,6 +97,7 @@ export default {
   getAdminProjects,
   getAdminProjectById,
   getProjectCategories,
+  getPublicProjectCategories,
   createProjectCategory,
   createProject,
   updateProject,

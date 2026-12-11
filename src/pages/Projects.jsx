@@ -1,17 +1,9 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../style/page/projects.css";
 import { getProjects } from "../services/projectService";
 import { useLanguage } from "../hooks/useLanguage";
-
-const categoryOptions = [
-  { value: "all", key: "all" },
-  { value: "Ağacəkmə", key: "treePlanting" },
-  { value: "Təkrar emal", key: "recycling" },
-  { value: "Su resursları", key: "water" },
-  { value: "Ekoloji aksiyalar", key: "environmental" },
-];
 
 function Projects() {
   const { language, t } = useLanguage();
@@ -41,24 +33,42 @@ function Projects() {
   }, []);
 
   const getLocalizedValue = (azValue, enValue) => {
-    if (language === "en") {
-      return enValue || azValue || "";
-    }
-
-    return azValue || enValue || "";
+    return language === "en"
+      ? enValue || azValue || ""
+      : azValue || enValue || "";
   };
 
-  const getProjectCategory = (project) => {
-    if (typeof project.category === "object") {
-      return (
-        project.category?.nameAz ||
-        project.category?.name ||
-        project.category?.nameEn ||
-        ""
+  const getProjectCategoryObject = (project) => {
+    if (
+      project.category &&
+      typeof project.category === "object"
+    ) {
+      return project.category;
+    }
+
+    return null;
+  };
+
+  const getProjectCategoryId = (project) => {
+    const category = getProjectCategoryObject(project);
+
+    return category?.id ?? project.categoryId ?? null;
+  };
+
+  const getProjectCategoryName = (project) => {
+    const category = getProjectCategoryObject(project);
+
+    if (category) {
+      return getLocalizedValue(
+        category.nameAz || category.name,
+        category.nameEn
       );
     }
 
-    return project.categoryAz || project.category || project.categoryEn || "";
+    return getLocalizedValue(
+      project.categoryAz || project.category,
+      project.categoryEn
+    );
   };
 
   const getProjectTitle = (project) => {
@@ -75,19 +85,34 @@ function Projects() {
     );
   };
 
-  const getCategoryLabel = (category) => {
-    const option = categoryOptions.find(
-      (item) => item.value === category
-    );
+  // Kateqoriyalar project response-dan dinamik yaradılır
+  const categories = useMemo(() => {
+    const categoryMap = new Map();
 
-    if (option) {
-      return t(`projectsPage.categories.${option.key}`);
-    }
+    projects.forEach((project) => {
+      const categoryObject = getProjectCategoryObject(project);
+      const categoryId = getProjectCategoryId(project);
+      const categoryName = getProjectCategoryName(project);
 
-    return category;
-  };
+      if (!categoryName) return;
 
-  // Yeni əlavə olunan layihələr birinci görünsün
+      const key =
+        categoryId !== null && categoryId !== undefined
+          ? String(categoryId)
+          : categoryName.trim().toLowerCase();
+
+      if (!categoryMap.has(key)) {
+        categoryMap.set(key, {
+          id: key,
+          name: categoryName,
+        });
+      }
+    });
+
+    return Array.from(categoryMap.values());
+  }, [projects, language]);
+
+  // Yeni layihələr birinci görünsün
   const sortedProjects = [...projects].sort((a, b) => {
     const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
@@ -98,9 +123,18 @@ function Projects() {
   const filteredProjects =
     activeCategory === "all"
       ? sortedProjects
-      : sortedProjects.filter(
-          (project) => getProjectCategory(project) === activeCategory
-        );
+      : sortedProjects.filter((project) => {
+          const categoryId = getProjectCategoryId(project);
+
+          if (categoryId !== null && categoryId !== undefined) {
+            return String(categoryId) === String(activeCategory);
+          }
+
+          return (
+            getProjectCategoryName(project).trim().toLowerCase() ===
+            String(activeCategory).trim().toLowerCase()
+          );
+        });
 
   return (
     <main className="projects-page">
@@ -137,19 +171,34 @@ function Projects() {
           data-aos="fade-up"
           data-aos-delay="100"
         >
-          {categoryOptions.map((category) => (
+          <button
+            type="button"
+            className={
+              activeCategory === "all"
+                ? "project-filter active"
+                : "project-filter"
+            }
+            onClick={() => setActiveCategory("all")}
+            aria-pressed={activeCategory === "all"}
+          >
+            {t("projectsPage.categories.all")}
+          </button>
+
+          {categories.map((category) => (
             <button
-              key={category.value}
+              key={category.id}
               type="button"
               className={
-                activeCategory === category.value
+                String(activeCategory) === String(category.id)
                   ? "project-filter active"
                   : "project-filter"
               }
-              onClick={() => setActiveCategory(category.value)}
-              aria-pressed={activeCategory === category.value}
+              onClick={() => setActiveCategory(category.id)}
+              aria-pressed={
+                String(activeCategory) === String(category.id)
+              }
             >
-              {t(`projectsPage.categories.${category.key}`)}
+              {category.name}
             </button>
           ))}
         </div>
@@ -170,7 +219,7 @@ function Projects() {
           <div className="projects-grid">
             {filteredProjects.map((project, index) => {
               const projectId = project.id ?? project.number;
-              const category = getProjectCategory(project);
+              const category = getProjectCategoryName(project);
               const title = getProjectTitle(project);
               const description = getProjectDescription(project);
 
@@ -198,7 +247,7 @@ function Projects() {
                   <div className="project-info">
                     <span className="project-category">
                       <span className="category-dot"></span>
-                      {getCategoryLabel(category)}
+                      {category}
                     </span>
 
                     <h3>{title}</h3>
