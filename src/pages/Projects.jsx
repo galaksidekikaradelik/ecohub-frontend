@@ -1,15 +1,18 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import "../style/page/projects.css";
 import { getProjects } from "../services/projectService";
 import { useLanguage } from "../hooks/useLanguage";
 
 function Projects() {
   const { language, t } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [projects, setProjects] = useState([]);
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState(
+    searchParams.get("category") || "all"
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -90,7 +93,6 @@ function Projects() {
     const categoryMap = new Map();
 
     projects.forEach((project) => {
-      const categoryObject = getProjectCategoryObject(project);
       const categoryId = getProjectCategoryId(project);
       const categoryName = getProjectCategoryName(project);
 
@@ -111,6 +113,45 @@ function Projects() {
 
     return Array.from(categoryMap.values());
   }, [projects, language]);
+
+  // URL-dən gələn kateqoriyanı uyğunlaşdır
+  useEffect(() => {
+    const categoryParam = searchParams.get("category");
+
+    if (!categoryParam) {
+      setActiveCategory("all");
+      return;
+    }
+
+    const normalizedParam = categoryParam.trim().toLowerCase();
+
+    const matchedCategory = categories.find((category) => {
+      return (
+        String(category.id).toLowerCase() === normalizedParam ||
+        category.name.trim().toLowerCase() === normalizedParam
+      );
+    });
+
+    setActiveCategory(matchedCategory ? matchedCategory.id : "all");
+  }, [searchParams, categories]);
+
+  // Kateqoriya seçimi və URL yenilənməsi
+  const handleCategoryChange = (category) => {
+    setActiveCategory(category);
+
+    if (category === "all") {
+      setSearchParams({});
+      return;
+    }
+
+    const selectedCategory = categories.find(
+      (item) => String(item.id) === String(category)
+    );
+
+    if (selectedCategory) {
+      setSearchParams({ category: selectedCategory.name });
+    }
+  };
 
   // Yeni layihələr birinci görünsün
   const sortedProjects = [...projects].sort((a, b) => {
@@ -178,7 +219,7 @@ function Projects() {
                 ? "project-filter active"
                 : "project-filter"
             }
-            onClick={() => setActiveCategory("all")}
+            onClick={() => handleCategoryChange("all")}
             aria-pressed={activeCategory === "all"}
           >
             {t("projectsPage.categories.all")}
@@ -193,7 +234,7 @@ function Projects() {
                   ? "project-filter active"
                   : "project-filter"
               }
-              onClick={() => setActiveCategory(category.id)}
+              onClick={() => handleCategoryChange(category.id)}
               aria-pressed={
                 String(activeCategory) === String(category.id)
               }
