@@ -1,12 +1,14 @@
 
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "../hooks/useLanguage";
 import "../style/components/navbar.css";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { language, changeLanguage, t } = useLanguage();
 
@@ -15,7 +17,6 @@ const Navbar = () => {
     { title: t("navbar.projects"), href: "/projects" },
     { title: t("navbar.news"), href: "/news" },
     { title: t("navbar.partners"), href: "/partners" },
-    // { title: t("navbar.volunteers"), href: "/volunteers" },
     { title: t("navbar.about"), href: "/about" },
     { title: t("navbar.contact"), href: "/contact" },
   ];
@@ -28,9 +29,18 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     handleScroll();
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMobileMenuOpen(false);
+      }
     };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const handleLanguageChange = (lang) => {
@@ -38,25 +48,31 @@ const Navbar = () => {
     setLanguageOpen(false);
   };
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+  };
+
   return (
     <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
       <div className="navbar-container">
 
         {/* Logo */}
-        <NavLink to="/" className="navbar-logo">
-          <img
-            src="/images/ecohub-ag-logo.png"
-            alt="EcoHub"
-          />
+        <NavLink to="/" className="navbar-logo" onClick={closeMobileMenu}>
+          <img src="/images/ecohub-ag-logo.png" alt="EcoHub" />
         </NavLink>
 
-        {/* Navigation */}
-        <nav className="navbar-menu">
+        {/* Desktop and mobile navigation */}
+        <nav
+          className={`navbar-menu ${
+            mobileMenuOpen ? "mobile-menu-open" : ""
+          }`}
+        >
           {navLinks.map((link) => (
             <NavLink
               key={link.href}
               to={link.href}
               end={link.href === "/"}
+              onClick={closeMobileMenu}
               className={({ isActive }) =>
                 `navbar-link ${isActive ? "active" : ""}`
               }
@@ -101,6 +117,17 @@ const Navbar = () => {
             </div>
           )}
         </div>
+
+        {/* Hamburger */}
+        <button
+          type="button"
+          className="mobile-menu-button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
 
       </div>
     </header>
