@@ -324,12 +324,10 @@
   line-height: 1.8;
 }
 
-.purpose-arrow,
-.person-arrow {
+.purpose-arrow {
   color: #80ca5b;
   flex-shrink: 0;
 }
-
 
 /* =========================================
    FƏALİYYƏT İSTİQAMƏTLƏRİ
@@ -459,7 +457,18 @@
 }
 
 .people-heading {
-  margin-bottom: 40px;
+  margin-bottom: 55px;
+}
+
+.people-heading h2 {
+  color: #02602d;
+  font-size: clamp(38px, 5vw, 55px);
+  font-weight: 700;
+  margin: 0;
+}
+
+.people-heading h2 span {
+  color: #75c94e;
 }
 
 .people-heading p {
@@ -471,71 +480,70 @@
 .people-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
+  gap: 35px;
 }
 
 .person-card {
   min-width: 0;
+  padding: 35px 25px 30px;
   background: #fff;
-  transition: 0.35s ease;
+  text-align: center;
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
 }
 
 .person-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(2, 96, 45, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(2, 96, 45, 0.10);
 }
 
 .person-image {
-  position: relative;
-  height: 370px;
+  width: 270px;
+  height: 270px;
+  max-width: 100%;
+  margin: 0 auto 25px;
+  border-radius: 50%;
   overflow: hidden;
-  background: #dce8d9;
+  background: #edf0f0;
 }
 
 .person-image img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   transition: transform 0.5s ease;
 }
 
 .person-card:hover .person-image img {
-  transform: scale(1.06);
-}
-
-.person-number {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  padding: 9px 13px;
-  background: #fff;
-  color: #02602d;
-  font-size: 12px;
-  font-weight: 700;
+  transform: scale(1.04);
 }
 
 .person-info {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  padding: 23px;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 0;
+  gap: 8px;
 }
 
 .person-info h3 {
   color: #02602d;
-  font-size: 18px;
-  margin-bottom: 7px;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
 }
 
 .person-info p {
   color: #718476;
-  font-size: 13px;
-}
-
-.person-arrow {
-  color: #70bf4c;
-  font-size: 25px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
 }
 
 /* =========================================
@@ -624,10 +632,12 @@
 
   .people-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
   }
 
   .person-image {
-    height: 330px;
+    width: 240px;
+    height: 240px;
   }
 }
 
@@ -739,7 +749,7 @@
     font-size: 16px;
   }
 
-   .work-icon {
+  .work-icon {
     width: 42px;
     height: 42px;
   }
@@ -751,11 +761,25 @@
 
   .people-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
+  }
+
+  .person-card {
+    padding: 30px 20px;
   }
 
   .person-image {
-    height: 360px;
+    width: 250px;
+    height: 250px;
+    margin-bottom: 22px;
+  }
+
+  .person-info h3 {
+    font-size: 18px;
+  }
+
+  .person-info p {
+    font-size: 13px;
   }
 
   .about-final {
@@ -779,7 +803,20 @@
   .work-card h3 {
     font-size: 14px;
   }
+
+  .person-image {
+    width: 220px;
+    height: 220px;
+  }
 }
+
+  .person-image-large img {
+    transform: translateY(17px) scale(1.22);
+  }
+
+  .person-card:hover .person-image-large img {
+    transform: translateY(10px) scale(1.26);
+  }
 
 /* =========================================
    REDUCED MOTION

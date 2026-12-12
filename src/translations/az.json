@@ -60,15 +60,19 @@
 
       {
         "name": "Raul İsrafilov",
-        "position": "Layihələrin idarəedilməsi mütəxəssisi"
+        "position": "Layihələr və könüllülərlə iş üzrə mütəxəssis"
       },
       {
         "name": "Murad Şükürlü",
-        "position": "Kommunikasiya mütəxəssisi"
+        "position": "Kommunikasiya üzrə mütəxəssis"
       },
       {
         "name": "Zaur Məmmədov",
-        "position": "Satınalma və təchizat mütəxəssisi"
+        "position": "Layihələrin idarə edilməsi üzrə mütəxəssis"
+      },
+      {
+        "name": "Ceyhun Haqverdiyev",
+        "position": "Baş hüquq müşaviri"
       },
       {
         "name": "Rauf Zeynalov",
@@ -85,6 +89,10 @@
       {
         "name": "Şəbnəm Osmanova",
         "position": "Front-End və UI Developer"
+      },
+      {
+        "name": "Selcan Ağabalayeva",
+        "position": "Backend Developer"
       }
     ]
   },

@@ -56,18 +56,21 @@
         "position": "Awareness and Communications Manager"
       },
       {
-        "name": "Raul Israfilov",
+        "name": "Zaur Mammadov",
         "position": "Project Management Specialist"
+      },
+      {
+        "name": "Raul Israfilov",
+        "position": "Project and Volunteer Management Specialist"
       },
       {
         "name": "Murad Shukurlu",
         "position": "Communications Specialist"
       },
       {
-        "name": "Zaur Mammadov",
-        "position": "Procurement and Supply Specialist"
+        "name": "Jeyhun Haqverdiyev",
+        "position": "Head of Legal (Pro Bono)"
       },
-
       {
         "name": "Rauf Zeynalov",
         "position": "Chief Digital Administrator"
@@ -84,6 +87,10 @@
       {
         "name": "Shabnam Osmanova",
         "position": "Front-End and UI Developer"
+      },
+      {
+        "name": "Selcan Agabalayeva ",
+        "position": "Backend Developer"
       }
     ]
   },

@@ -25,16 +25,18 @@ const activityIcons = [
 ];
 
 const teamImages = [
-  "/images/team-1.png",
-  "/images/team-2.png",
-  "/images/team-3.png",
-  "/images/team-4.png",
-  "/images/team-5.png",
-  "/images/team-6.png",
-  "/images/team-7.png",
-  "/images/team-8.png",
-  "/images/team-9.png",
-  "/images/team-10.png"
+  "/images/team-1.webp",
+  "/images/team-2.webp",
+  "/images/team-3.webp",
+  "/images/team-4.webp",
+  "/images/team-5.webp",
+  "/images/team-6.webp",
+  "/images/team-12.webp",
+  "/images/team-7.webp",
+  "/images/team-8.webp",
+  "/images/team-9.webp",
+  "/images/team-10.webp",
+  "/images/team-11.webp"
 ];
 
 const activitySizes = [
@@ -194,6 +196,7 @@ function About() {
         </div>
       </section>
 
+      
       {/* TEAM */}
       <section className="about-people">
         <div className="about-container">
@@ -211,9 +214,11 @@ function About() {
                 className="person-card"
                 key={index}
                 data-aos="fade-up"
-                data-aos-delay={index * 120}
+                data-aos-delay={index * 100}
               >
-                <div className="person-image">
+                <div className={`person-image ${
+                  member.name === "Rauf Zeynalov" ? "person-image-large" : ""
+                }`}>
                   <img
                     src={teamImages[index]}
                     alt={member.name}
@@ -221,17 +226,9 @@ function About() {
                 </div>
 
                 <div className="person-info">
-                  <div>
                     <h3>{member.name}</h3>
                     <p>{member.position}</p>
                   </div>
-
-                  <ArrowUpRight
-                    className="person-arrow"
-                    size={23}
-                    strokeWidth={1.8}
-                  />
-                </div>
               </article>
             ))}
           </div>
