@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   FaFacebookF,
@@ -14,49 +16,87 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
+import { getNews } from "../services/newsService";
 import { useLanguage } from "../hooks/useLanguage";
 import "../style/components/footer.css";
 
 function Footer() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   const translatedProjects = t("footer.projects");
-  const translatedNews = t("footer.news");
 
   const projects = Array.isArray(translatedProjects)
     ? translatedProjects
     : [];
 
-  const news = Array.isArray(translatedNews)
-    ? translatedNews
-    : [];
+  const [news, setNews] = useState([]);
+
+  useEffect(() => {
+    const loadNews = async () => {
+      try {
+        const response = await getNews();
+
+        const newsList = Array.isArray(response)
+          ? response
+          : [];
+
+        const parseDate = (date) => {
+          if (!date) return 0;
+
+          const parts = String(date).split(".");
+
+          if (parts.length === 3) {
+            return new Date(
+              `${parts[2]}-${parts[1]}-${parts[0]}`
+            ).getTime();
+          }
+
+          return new Date(date).getTime() || 0;
+        };
+
+        const sortedNews = [...newsList].sort(
+          (a, b) => parseDate(b.date) - parseDate(a.date)
+        );
+
+        setNews(sortedNews.slice(0, 3));
+      } catch (error) {
+        console.error("Footer xəbərləri yüklənmədi:", error);
+      }
+    };
+
+    loadNews();
+  }, []);
 
   return (
     <footer className="footer">
       <div className="footer-container">
-
         <div className="footer-logo">
-          <a href="/">
+          <Link to="/">
             <img src="/images/ecohub-ag-logo.png" alt="EcoHub" />
-          </a>
+          </Link>
         </div>
 
         <div className="footer-content">
-
           <div className="footer-column">
             <h3>{t("footer.aboutTitle")}</h3>
             <p>{t("footer.aboutDescription")}</p>
-            <a href="/about" className="footer-link">
+
+            <Link to="/about" className="footer-link">
               {t("footer.readMore")} <ArrowUpRight size={15} />
-            </a>
+            </Link>
           </div>
 
           <div className="footer-column">
             <h3>{t("footer.projectsTitle")}</h3>
+
             <ul>
               {projects.map((project, index) => (
                 <li key={index}>
-                  <a href="/projects">{project}</a>
+                  <Link
+                    to={`/projects?category=${encodeURIComponent(project)}`}
+                  >
+                    {project}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -64,10 +104,16 @@ function Footer() {
 
           <div className="footer-column">
             <h3>{t("footer.newsTitle")}</h3>
+
             <ul className="footer-news">
-              {news.map((item, index) => (
-                <li key={index}>
-                  <a href="/news">{item.title}</a>
+              {news.map((item) => (
+                <li key={item.id}>
+                  <Link to={`/news/${item.id}`}>
+                    {language === "en"
+                      ? item.titleEn || item.titleAz
+                      : item.titleAz || item.titleEn}
+                  </Link>
+
                   <span>{item.date}</span>
                 </li>
               ))}
@@ -85,7 +131,9 @@ function Footer() {
 
               <li>
                 <Phone size={18} />
-                <a href="tel:+994559944555">055 994 45 55</a>
+                <a href="tel:+994559944555">
+                  055 994 45 55
+                </a>
               </li>
 
               <li>
@@ -96,7 +144,6 @@ function Footer() {
               </li>
             </ul>
           </div>
-
         </div>
 
         <div className="footer-bottom">
@@ -119,10 +166,7 @@ function Footer() {
               <FaInstagram />
             </a>
 
-            <a
-              href="mailto:info@ecohub.az"
-              aria-label="Email"
-            >
+            <a href="mailto:info@ecohub.az" aria-label="Email">
               <Mail />
             </a>
 
@@ -158,7 +202,6 @@ function Footer() {
             © {new Date().getFullYear()} EcoHub. {t("footer.copyright")}
           </p>
         </div>
-
       </div>
     </footer>
   );

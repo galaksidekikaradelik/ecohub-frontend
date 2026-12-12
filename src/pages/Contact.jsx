@@ -106,8 +106,12 @@ function Contact() {
                 <div>
                   <h4>{t("contact.emailTitle")}</h4>
                   <a href="mailto:info@ecohub.az">info@ecohub.az</a>
+                  <a href="mailto:earthfirst@ecohub.az">earthfirst@ecohub.az</a>
+
                 </div>
               </div>
+
+              
 
               <div className="contact-social">
                 <h4>{t("contact.socialTitle")}</h4>
